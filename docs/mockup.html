@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>에린광장 — 마비노기 팩트체크 · 패치 제안 · 로드맵</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Black+Han+Sans&family=JetBrains+Mono:wght@400;500;700&display=swap" />
+  <style>
+    :root {
+      --night-deep:   #06091e;
+      --night-base:   #0d1230;
+      --night-raise:  #161b3d;
+      --night-edge:   #2a2f54;
+      --paper:        #f1eae7;
+      --paper-2:      #e8ddd2;
+      --paper-edge:   #c4a878;
+      --paper-fold:   #ddd0c0;
+      --ink-paper:    #2c2640;
+      --ink-paper-2:  #5a5274;
+      --ink-paper-3:  #8a829e;
+      --ink-night:    #f1eae7;
+      --ink-night-2:  #aaa9c8;
+      --ink-night-3:  #707095;
+      --cobalt:       #2b3094;
+      --cobalt-soft:  rgba(43,48,148,0.18);
+      --magenta:      #cd3a8d;
+      --magenta-soft: rgba(205,58,141,0.16);
+      --lantern:      #b04848;
+      --lantern-warm: #d96b5b;
+      --gold:         #d4a85f;
+      --gold-soft:    rgba(212,168,95,0.2);
+      --starlight:    #fff3b8;
+      --ok:           #4d8a5c;
+      --warn:         #b88532;
+      --bad:          #b84545;
+      --neutral:      #6e6788;
+      --halo:         0 0 3px 1px hsla(0,0%,100%,0.6);
+      --paper-shadow:
+        0 1px 0 0 rgba(255,255,255,0.5) inset,
+        0 0 0 1px rgba(196,168,120,0.25),
+        0 6px 20px -8px rgba(34,28,16,0.4),
+        0 1px 2px rgba(34,28,16,0.15);
+      --serif-ko:   "Gowun Batang","Pretendard Variable",ui-serif,Georgia,serif;
+      --display-ko: "Black Han Sans","Gowun Batang","Pretendard Variable",sans-serif;
+      --sans:       "Pretendard Variable","Noto Sans KR",-apple-system,sans-serif;
+      --mono:       "JetBrains Mono",ui-monospace,"SFMono-Regular",monospace;
+      --space-section: clamp(4rem,3rem + 4vw,7.5rem);
+      --max-w: 1180px;
+      --duration: 280ms;
+      --ease: cubic-bezier(0.16,1,0.3,1);
+    }
+
+    *,*::before,*::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--night-deep);
+      color: var(--ink-night);
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.7;
+      letter-spacing: -0.012em;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--magenta); color: var(--paper); }
+    a { color: var(--starlight); text-decoration: none; transition: color var(--duration) var(--ease); }
+    a:hover { color: var(--gold); }
+    code,pre,kbd { font-family: var(--mono); font-size: 0.86em; }
+
+    .wrap { width: min(var(--max-w),calc(100% - 3rem)); margin-inline: auto; }
+    section { padding-block: var(--space-section); position: relative; }
+
+    /* ── Night ── */
+    .night {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%,var(--night-raise),transparent 70%),
+        radial-gradient(circle at 15% 110%,rgba(176,72,72,0.10),transparent 50%),
+        radial-gradient(circle at 85% 110%,rgba(43,48,148,0.18),transparent 55%),
+        var(--night-deep);
+      color: var(--ink-night);
+      position: relative;
+      overflow: hidden;
+    }
+    .night::before {
+      content:"";
+      position:absolute;inset:0;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%,var(--starlight),transparent 50%),
+        radial-gradient(1px 1px at 87% 9%,var(--starlight),transparent 50%),
+        radial-gradient(1.4px 1.4px at 33% 78%,var(--starlight),transparent 50%),
+        radial-gradient(1px 1px at 65% 31%,#c0d8ff,transparent 50%),
+        radial-gradient(1px 1px at 22% 62%,#c0d8ff,transparent 50%),
+        radial-gradient(1.6px 1.6px at 76% 56%,var(--starlight),transparent 50%),
+        radial-gradient(1px 1px at 50% 7%,#c0d8ff,transparent 50%),
+        radial-gradient(1px 1px at 9% 88%,var(--starlight),transparent 50%),
+        radial-gradient(1.2px 1.2px at 92% 78%,var(--starlight),transparent 50%),
+        radial-gradient(0.8px 0.8px at 41% 23%,#c0d8ff,transparent 50%),
+        radial-gradient(1px 1px at 58% 93%,var(--starlight),transparent 50%),
+        radial-gradient(0.8px 0.8px at 71% 17%,#c0d8ff,transparent 50%),
+        radial-gradient(1px 1px at 28% 39%,var(--starlight),transparent 50%),
+        radial-gradient(0.8px 0.8px at 6% 47%,#c0d8ff,transparent 50%),
+        radial-gradient(1.2px 1.2px at 95% 39%,var(--starlight),transparent 50%);
+      opacity: 0.55;
+      animation: twinkle 12s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes twinkle { from { opacity:0.45; } to { opacity:0.7; } }
+
+    /* ── Paper ── */
+    .paper {
+      background:
+        radial-gradient(circle at 0% 0%,rgba(196,168,120,0.18),transparent 60%),
+        radial-gradient(circle at 100% 100%,rgba(176,72,72,0.06),transparent 60%),
+        var(--paper);
+      color: var(--ink-paper);
+      position: relative;
+    }
+    .paper::before {
+      content:"";
+      position:absolute;inset:0;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.27  0 0 0 0 0.22  0 0 0 0 0.16  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      opacity:0.6;
+      pointer-events:none;
+      mix-blend-mode:multiply;
+    }
+    .paper > * { position:relative; }
+
+    /* ── Topbar ── */
+    .topbar-fixed {
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      background:rgba(6,9,30,0.78);
+      backdrop-filter:blur(14px) saturate(140%);
+      -webkit-backdrop-filter:blur(14px) saturate(140%);
+      border-bottom:1px solid rgba(255,243,184,0.08);
+    }
+    .topbar {
+      display:flex;align-items:center;justify-content:space-between;
+      gap:2rem;padding-block:0.85rem;
+      font-size:0.84rem;color:var(--ink-night-2);letter-spacing:0.02em;
+    }
+    .topbar .brand {
+      font-family:var(--serif-ko);font-weight:700;
+      color:var(--starlight);letter-spacing:0.04em;
+      display:inline-flex;align-items:center;gap:0.7rem;
+    }
+    .topbar .brand .seal {
+      width:22px;height:22px;border:1.5px solid var(--gold);border-radius:50%;
+      display:grid;place-items:center;font-size:0.7rem;color:var(--gold);
+    }
+    .topbar nav { display:flex;gap:1.4rem;flex-wrap:wrap; }
+    .topbar nav a { color:var(--ink-night-2); }
+    .topbar nav a:hover { color:var(--starlight); }
+    .topbar .live-tag {
+      font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;
+      color:var(--gold);border:1px solid rgba(212,168,95,0.3);
+      padding:0.2rem 0.6rem;border-radius:3px;
+    }
+
+    /* ── Eyebrow ── */
+    .eyebrow {
+      display:inline-flex;align-items:center;gap:0.7rem;
+      padding:0.4rem 1rem;
+      background:rgba(43,48,148,0.4);
+      border:1px solid rgba(255,243,184,0.25);
+      border-radius:999px;
+      font-size:0.76rem;font-weight:500;
+      color:var(--starlight);letter-spacing:0.1em;text-transform:uppercase;
+      box-shadow:var(--halo);
+    }
+    .eyebrow .dot {
+      width:6px;height:6px;border-radius:50%;
+      background:var(--starlight);box-shadow:0 0 6px var(--starlight);
+      animation:pulse 2.4s var(--ease) infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:0.5;transform:scale(0.85); }
+      50%      { opacity:1;transform:scale(1.2); }
+    }
+
+    /* ── Hero ── */
+    header.hero {
+      min-height:100vh;display:grid;
+      grid-template-rows:1fr auto;
+      padding:clamp(4.5rem,5vw,6rem) 0 clamp(2rem,4vw,4rem);
+    }
+    .hero-grid {
+      align-self:center;
+      display:grid;
+      grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+      gap:clamp(2rem,4vw,5rem);align-items:center;
+      padding-block:clamp(2rem,4vw,3rem);
+      position:relative;z-index:4;
+    }
+    @media (max-width:900px) { .hero-grid { grid-template-columns:1fr;gap:2.5rem; } }
+
+    h1.display {
+      font-family:var(--display-ko);font-weight:400;
+      font-size:clamp(2.4rem,1rem + 6vw,5.4rem);
+      line-height:1.05;letter-spacing:-0.025em;
+      margin:1.6rem 0 1.4rem;color:var(--paper);
+      text-shadow:0 0 24px rgba(255,243,184,0.18),0 1px 0 rgba(0,0,0,0.4);
+    }
+    h1.display em {
+      font-style:normal;
+      background:linear-gradient(180deg,var(--starlight) 0%,var(--gold) 70%,var(--lantern-warm) 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(0 0 8px rgba(255,243,184,0.25));
+    }
+
+    .lede {
+      font-size:clamp(1.05rem,0.9rem + 0.4vw,1.2rem);
+      color:var(--ink-night-2);max-width:50ch;margin:0 0 2.5rem;line-height:1.7;
+    }
+    .lede strong { color:var(--starlight);font-weight:600; }
+
+    /* ── Hero Fact Card ── */
+    .hero-verdict {
+      background:rgba(13,18,48,0.7);
+      border:1px solid rgba(255,243,184,0.12);
+      border-radius:6px;
+      padding:1.8rem;
+      backdrop-filter:blur(8px);
+      position:relative;
+    }
+    .hero-verdict::before {
+      content:"";position:absolute;top:0;left:1.5rem;right:1.5rem;height:1px;
+      background:linear-gradient(90deg,transparent,rgba(255,243,184,0.3),transparent);
+    }
+    .hero-verdict .verdict-label {
+      font-family:var(--mono);font-size:0.72rem;letter-spacing:0.12em;
+      text-transform:uppercase;color:var(--ink-night-3);margin-bottom:0.8rem;
+    }
+    .hero-verdict .claim {
+      font-family:var(--serif-ko);font-size:1.05rem;line-height:1.6;
+      color:var(--ink-night);margin-bottom:1.2rem;
+    }
+    .hero-verdict .claim-source {
+      font-family:var(--mono);font-size:0.74rem;color:var(--ink-night-3);
+      margin-bottom:1.2rem;
+    }
+    .verdict-row {
+      display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+    }
+    .verdict-big {
+      font-family:var(--serif-ko);font-weight:700;font-size:1.5rem;
+    }
+    .verdict-big.bad  { color:var(--bad); }
+    .verdict-big.ok   { color:var(--ok); }
+    .verdict-big.warn { color:var(--warn); }
+    .verdict-big.neut { color:var(--neutral); }
+    .conf-bar-wrap {
+      flex:1;min-width:120px;
+    }
+    .conf-bar-label {
+      font-family:var(--mono);font-size:0.7rem;color:var(--ink-night-3);
+      display:flex;justify-content:space-between;margin-bottom:0.3rem;
+    }
+    .conf-bar {
+      height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;
+    }
+    .conf-bar-fill {
+      height:100%;border-radius:2px;transition:width 0.6s var(--ease);
+    }
+    .conf-bar-fill.bad  { background:var(--bad); }
+    .conf-bar-fill.ok   { background:var(--ok); }
+    .conf-bar-fill.warn { background:var(--warn); }
+    .conf-bar-fill.neut { background:var(--neutral); }
+    .verdict-source {
+      margin-top:1rem;padding-top:0.8rem;
+      border-top:1px solid rgba(255,255,255,0.07);
+      font-family:var(--mono);font-size:0.72rem;color:var(--ink-night-3);
+      display:flex;flex-wrap:wrap;gap:0.5rem 1rem;
+    }
+    .verdict-source a {
+      color:var(--gold);opacity:0.8;
+    }
+    .verdict-source a:hover { opacity:1; }
+
+    /* ── Stats strip ── */
+    .stats-strip {
+      display:flex;flex-wrap:wrap;gap:1.5rem 3rem;
+      padding:1.4rem 0;
+      border-top:1px solid rgba(255,243,184,0.1);
+      position:relative;z-index:4;
+    }
+    .stat-item { }
+    .stat-item .si-val {
+      font-family:var(--serif-ko);font-weight:700;
+      font-size:clamp(1.6rem,1rem + 2vw,2.2rem);
+      line-height:1;color:var(--starlight);letter-spacing:-0.02em;
+    }
+    .stat-item .si-val .si-unit {
+      font-size:0.6em;color:var(--gold);font-family:var(--mono);letter-spacing:0.05em;
+    }
+    .stat-item .si-label {
+      font-family:var(--mono);font-size:0.72rem;letter-spacing:0.1em;
+      text-transform:uppercase;color:var(--ink-night-3);margin-top:0.2rem;
+    }
+
+    /* ── Section heads ── */
+    .section-head {
+      max-width:78ch;margin:0 auto 3rem;
+      display:flex;align-items:baseline;gap:1.2rem;
+    }
+    .section-head .sh-num {
+      font-family:var(--mono);font-size:0.8rem;letter-spacing:0.15em;
+      color:var(--gold);flex-shrink:0;
+      padding-top:0.5rem;border-top:1px solid;
+    }
+    .night .section-head .sh-num { border-top-color:var(--gold); }
+    .paper .section-head .sh-num { border-top-color:var(--paper-edge);color:var(--ink-paper-2); }
+    .section-head h2 {
+      font-family:var(--serif-ko);font-weight:700;
+      font-size:clamp(1.8rem,1rem + 2.2vw,2.6rem);
+      line-height:1.2;letter-spacing:-0.025em;margin:0;
+    }
+    .night .section-head h2 { color:var(--paper); }
+    .paper .section-head h2 { color:var(--ink-paper); }
+
+    /* ── Fact-check cards ── */
+    .fc-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:1.2rem;
+      max-width:var(--max-w);margin-inline:auto;
+    }
+    @media (max-width:900px) { .fc-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:600px) { .fc-grid { grid-template-columns:1fr; } }
+
+    .fc-card {
+      background:var(--paper);
+      border:1px solid var(--paper-fold);
+      border-radius:4px;
+      padding:1.5rem 1.6rem;
+      box-shadow:var(--paper-shadow);
+      position:relative;
+      display:flex;flex-direction:column;gap:0.8rem;
+      transition:transform var(--duration) var(--ease);
+    }
+    .fc-card:hover { transform:translateY(-2px); }
+    .fc-card::before {
+      content:"";position:absolute;top:0;left:1rem;right:1rem;height:1px;
+      background:linear-gradient(90deg,transparent,var(--paper-edge),transparent);
+      opacity:0.6;
+    }
+    .fc-card .fc-meta {
+      font-family:var(--mono);font-size:0.7rem;letter-spacing:0.08em;
+      color:var(--ink-paper-3);display:flex;justify-content:space-between;align-items:center;
+    }
+    .fc-card .fc-claim {
+      font-family:var(--serif-ko);font-size:0.97rem;line-height:1.6;
+      color:var(--ink-paper);flex:1;
+    }
+    .fc-card .fc-bottom {
+      display:flex;align-items:center;justify-content:space-between;gap:0.8rem;
+      padding-top:0.8rem;border-top:1px dashed var(--paper-fold);
+    }
+    .fc-card .fc-src {
+      font-family:var(--mono);font-size:0.7rem;color:var(--ink-paper-3);
+      max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    }
+
+    /* ── Swatch ── */
+    .swatch {
+      display:inline-flex;align-items:center;gap:0.4rem;
+      font-family:var(--mono);font-size:0.78rem;
+      padding:0.18rem 0.6rem;border-radius:3px;border:1px solid;white-space:nowrap;
+    }
+    .swatch.ok   { color:var(--ok);  border-color:var(--ok);  background:rgba(77,138,92,0.08); }
+    .swatch.warn { color:var(--warn);border-color:var(--warn);background:rgba(184,133,50,0.08); }
+    .swatch.bad  { color:var(--bad); border-color:var(--bad); background:rgba(184,69,69,0.08); }
+    .swatch.neut { color:var(--neutral);border-color:var(--neutral);background:rgba(110,103,136,0.08); }
+    .swatch.half { color:var(--warn);border-color:var(--warn);background:rgba(184,133,50,0.08); }
+
+    .conf-pct {
+      font-family:var(--mono);font-size:0.8rem;color:var(--ink-paper-2);
+    }
+
+    /* ── Proposals section ── */
+    .proposal-list {
+      display:flex;flex-direction:column;gap:1.4rem;
+      max-width:860px;margin-inline:auto;
+    }
+    .proposal {
+      background:rgba(22,27,61,0.6);
+      border:1px solid rgba(255,243,184,0.1);
+      border-radius:6px;
+      padding:1.8rem 2rem;
+      backdrop-filter:blur(6px);
+      position:relative;
+    }
+    .proposal::before {
+      content:"";position:absolute;top:0;left:1.5rem;right:1.5rem;height:1px;
+      background:linear-gradient(90deg,transparent,rgba(255,243,184,0.2),transparent);
+    }
+    .proposal-head {
+      display:flex;align-items:flex-start;justify-content:space-between;
+      gap:1rem;margin-bottom:1.2rem;
+    }
+    .proposal-title {
+      font-family:var(--serif-ko);font-weight:700;font-size:1.1rem;
+      color:var(--paper);line-height:1.5;
+    }
+    .proposal-meta {
+      font-family:var(--mono);font-size:0.72rem;color:var(--ink-night-3);
+      text-align:right;flex-shrink:0;
+    }
+    .dual-vote {
+      display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+    }
+    @media (max-width:600px) { .dual-vote { grid-template-columns:1fr; } }
+    .vote-col .vc-label {
+      font-family:var(--mono);font-size:0.7rem;letter-spacing:0.08em;
+      text-transform:uppercase;color:var(--ink-night-3);margin-bottom:0.5rem;
+    }
+    .vote-bar-wrap {
+      display:flex;align-items:center;gap:0.8rem;
+    }
+    .vote-bar {
+      flex:1;height:8px;background:rgba(255,255,255,0.08);
+      border-radius:4px;overflow:hidden;
+    }
+    .vote-bar-fill {
+      height:100%;border-radius:4px;transition:width 0.6s var(--ease);
+    }
+    .vote-col:first-child .vote-bar-fill { background:var(--magenta); }
+    .vote-col:last-child  .vote-bar-fill { background:var(--cobalt); opacity:0.8; }
+    .vote-pct {
+      font-family:var(--mono);font-weight:700;font-size:1.1rem;
+      min-width:3.5rem;text-align:right;
+    }
+    .vote-col:first-child .vote-pct { color:var(--magenta); }
+    .vote-col:last-child  .vote-pct { color:var(--ink-night-2); }
+    .delta-pill {
+      display:inline-flex;align-items:center;gap:0.3rem;
+      font-family:var(--mono);font-size:0.72rem;
+      padding:0.15rem 0.55rem;border-radius:3px;
+      margin-top:0.8rem;
+    }
+    .delta-pill.neg { color:var(--bad); background:rgba(184,69,69,0.12);border:1px solid rgba(184,69,69,0.25); }
+    .delta-pill.pos { color:var(--ok);  background:rgba(77,138,92,0.12); border:1px solid rgba(77,138,92,0.25); }
+    .vote-col .vc-sub {
+      font-size:0.78rem;color:var(--ink-night-3);margin-top:0.5rem;
+    }
+
+    /* ── Roadmap (parchment) ── */
+    .roadmap-head {
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+      gap:1rem;max-width:860px;margin:0 auto 2.5rem;
+    }
+    .fulfil-ring {
+      position:relative;width:96px;height:96px;flex-shrink:0;
+    }
+    .fulfil-ring svg { transform:rotate(-90deg); }
+    .fulfil-ring .ring-label {
+      position:absolute;inset:0;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;
+      font-family:var(--serif-ko);
+    }
+    .fulfil-ring .ring-pct {
+      font-weight:700;font-size:1.4rem;color:var(--ink-paper);line-height:1;
+    }
+    .fulfil-ring .ring-sub {
+      font-family:var(--mono);font-size:0.62rem;color:var(--ink-paper-3);
+      letter-spacing:0.05em;text-transform:uppercase;
+    }
+    .roadmap-stat-group {
+      display:flex;gap:2rem;flex-wrap:wrap;
+    }
+    .rm-stat .rm-val {
+      font-family:var(--serif-ko);font-weight:700;
+      font-size:clamp(1.4rem,1rem + 1.5vw,1.8rem);
+      color:var(--ink-paper);line-height:1;
+    }
+    .rm-stat .rm-label {
+      font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;
+      letter-spacing:0.1em;color:var(--ink-paper-3);margin-top:0.25rem;
+    }
+
+    .timeline {
+      position:relative;max-width:860px;margin-inline:auto;padding-left:0;
+    }
+    .timeline::before {
+      content:"";position:absolute;left:11px;top:0;bottom:0;width:2px;
+      background:linear-gradient(180deg,var(--gold) 0%,var(--paper-edge) 100%);
+    }
+    .tl-row {
+      position:relative;padding:1.2rem 0 1.2rem 2.8rem;
+      border-bottom:1px dashed var(--paper-fold);
+    }
+    .tl-row:last-child { border-bottom:none; }
+    .tl-row::before {
+      content:"";position:absolute;left:4px;top:1.6rem;
+      width:16px;height:16px;background:var(--paper);
+      border:2px solid var(--cobalt);transform:rotate(45deg);
+      box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--gold);
+    }
+    .tl-row.done::before  { background:var(--cobalt); }
+    .tl-row.now::before   { background:var(--magenta);border-color:var(--magenta);animation:pulse 2s ease-in-out infinite; }
+    .tl-row.hold::before  { background:var(--bad);border-color:var(--bad); }
+    .tl-row.plan::before  { background:var(--paper); }
+    .tl-row .when {
+      font-family:var(--mono);font-size:0.76rem;letter-spacing:0.08em;
+      color:var(--gold);text-transform:uppercase;
+    }
+    .tl-row.hold .when { color:var(--bad); }
+    .tl-row.plan .when { color:var(--ink-paper-3); }
+    .tl-row h4 {
+      font-family:var(--serif-ko);font-weight:700;font-size:1.1rem;
+      margin:0.25rem 0 0.4rem;color:var(--ink-paper);
+    }
+    .tl-row p { margin:0;font-size:0.9rem;color:var(--ink-paper-2);line-height:1.6; }
+    .tl-row .tl-id {
+      font-family:var(--mono);font-size:0.7rem;color:var(--ink-paper-3);
+      padding:0.1rem 0.4rem;border:1px solid var(--paper-fold);border-radius:3px;
+      display:inline-block;margin-top:0.5rem;
+    }
+    .tl-badge {
+      display:inline-block;font-family:var(--mono);font-size:0.7rem;
+      padding:0.1rem 0.5rem;border-radius:3px;margin-left:0.5rem;
+      vertical-align:middle;
+    }
+    .tl-badge.done { background:rgba(43,48,148,0.12);color:var(--cobalt);border:1px solid rgba(43,48,148,0.2); }
+    .tl-badge.now  { background:rgba(205,58,141,0.12);color:var(--magenta);border:1px solid rgba(205,58,141,0.2); }
+    .tl-badge.hold { background:rgba(184,69,69,0.1);color:var(--bad);border:1px solid rgba(184,69,69,0.2); }
+    .tl-badge.plan { background:rgba(184,133,50,0.1);color:var(--warn);border:1px solid rgba(184,133,50,0.2); }
+
+    /* ── Board summary strip ── */
+    .board-strip {
+      max-width:860px;margin:0 auto 2rem;
+      display:flex;flex-wrap:wrap;gap:0.8rem;
+      padding:1rem 1.2rem;
+      background:var(--paper);border:1px solid var(--paper-fold);
+      border-left:4px solid var(--cobalt);
+      box-shadow:var(--paper-shadow);
+    }
+    .board-strip .bs-label {
+      font-family:var(--mono);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;
+      color:var(--ink-paper-3);flex-basis:100%;
+    }
+    .board-stat {
+      display:flex;flex-direction:column;
+    }
+    .board-stat .bst-val {
+      font-family:var(--serif-ko);font-weight:700;font-size:1.3rem;color:var(--ink-paper);line-height:1;
+    }
+    .board-stat .bst-lbl {
+      font-family:var(--mono);font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;
+      color:var(--ink-paper-3);margin-top:0.2rem;
+    }
+    .board-sep { width:1px;background:var(--paper-fold);align-self:stretch; }
+
+    /* ── Scroll divider ── */
+    .scroll-divider {
+      width:min(720px,90%);margin:0 auto;
+      display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;
+    }
+    .scroll-divider::before,.scroll-divider::after {
+      content:"";height:1px;
+      background:linear-gradient(90deg,transparent,var(--paper-edge),transparent);
+    }
+    .scroll-divider .gem {
+      width:10px;height:10px;transform:rotate(45deg);
+      background:var(--gold);
+      box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--paper-edge);
+    }
+
+    /* ── Footer ── */
+    footer.foot {
+      padding:4rem 0 5rem;
+      border-top:1px solid rgba(255,243,184,0.12);
+      background:var(--night-deep);color:var(--ink-night-2);font-size:0.85rem;
+      position:relative;
+    }
+    footer.foot::before {
+      content:"";position:absolute;top:0;left:50%;
+      transform:translate(-50%,-50%) rotate(45deg);
+      width:14px;height:14px;background:var(--gold);box-shadow:0 0 12px var(--gold);
+    }
+    footer .foot-grid {
+      display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;
+    }
+    @media (max-width:800px) { footer .foot-grid { grid-template-columns:1fr; } }
+    footer h5 {
+      font-family:var(--mono);font-size:0.72rem;text-transform:uppercase;
+      letter-spacing:0.12em;color:var(--gold);margin:0 0 0.7rem;
+    }
+    footer ul { list-style:none;padding:0;margin:0; }
+    footer ul li { padding:0.2rem 0; }
+    footer .brand-mark {
+      font-family:var(--serif-ko);font-weight:700;color:var(--starlight);
+      letter-spacing:0.04em;font-size:1rem;display:block;margin-bottom:0.5rem;
+    }
+    footer .foot-copy {
+      margin-top:3rem;padding-top:1.5rem;
+      border-top:1px solid rgba(255,243,184,0.06);
+      font-family:var(--mono);font-size:0.72rem;color:var(--ink-night-3);
+      letter-spacing:0.05em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after {
+        animation-duration:0.01ms !important;
+        transition-duration:0.01ms !important;
+        scroll-behavior:auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═════════════ TOPBAR ═════════════ -->
+  <div class="topbar-fixed" role="banner">
+    <div class="wrap topbar">
+      <span class="brand">
+        <span class="seal" aria-hidden="true">에</span>
+        에린광장
+      </span>
+      <nav aria-label="바로가기">
+        <a href="#factcheck">팩트체크</a>
+        <a href="#proposals">패치 제안</a>
+        <a href="#roadmap">로드맵</a>
+      </nav>
+      <span class="live-tag">마비노기 커넥트 3.17 · 203건 추적 중</span>
+    </div>
+  </div>
+
+  <!-- ═════════════ HERO ═════════════ -->
+  <header class="hero night" id="top">
+    <div class="wrap hero-grid">
+
+      <!-- Left: headline + stats -->
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>AI 팩트체크 · 마비노기</span>
+        <h1 class="display">
+          소문은 <em>사실</em>로,<br>
+          건의는 <em>기록</em>으로
+        </h1>
+        <p class="lede">
+          마비노기 커뮤니티에 떠도는 <strong>패치 루머·개발자 약속</strong>을 출처 기반으로 검증하고,
+          가중 투표로 정제된 패치 제안을 공식 알림판과 연결한다.
+        </p>
+      </div>
+
+      <!-- Right: hero fact-check example -->
+      <div class="hero-verdict" aria-label="최신 팩트체크 예시">
+        <div class="verdict-label">팩트체크 #최신</div>
+        <p class="claim">"브리 레흐 던전 시간 제한이 2026년 상반기 내 삭제된다"</p>
+        <p class="claim-source">출처 주장 — 마비노기 커넥트 3.17 방송</p>
+        <div class="verdict-row">
+          <span class="verdict-big bad">✘ 거짓</span>
+          <div class="conf-bar-wrap">
+            <div class="conf-bar-label">
+              <span>신뢰도</span><span>97%</span>
+            </div>
+            <div class="conf-bar">
+              <div class="conf-bar-fill bad" style="width:97%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="verdict-source">
+          <span>근거:</span>
+          <a href="https://mabinogi.nexon.com/page/event/2021/0318_list/index.asp" target="_blank" rel="noopener">건의 사항 알림판 #181</a>
+          <span>— 삭제 보류 확정, 일정 없음</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Stats strip -->
+    <div class="wrap">
+      <div class="stats-strip" role="list">
+        <div class="stat-item" role="listitem">
+          <div class="si-val">203<span class="si-unit">건</span></div>
+          <div class="si-label">커넥트 약속 추적</div>
+        </div>
+        <div class="stat-item" role="listitem">
+          <div class="si-val">51<span class="si-unit">%</span></div>
+          <div class="si-label">이행 완료</div>
+        </div>
+        <div class="stat-item" role="listitem">
+          <div class="si-val">637<span class="si-unit">건</span></div>
+          <div class="si-label">전체 알림판 데이터</div>
+        </div>
+        <div class="stat-item" role="listitem">
+          <div class="si-val">2026<span class="si-unit">.03.17</span></div>
+          <div class="si-label">최신 마비노기 커넥트</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═════════════ FACT-CHECK (PARCHMENT) ═════════════ -->
+  <section class="paper" id="factcheck">
+    <div class="wrap">
+
+      <div class="section-head">
+        <span class="sh-num">01</span>
+        <h2>팩트체크</h2>
+      </div>
+
+      <div class="fc-grid">
+
+        <!-- ① 세이크리드 가드 쿨타임 단축 -->
+        <article class="fc-card">
+          <div class="fc-meta">
+            <span>2026.04.21 테스트 서버</span>
+            <span class="conf-pct">99%</span>
+          </div>
+          <p class="fc-claim">
+            세이크리드 가드 '철벽 강타' 쿨타임이 12초에서 8초로 단축됐다
+          </p>
+          <div class="fc-bottom">
+            <span class="swatch ok">✔ 참</span>
+            <span class="fc-src">4월 21일 테스트 서버 패치</span>
+          </div>
+        </article>
+
+        <!-- ② 서버 통합 매칭 -->
+        <article class="fc-card">
+          <div class="fc-meta">
+            <span>알림판 #33</span>
+            <span class="conf-pct">96%</span>
+          </div>
+          <p class="fc-claim">
+            서버 통합 매칭이 2026년 5월 정식 서버에 도입된다
+          </p>
+          <div class="fc-bottom">
+            <span class="swatch ok">✔ 참</span>
+            <span class="fc-src">테스트 서버 4.27 / 정식 5월</span>
+          </div>
+        </article>
+
+        <!-- ③ 전투 분석기 4월 도입 -->
+        <article class="fc-card">
+          <div class="fc-meta">
+            <span>알림판 #45</span>
+            <span class="conf-pct">71%</span>
+          </div>
+          <p class="fc-claim">
+            전투 분석기가 4월 패치에 도입된다
+          </p>
+          <div class="fc-bottom">
+            <span class="swatch half">◑ 부분참</span>
+            <span class="fc-src">실제 일정: 6월</span>
+          </div>
+        </article>
+
+        <!-- ④ 하반기 최상위 던전 -->
+        <article class="fc-card">
+          <div class="fc-meta">
+            <span>출처 미확인</span>
+            <span class="conf-pct">—</span>
+          </div>
+          <p class="fc-claim">
+            하반기 신규 최상위 던전이 브리 레흐 계열로 추가된다는 루머
+          </p>
+          <div class="fc-bottom">
+            <span class="swatch neut">? 판단불가</span>
+            <span class="fc-src">공식 언급 없음</span>
+          </div>
+        </article>
+
+        <!-- ⑤ 프레스티지 의상 복각 -->
+        <article class="fc-card">
+          <div class="fc-meta">
+            <span>알림판 #36</span>
+            <span class="conf-pct">98%</span>
+          </div>
+          <p class="fc-claim">
+            2026년 상반기에 프레스티지 의상이 복각 판매될 예정이다
+          </p>
+          <div class="fc-bottom">
+            <span class="swatch bad">✘ 거짓</span>
+            <span class="fc-src">알림판 #36 거부 확정</span>
+          </div>
+        </article>
+
+        <!-- ⑥ 바람의나라 콜라보 -->
+        <article class="fc-card">
+          <div class="fc-meta">
+            <span>공식 이벤트</span>
+            <span class="conf-pct">100%</span>
+          </div>
+          <p class="fc-claim">
+            마비노기 × 바람의나라 콜라보가 4월 9일부터 5월 6일까지 진행된다
+          </p>
+          <div class="fc-bottom">
+            <span class="swatch ok">✔ 참</span>
+            <span class="fc-src">공식 이벤트 페이지 확인</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ PROPOSALS (NIGHT) ═════════════ -->
+  <section class="night" id="proposals">
+    <div class="wrap">
+
+      <div class="section-head" style="margin-inline:0 auto">
+        <span class="sh-num">02</span>
+        <h2>패치 제안</h2>
+      </div>
+
+      <div class="proposal-list">
+
+        <!-- 제안 1: 브리 레흐 시간 제한 삭제 -->
+        <div class="proposal">
+          <div class="proposal-head">
+            <div class="proposal-title">브리 레흐 던전 시간 제한 삭제</div>
+            <div class="proposal-meta">참여 1,482명 · 갱신 2026.04.15</div>
+          </div>
+          <div class="dual-vote">
+            <div class="vote-col">
+              <div class="vc-label">가중 투표</div>
+              <div class="vote-bar-wrap">
+                <div class="vote-bar"><div class="vote-bar-fill" style="width:63%"></div></div>
+                <span class="vote-pct">63%</span>
+              </div>
+              <div class="vc-sub">캐릭터 인증 · 활동 가중치 반영</div>
+              <span class="delta-pill neg">▼ −11%p vs 단순집계</span>
+            </div>
+            <div class="vote-col">
+              <div class="vc-label">단순 집계</div>
+              <div class="vote-bar-wrap">
+                <div class="vote-bar"><div class="vote-bar-fill" style="width:74%"></div></div>
+                <span class="vote-pct" style="color:var(--ink-night-2)">74%</span>
+              </div>
+              <div class="vc-sub">인증 없는 원시 찬성률</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 제안 2: 전투 분석기 조기 도입 -->
+        <div class="proposal">
+          <div class="proposal-head">
+            <div class="proposal-title">전투 분석기 조기 도입 (4월→즉시)</div>
+            <div class="proposal-meta">참여 2,091명 · 갱신 2026.04.18</div>
+          </div>
+          <div class="dual-vote">
+            <div class="vote-col">
+              <div class="vc-label">가중 투표</div>
+              <div class="vote-bar-wrap">
+                <div class="vote-bar"><div class="vote-bar-fill" style="width:54%"></div></div>
+                <span class="vote-pct">54%</span>
+              </div>
+              <div class="vc-sub">캐릭터 인증 · 활동 가중치 반영</div>
+              <span class="delta-pill neg">▼ −14%p vs 단순집계</span>
+            </div>
+            <div class="vote-col">
+              <div class="vc-label">단순 집계</div>
+              <div class="vote-bar-wrap">
+                <div class="vote-bar"><div class="vote-bar-fill" style="width:68%"></div></div>
+                <span class="vote-pct" style="color:var(--ink-night-2)">68%</span>
+              </div>
+              <div class="vc-sub">인증 없는 원시 찬성률</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 제안 3: 세이크리드 가드 성역 전개 완화 -->
+        <div class="proposal">
+          <div class="proposal-head">
+            <div class="proposal-title">세이크리드 가드 성역 전개 조건 완화</div>
+            <div class="proposal-meta">참여 876명 · 갱신 2026.04.12</div>
+          </div>
+          <div class="dual-vote">
+            <div class="vote-col">
+              <div class="vc-label">가중 투표</div>
+              <div class="vote-bar-wrap">
+                <div class="vote-bar"><div class="vote-bar-fill" style="width:79%"></div></div>
+                <span class="vote-pct">79%</span>
+              </div>
+              <div class="vc-sub">캐릭터 인증 · 활동 가중치 반영</div>
+              <span class="delta-pill pos">▲ +2%p vs 단순집계</span>
+            </div>
+            <div class="vote-col">
+              <div class="vc-label">단순 집계</div>
+              <div class="vote-bar-wrap">
+                <div class="vote-bar"><div class="vote-bar-fill" style="width:77%"></div></div>
+                <span class="vote-pct" style="color:var(--ink-night-2)">77%</span>
+              </div>
+              <div class="vc-sub">인증 없는 원시 찬성률</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ ROADMAP (PARCHMENT) ═════════════ -->
+  <section class="paper" id="roadmap">
+    <div class="wrap">
+
+      <div class="section-head">
+        <span class="sh-num">03</span>
+        <h2>약속 이행 현황</h2>
+      </div>
+
+      <!-- Board summary -->
+      <div class="board-strip">
+        <div class="bs-label">마비노기 커넥트 알림판 · 수집 2026.04.30</div>
+        <div class="board-stat">
+          <span class="bst-val">203</span>
+          <span class="bst-lbl">총 약속</span>
+        </div>
+        <div class="board-sep" role="separator"></div>
+        <div class="board-stat">
+          <span class="bst-val" style="color:var(--ok)">104</span>
+          <span class="bst-lbl">이행 완료</span>
+        </div>
+        <div class="board-sep" role="separator"></div>
+        <div class="board-stat">
+          <span class="bst-val" style="color:var(--warn)">50</span>
+          <span class="bst-lbl">예정·진행중</span>
+        </div>
+        <div class="board-sep" role="separator"></div>
+        <div class="board-stat">
+          <span class="bst-val" style="color:var(--bad)">2</span>
+          <span class="bst-lbl">보류</span>
+        </div>
+        <div class="board-sep" role="separator"></div>
+        <div class="board-stat">
+          <span class="bst-val" style="color:var(--neutral)">47</span>
+          <span class="bst-lbl">일정 미확인</span>
+        </div>
+      </div>
+
+      <!-- Ring + label -->
+      <div class="roadmap-head">
+        <div class="fulfil-ring" role="img" aria-label="이행률 51%">
+          <svg viewBox="0 0 96 96" width="96" height="96">
+            <circle cx="48" cy="48" r="40" fill="none" stroke="var(--paper-fold)" stroke-width="8"/>
+            <circle cx="48" cy="48" r="40" fill="none"
+              stroke="var(--cobalt)" stroke-width="8"
+              stroke-dasharray="251.2" stroke-dashoffset="123"
+              stroke-linecap="round"/>
+          </svg>
+          <div class="ring-label">
+            <span class="ring-pct">51%</span>
+            <span class="ring-sub">이행률</span>
+          </div>
+        </div>
+        <div class="roadmap-stat-group">
+          <div class="rm-stat">
+            <div class="rm-val">2026.03.17</div>
+            <div class="rm-label">최신 방송</div>
+          </div>
+          <div class="rm-stat">
+            <div class="rm-val">637<span style="font-size:0.65em;color:var(--ink-paper-3);font-family:var(--mono)">건</span></div>
+            <div class="rm-label">전체 탭 수집량</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline" role="list">
+
+        <div class="tl-row done" role="listitem">
+          <div class="when">2026.03.19 완료</div>
+          <h4>퓨리 파이터 대미지 계수 & 의지 스탯 상향 <span class="tl-badge done">완료</span></h4>
+          <p>의지 스탯 전투 기여도 조정 및 딜러 포지션 효율 개선</p>
+          <span class="tl-id">#170</span>
+        </div>
+
+        <div class="tl-row done" role="listitem">
+          <div class="when">2026.03.19 완료</div>
+          <h4>명장 마감 시간 & 요리 명장 개선 <span class="tl-badge done">완료</span></h4>
+          <p>요리 명장 마감 시간 문제 및 기타 명장 이슈 수정</p>
+          <span class="tl-id">#171</span>
+        </div>
+
+        <div class="tl-row now" role="listitem">
+          <div class="when">테스트 서버 4.27 / 정식 5월</div>
+          <h4>서버 통합 매칭 <span class="tl-badge now">진행중</span></h4>
+          <p>기술적 난이도로 지연됐으나 테스트 서버 4월 27일, 정식 서버 5월 목표</p>
+          <span class="tl-id">#33</span>
+        </div>
+
+        <div class="tl-row plan" role="listitem">
+          <div class="when">2026년 6월 예정</div>
+          <h4>전투 분석기 도입 <span class="tl-badge plan">예정</span></h4>
+          <p>설문조사 결과 반영, 개인만 열람 가능한 형태로 검토 완료</p>
+          <span class="tl-id">#45 (재언급)</span>
+        </div>
+
+        <div class="tl-row plan" role="listitem">
+          <div class="when">2026년 7월 예정</div>
+          <h4>세이크리드 가드 한손무기 외형 제공 <span class="tl-badge plan">예정</span></h4>
+          <p>한손무기 활용 외형 아이템 지급 방안</p>
+          <span class="tl-id">#177</span>
+        </div>
+
+        <div class="tl-row plan" role="listitem">
+          <div class="when">2026년 하반기 예정</div>
+          <h4>특성 프리셋 슬롯 개방 <span class="tl-badge plan">예정</span></h4>
+          <p>여러 특성 빌드를 저장하고 전환하는 프리셋 슬롯 시스템</p>
+          <span class="tl-id">#179</span>
+        </div>
+
+        <div class="tl-row hold" role="listitem">
+          <div class="when">보류</div>
+          <h4>브리 레흐 시간 제한 삭제 <span class="tl-badge hold">보류</span></h4>
+          <p>마비노기 커넥트 3.17 방송에서 삭제 보류 공식 확정. 추후 재검토 여부 미정</p>
+          <span class="tl-id">#181</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═════════════ FOOTER ═════════════ -->
+  <footer class="foot night" role="contentinfo">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <span class="brand-mark">에린광장 · ErinPlaza</span>
+          <p style="font-size:0.85rem;color:var(--ink-night-3);line-height:1.7;max-width:34ch;">
+            마비노기 유저-운영진 소통 데이터를 AI로 정제합니다.<br>
+            비공식 팬 프로젝트. Nexon과 무관.
+          </p>
+        </div>
+        <div>
+          <h5>데이터 출처</h5>
+          <ul>
+            <li><a href="https://mabinogi.nexon.com/page/event/2021/0318_list/index.asp" target="_blank" rel="noopener">밀레시안 건의 사항 알림판</a></li>
+            <li><a href="https://mabinogi.nexon.com/page/archive/history.asp" target="_blank" rel="noopener">마비노기 아카이빙 센터</a></li>
+            <li><a href="https://mabinogi.nexon.com" target="_blank" rel="noopener">마비노기 공식</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>프로젝트</h5>
+          <ul>
+            <li><a href="#">소개</a></li>
+            <li><a href="#">API</a></li>
+            <li><a href="#">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="foot-copy">
+        알림판 데이터 수집 2026-04-30 · 팩트체크는 AI 보조 검증이며 공식 입장이 아닙니다
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

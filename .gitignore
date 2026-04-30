@@ -1,0 +1,9 @@
+node_modules/
+.playwright-mcp/
+mockup-hero.png
+mockup-full.png
+__pycache__/
+*.pyc
+.ruff_cache/
+*.env
+.env.*
