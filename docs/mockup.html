@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="에린광장. 마비노기 커뮤니티 안건을 검증, 투표, 로드맵 추적으로 정리하는 비공식 공론장 목업." />
+  <meta name="description" content="에린광장. 마비노기 커뮤니티 안건을 검증, 응답, 로드맵 이행 현황으로 정리하는 비공식 공론장 목업." />
   <title>에린광장 - 마비노기 공론장 목업</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1720'/%3E%3Cpath d='M16 16h32v8H25v6h20v8H25v10h24v8H16V16z' fill='%2348c79a'/%3E%3C/svg%3E" />
   <style>
@@ -1677,7 +1677,7 @@
       <div class="wrap topbar-inner">
         <a class="brand" href="#top" aria-label="에린광장 홈">
           <span class="brand-mark" aria-hidden="true">에</span>
-          <span>에린광장<small>검증 · 투표 · 추적</small></span>
+          <span>에린광장<small>검증 · 응답 · 이행현황</small></span>
         </a>
         <nav class="topnav" aria-label="주요 화면">
           <a href="#square">광장</a>
@@ -1745,7 +1745,7 @@
             <article class="metric-card"><span class="label">번호 안건</span><div class="metric" id="metric-numbered">-</div><div class="hint">표시 가능한 항목</div></article>
             <article class="metric-card"><span class="label">패치 제안</span><div class="metric" id="metric-requests">-</div><div class="hint">요청·답변 묶음</div></article>
             <article class="metric-card"><span class="label">일정 확정</span><div class="metric" id="metric-dated">-</div><div class="hint">날짜가 있는 약속</div></article>
-            <article class="metric-card"><span class="label">일정 미정</span><div class="metric" id="metric-open">-</div><div class="hint">추적 필요 항목</div></article>
+            <article class="metric-card"><span class="label">일정 미정</span><div class="metric" id="metric-open">-</div><div class="hint">확인 대기 항목</div></article>
           </div>
         </div>
       </section>
@@ -2131,7 +2131,7 @@
     };
 
     const satisfactionLabels = ["만족", "보통", "불만족"];
-    const trackingLabels = ["계속 추적", "지켜보기", "낮은 우선"];
+    const trackingLabels = ["우선 확인", "나중에 보기", "낮은 우선"];
 
     const state = {
       data: null,
@@ -2293,7 +2293,7 @@
         return { category: "답변 만족도", question: "이 답변이 만족스럽나요?", answerLabel: "운영진 답변", labels: satisfactionLabels, action: "평가" };
       }
       if (isUnscheduledRoadmap(row)) {
-        return { category: "추적 우선순위", question: "이 안건을 계속 추적할까요?", answerLabel: "공식 기록", labels: trackingLabels, action: "표시" };
+        return { category: "확인 우선순위", question: "이 약속을 우선 확인 대상으로 둘까요?", answerLabel: "공식 기록", labels: trackingLabels, action: "우선순위 표시" };
       }
       return { category: "진행 만족도", question: "이 일정과 진행상태가 만족스럽나요?", answerLabel: "로드맵 상태", labels: satisfactionLabels, action: "평가" };
     }
@@ -2801,7 +2801,7 @@
           renderVotePane();
           renderRequests();
           updateParticipation();
-          pushActivity(action === "표시" ? "추적 우선순위" : "만족도 평가", `${voteButton.dataset.choice} · ${title}`);
+          pushActivity(action.includes("우선순위") ? "확인 우선순위" : "만족도 평가", `${voteButton.dataset.choice} · ${title}`);
           showToast(`${voteButton.dataset.choice}으로 ${action}했습니다.`);
           return;
         }
