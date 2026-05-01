@@ -699,6 +699,176 @@ CREATE TABLE cost_ledger (
 
 ---
 
+## 9.4 커뮤니티 집계 테이블 (PRD §3.4–§3.7)
+
+### 9.4.1 patch_releases (패치 목록)
+
+운영자가 등록하는 패치 출시 항목. 평가의 대상.
+
+```sql
+CREATE TYPE patch_kind AS ENUM ('live', 'test_server');
+
+CREATE TABLE patch_releases (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  title TEXT NOT NULL,
+  patch_date DATE NOT NULL,
+  kind patch_kind NOT NULL DEFAULT 'live',
+  official_url TEXT,
+
+  rating_open_until TIMESTAMPTZ,        -- 평가 창 종료 시각 (NULL = 마감)
+  avg_rating NUMERIC(3, 2),             -- 캐시 (트리거 갱신)
+  rating_count INTEGER NOT NULL DEFAULT 0,
+
+  created_by UUID REFERENCES users(id),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX idx_patch_releases_date ON patch_releases(patch_date DESC);
+```
+
+### 9.4.2 patch_ratings (패치 평가 — PRD §3.4)
+
+```sql
+CREATE TYPE patch_expectation AS ENUM ('below', 'met', 'above');
+
+CREATE TABLE patch_ratings (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  patch_id UUID NOT NULL REFERENCES patch_releases(id) ON DELETE CASCADE,
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+
+  rating SMALLINT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+  expectation patch_expectation NOT NULL,
+
+  voter_weight NUMERIC(4, 2) NOT NULL DEFAULT 1.00,
+  voter_is_verified BOOLEAN NOT NULL DEFAULT FALSE,
+
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+
+  UNIQUE (patch_id, user_id)
+);
+
+CREATE INDEX idx_patch_ratings_patch ON patch_ratings(patch_id);
+```
+
+### 9.4.3 issues (공감 이슈 보드 — PRD §3.5)
+
+```sql
+CREATE TABLE issues (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  author_id UUID REFERENCES users(id) ON DELETE SET NULL,
+
+  text TEXT NOT NULL CHECK (char_length(text) <= 100),
+  category post_category NOT NULL DEFAULT 'other',  -- 팩트체크 카테고리 재사용
+
+  -- 병합
+  merged_into UUID REFERENCES issues(id),
+
+  upvote_count INTEGER NOT NULL DEFAULT 0,          -- 캐시 (트리거 갱신)
+
+  -- 운영 신뢰도 응대 추적
+  operator_response_url TEXT,                       -- 운영진 공식 답변 링크
+  responded_at TIMESTAMPTZ,
+
+  status TEXT NOT NULL DEFAULT 'open'
+    CHECK (status IN ('open', 'merged', 'responded', 'closed')),
+
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  deleted_at TIMESTAMPTZ
+);
+
+CREATE INDEX idx_issues_upvotes ON issues(upvote_count DESC)
+  WHERE status = 'open' AND deleted_at IS NULL;
+
+CREATE TABLE issue_upvotes (
+  issue_id UUID NOT NULL REFERENCES issues(id) ON DELETE CASCADE,
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (issue_id, user_id)
+);
+```
+
+### 9.4.4 class_balance_responses (직업 밸런스 인식 — PRD §3.6)
+
+```sql
+CREATE TYPE balance_opinion AS ENUM ('weak', 'ok', 'strong');
+
+CREATE TABLE class_balance_responses (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+
+  character_class TEXT NOT NULL,         -- 예: '세이크리드 가드', '퓨리 파이터'
+  opinion balance_opinion NOT NULL,
+  year_month CHAR(7) NOT NULL,           -- '2026-04'
+
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+
+  UNIQUE (user_id, character_class, year_month)
+);
+
+CREATE INDEX idx_balance_class_month ON class_balance_responses(character_class, year_month);
+
+-- 월별 집계 스냅샷 (조회 최적화)
+CREATE TABLE class_balance_snapshots (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  year_month CHAR(7) NOT NULL,
+  character_class TEXT NOT NULL,
+
+  weak_count INTEGER NOT NULL DEFAULT 0,
+  ok_count INTEGER NOT NULL DEFAULT 0,
+  strong_count INTEGER NOT NULL DEFAULT 0,
+  total_count INTEGER NOT NULL DEFAULT 0,
+
+  generated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+
+  UNIQUE (year_month, character_class)
+);
+```
+
+### 9.4.5 trust_index_snapshots (운영 신뢰도 지수 — PRD §3.7)
+
+```sql
+CREATE TABLE trust_index_snapshots (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  year_month CHAR(7) NOT NULL,
+
+  -- 5개 기준 점수 (0–10)
+  roadmap_score NUMERIC(4, 2) NOT NULL,    -- 로드맵 이행률 (30%)
+  patch_score NUMERIC(4, 2) NOT NULL,      -- 패치 평가 평균 (25%)
+  issue_response_score NUMERIC(4, 2) NOT NULL, -- 공감 이슈 응대율 (20%)
+  tone_score NUMERIC(4, 2) NOT NULL,       -- 응대 품질/톤 LLM (15%)
+  governance_score NUMERIC(4, 2) NOT NULL, -- 거버넌스 일관성 LLM (10%)
+
+  -- 가중 합계
+  composite_score NUMERIC(4, 2) NOT NULL,  -- 0–10
+  composite_verified_score NUMERIC(4, 2),  -- 검증 유저 관점
+  composite_unverified_score NUMERIC(4, 2), -- 미검증 관점
+
+  -- LLM 평가 메타
+  llm_model TEXT NOT NULL DEFAULT 'claude-sonnet-4-6',
+  measurement_runs SMALLINT NOT NULL DEFAULT 5, -- 독립 측정 횟수
+  raw_scores JSONB NOT NULL DEFAULT '[]',   -- 5회 측정값 배열
+
+  -- 근거 참조
+  roadmap_snapshot JSONB,                  -- {total, fulfilled, ...}
+  issue_snapshot JSONB,                    -- {top_n, responded, ...}
+  tone_sources TEXT[],                     -- LLM 평가에 사용된 출처 URL
+  governance_sources TEXT[],
+
+  -- 가중치 (버전별 변경 추적)
+  weights JSONB NOT NULL DEFAULT '{"roadmap":0.30,"patch":0.25,"issue":0.20,"tone":0.15,"governance":0.10}',
+
+  generated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  generated_by UUID REFERENCES users(id),
+
+  UNIQUE (year_month)
+);
+
+CREATE INDEX idx_trust_month ON trust_index_snapshots(year_month DESC);
+```
+
+---
+
 ## 10. 인덱스 전략 요약
 
 | 목적 | 인덱스 |
@@ -803,9 +973,13 @@ CREATE POLICY votes_write ON votes FOR ALL USING (
 0013_reports.sql          → monthly_reports
 0014_audit_abuse.sql      → audit_logs + abuse_reports
 0015_cost_ledger.sql      → cost_ledger
-0016_vote_weight_fn.sql   → compute_vote_weight() 함수
-0017_rls.sql              → RLS 정책 활성화
-0018_seeds.sql            → 첫 운영자 user (시드)
+0016_patch_ratings.sql    → patch_releases + patch_ratings + patch_expectation enum
+0017_issues.sql           → issues + issue_upvotes
+0018_balance.sql          → class_balance_responses + class_balance_snapshots + balance_opinion enum
+0019_trust_index.sql      → trust_index_snapshots
+0020_vote_weight_fn.sql   → compute_vote_weight() 함수
+0021_rls.sql              → RLS 정책 활성화
+0022_seeds.sql            → 첫 운영자 user (시드)
 ```
 
 ---
