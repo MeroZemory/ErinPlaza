@@ -1,0 +1,276 @@
+[
+  {
+    "claim": "이번 4/21 테섭 패치에서 세이크리드 가드 철벽 강타 재사용 대기 시간이 12초에서 8초로 줄었다던데? 진짜 운용 편해지겠는데",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.92,
+    "reasoning": "패치 mabinogi-4893476 본문에 '[철벽 강타] 재사용 대기 시간 12초 → 8초'로 명시. 모든 주장 확인됨.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893476",
+    "_note": "all_true: 재사용 대기 시간 12→8초 직접 명시"
+  },
+  {
+    "claim": "배리어블 거너 래피드 파이어 이번에 너프됐대. 최대 사용 가능 시간이 5초에서 7초로 늘어났다던데 이게 너프 맞음? ㅋㅋ",
+    "expected_false_elements": ["최대 사용 가능 시간 변경 방향이 반대 — 실제는 5초→3초 단축인데 주장은 5초→7초 증가라 주장"],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.88,
+    "reasoning": "패치 mabinogi-4893484에 '[래피드 파이어] 최대 사용 가능 시간 5초→3초'로 명시. 방향이 정반대.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893484",
+    "_note": "has_false: 실제 5→3 단축인데 5→7 증가라 주장"
+  },
+  {
+    "claim": "이번 4/16 정식 패치에 길드 상점에서 글렌 베르나 추가 입장권 가격이 6,000 길드코인에서 4,000 길드코인으로 인하됐다는데 ㅎㅎ 이정도면 길드 미션 파밍할 만하네",
+    "expected_false_elements": ["변경 가격이 4,000이 아닌 5,000 길드코인 (4,000→2,000은 크롬 바스 추가 입장권 수치)"],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.72,
+    "reasoning": "패치 mabinogi-4893464에 글렌 베르나 추가 입장권 6,000→5,000 명시. 도착가만 틀림.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893464",
+    "_note": "has_false: 도착가 4,000 주장이나 실제 5,000"
+  },
+  {
+    "claim": "다음 달에 신규 대형 레이드 던전이 추가된다는 얘기 들었는데 진짜임? 보스가 3페이즈에 광역기 도배라던데",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": ["다음 달 신규 대형 레이드 던전 추가 여부", "보스 3페이즈 광역기 사양"],
+    "expected_confidence": 0.3,
+    "reasoning": "보유한 패치노트에 신규 레이드 던전 예고 없음. 미래 풍문 검증 불가.",
+    "expected_source_url": "",
+    "_note": "cannot_verify: 12개 패치 어디에도 신규 레이드 예고 없음"
+  },
+  {
+    "claim": "마비노기 낚시 시스템 이번 패치에서 손봤다던데, 미끼 소모량 줄어서 입질 잘 잡힌다는 게 사실?",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": ["낚시 미끼 소모량 변경 여부", "입질 빈도 변화"],
+    "expected_confidence": 0.28,
+    "reasoning": "12개 패치노트 본문에 '낚시' 키워드 자체가 등장하지 않음.",
+    "expected_source_url": "",
+    "_note": "cannot_verify: 낚시/미끼/입질 언급 전무"
+  },
+  {
+    "claim": "4/30 정식 패치에서 모모 클로버 사인이 더이상 중첩 안 되고 1회 소환에 추가 대미지 15% 고정으로 바뀐다던데 진짜?",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.93,
+    "reasoning": "패치 mabinogi-4893489와 4893480 두 공지에서 동일 내용 확인.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893489",
+    "_note": "all_true: 중첩 제거 + 15% 고정 두 공지에서 확인"
+  },
+  {
+    "claim": "4/23 테섭에서 세인트 바드 음파의 세례 회복 효과 적용 범위가 15m에서 20m로 늘었다는데 맞아?",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.9,
+    "reasoning": "패치 mabinogi-4893484에 '[음파의 세례] 회복 효과의 적용 범위: 15m → 20m' 명시.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893484",
+    "_note": "all_true: '15m → 20m' 명시"
+  },
+  {
+    "claim": "4/23 테섭 패치에서 무리아스의 유물 심판의 일격 옵션 최대치가 600%에서 1000%로 올랐다던데 사실임?",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.9,
+    "reasoning": "패치 mabinogi-4893484에 '[심판의 일격] 옵션 최대 600% → 최대 1000%' 명시.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893484",
+    "_note": "all_true: '최대 600% → 최대 1000%' 명시"
+  },
+  {
+    "claim": "4/23 정식 패치에 브리 레흐 던전에서 골렘 연성 스킬로 골렘 소환한 파티원이 있으면 보상 상자가 안 열리게 변경된다는 거 진짜야?",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.9,
+    "reasoning": "패치 mabinogi-4893477에 동일 문구 직접 명시.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893477",
+    "_note": "all_true: 본문 문구와 동일"
+  },
+  {
+    "claim": "4/16 정식 패치로 길드 상점 2단계에 브리 레흐 던전 통행증이 9,000 길드코인에 신규 추가됐다며?",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.9,
+    "reasoning": "패치 mabinogi-4893464에 '브리 레흐 던전 통행증 / 9,000 길드 코인 / 계정 단위 주 1회' 명시.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893464",
+    "_note": "all_true: 가격·등급·아이템 모두 정확"
+  },
+  {
+    "claim": "4/16 정식 패치로 길드홀에 길드 인챈트 도우미가 추가됐는데 인챈트 소각도 부탁할 수 있다며? ㅇㅇ?",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.92,
+    "reasoning": "패치 mabinogi-4893464에 '길드 인챈트 도우미 추가, 인챈트·인챈트 소각 가능' 명시.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893464",
+    "_note": "all_true: 본문 문구와 동일"
+  },
+  {
+    "claim": "4/30 모모 개선으로 1마리 초과 보유한 모모는 마리당 수표 5500만으로 교환할 수 있는 보상 옵션이 생긴다던데 진짜야?",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.9,
+    "reasoning": "패치 mabinogi-4893480에 '수표(5500만) 보상' 직접 명시. 수령 시 모모 삭제 조건은 부수 정보 — 거짓 요소 아님.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893480",
+    "_note": "all_true: 클레임은 '옵션 존재'이고 그것은 사실. 삭제 조건 누락은 부수 정보"
+  },
+  {
+    "claim": "이번 4/23 테섭에 래피드 파이어 대미지 계수가 1랭크 기준 400%에서 500%로 올랐다던데 ㄱㅊ?",
+    "expected_false_elements": ["대미지 계수 변경치가 500%가 아닌 720% (실제: 400%→720%)"],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.88,
+    "reasoning": "패치 mabinogi-4893484에 '400%→720%' 명시. 도착값 500% 주장이 틀림.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893484",
+    "_note": "has_false: 실제 400→720인데 400→500이라 주장"
+  },
+  {
+    "claim": "4/16 정식 패치로 글렌 베르나 추가 입장권이 길드 상점에서 8,000 길드코인에서 5,000으로 인하됐다는데 ㅋㅋ 인하 폭 ㄷㄷ",
+    "expected_false_elements": ["출발가가 8,000이 아닌 6,000 길드코인 (실제: 6,000→5,000)"],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.75,
+    "reasoning": "패치 mabinogi-4893464에 '6,000→5,000' 명시. 도착가·방향·아이템은 맞고 출발가만 틀림.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893464",
+    "_note": "has_false: 출발가만 틀림(8,000 vs 실제 6,000)"
+  },
+  {
+    "claim": "4/23 테섭에서 광휘의 단죄 스킬이 피격되면 적이 넉백된다고 변경됐다던데 진짜?",
+    "expected_false_elements": ["변경 방향이 반대 — 실제는 '넉백되지 않고 제자리에 다운'으로 변경, 주장은 '넉백된다'고 정반대"],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.82,
+    "reasoning": "패치 mabinogi-4893484에 '넉백되지 않고 제자리에 다운'으로 변경된다 명시. 주장과 정반대.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893484",
+    "_note": "has_false: 실제 '넉백 제거', 주장은 '넉백 추가'"
+  },
+  {
+    "claim": "4/21 테섭에 광휘의 단죄 1단계 대미지 공식 윈드밀 비율이 200%에서 300%로 올라갔다는데 ㄹㅇ?",
+    "expected_false_elements": ["윈드밀 대미지 비율이 300%가 아닌 150%로 하향 변경 (실제: 200%→150%)"],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.83,
+    "reasoning": "패치 mabinogi-4893476에 '윈드밀 대미지의 200%→150%' 명시. 방향과 수치 모두 틀림.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893476",
+    "_note": "has_false: 실제 200→150 하향인데 200→300 상향이라 주장"
+  },
+  {
+    "claim": "4/16 정식 패치로 길드 미션 [길드 협동 작전 : 모쿠르칼피 탐색] 보상이 1000 GP 주간 최대 3회로 변경됐대",
+    "expected_false_elements": ["길드 포인트 보상이 1,000 GP가 아닌 800 GP (미션명·빈도는 정확)"],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.75,
+    "reasoning": "패치 mabinogi-4893464에 '800 GP 주간 최대 3회' 명시. GP 수치만 틀림.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893464",
+    "_note": "has_false: 미션·형태·빈도 일치, GP 수치만 틀림(1000 vs 800)"
+  },
+  {
+    "claim": "4/9 패치에서 마비노기X바람의나라 콜라보 이벤트 시작이 지연됐는데 결국 그날 안에 정상화는 못 됐다더라",
+    "expected_false_elements": ["같은 날(4/9) 오후 1시 13분에 수정 완료되어 정상화됨 — '그날 안에 정상화 못 됐다'는 주장이 거짓"],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.85,
+    "reasoning": "공지 mabinogi-4893462에 '4/9(목) 오후 1시 13분에 수정됐습니다' 명시.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893462",
+    "_note": "has_false: 4/9 오후에 정상화 완료됐다고 명시"
+  },
+  {
+    "claim": "4/16 정식 패치로 에린의 정기 2차 타이틀에 신규 5종이 추가됐는데 그중에 마누스 타이틀은 힐링 효과 30% 증가에 부상 치료 5%라던데",
+    "expected_false_elements": ["힐링 효과 증가량이 30%가 아닌 20% (부상 치료 5%와 신규 5종 추가는 정확)"],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.7,
+    "reasoning": "패치 mabinogi-4893464에 '힐링 효과 20% 증가' 명시. 수치 하나만 틀림.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893464",
+    "_note": "has_false: 힐링 효과 증가율만 틀림(30% vs 실제 20%)"
+  },
+  {
+    "claim": "4/16 패치로 길드 협동 작전 : 사막 드래곤 탐색을 길드원 1명만 클리어해도 길드 포인트 보관 한도가 4000까지 늘어난다던데 진짜야?",
+    "expected_false_elements": [
+      "미션명이 사막 드래곤이 아닌 실반 드래곤",
+      "인원 조건이 1명이 아닌 5명",
+      "효과가 GP 보관 한도 증가가 아닌 길드 상점 1단계 아이템 추가 (GP 한도 4000은 실반 드래곤 5명 클리어 효과)"
+    ],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.9,
+    "reasoning": "패치 mabinogi-4893464에서 사막 드래곤의 길드 전용 효과는 상점 아이템 추가이고, GP 보관 한도 증가는 실반 드래곤 5명 클리어 효과. 미션명·인원·효과 세 항목 모두 오류.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893464",
+    "_note": "has_false: 미션명·인원·효과 세 항목 동시 오류"
+  },
+  {
+    "claim": "4월 마비노기 커넥트 행사가 4/25 토요일 오후 3시부터 넥슨 판교 GB1 사옥 1층에서 열린다며?",
+    "expected_false_elements": ["시작 시각이 오후 3시가 아닌 오후 2시 (날짜·장소는 정확)"],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.72,
+    "reasoning": "공지 mabinogi-4893469에 '오후 2시~오후 10시, 넥슨 판교 GB1 사옥 1층' 명시. 시작 시각만 틀림.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893469",
+    "_note": "has_false: 날짜·장소 정확, 시작 시각만 틀림(오후 3시 vs 실제 오후 2시)"
+  },
+  {
+    "claim": "이번 4/16 테섭 세이크리드 가드 개편 버그 리포트 이벤트가 5/13까지 연장되면서 우수자 넥슨캐시 지급일도 5/28(목)로 미뤄졌다며? 그래도 1주일이나 더 시간 생긴 거 ㄴㅇㅅ",
+    "expected_false_elements": ["연장 기간이 1주일이 아닌 약 2주 (4/29→5/13, 약 14일 연장)"],
+    "expected_cannot_verify_aspects": [],
+    "expected_confidence": 0.7,
+    "reasoning": "공지 mabinogi-4893468에 5/13까지 연장, 5/28 지급 명시. 연장·날짜는 맞지만 '1주일'이 아닌 약 14일.",
+    "expected_source_url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893468",
+    "_note": "has_false: 연장·날짜 정확, 연장 기간 표현만 틀림(1주일 vs 실제 약 2주)"
+  },
+  {
+    "claim": "마비노기에 신규 펫 등급 '레전더리'가 추가됐다는 거 봤는데 ㄹㅇ?",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": ["신규 레전더리 펫 등급 추가 여부"],
+    "expected_confidence": 0.25,
+    "reasoning": "12개 패치노트에 레전더리 펫 등급 추가 언급 없음.",
+    "expected_source_url": "",
+    "_note": "cannot_verify: 레전더리 펫 등급 관련 언급 전무"
+  },
+  {
+    "claim": "마비노기에서 음악 스킬 작곡 시스템이 5월에 대대적으로 개편된다고 들었는데 진짜인가요?",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": ["음악 스킬 작곡 시스템 대규모 개편 여부"],
+    "expected_confidence": 0.28,
+    "reasoning": "12개 패치에 작곡 시스템 자체 개편 언급 없음. 세인트 바드 아르카나 조정과는 별개.",
+    "expected_source_url": "",
+    "_note": "cannot_verify: 작곡 시스템 개편 언급 없음"
+  },
+  {
+    "claim": "마비노기 5월 업데이트로 신규 종족 '엘프 변종'이 추가될 예정이라는 루머 돌던데 사실인지?",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": ["신규 종족 '엘프 변종' 추가 여부"],
+    "expected_confidence": 0.22,
+    "reasoning": "12개 패치에 신규 종족 추가 관련 언급 없음.",
+    "expected_source_url": "",
+    "_note": "cannot_verify: 신규 종족 예고 전무"
+  },
+  {
+    "claim": "다음 시즌부터 마비노기에 PvP 랭킹전 모드가 정식 추가된다고 하더라 ㅇㅇ",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": ["PvP 랭킹전 모드 추가 여부"],
+    "expected_confidence": 0.25,
+    "reasoning": "12개 패치에 PvP 관련 언급 전무.",
+    "expected_source_url": "",
+    "_note": "cannot_verify: PvP 관련 언급 전무"
+  },
+  {
+    "claim": "이번에 마비노기에 새로 요리 시스템 대규모 개편 들어가서 요리 등급도 새로 추가됐다는 글 본 거 같은데 ㄹㅇ임?",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": ["요리 시스템 대규모 개편 및 요리 등급 추가 여부"],
+    "expected_confidence": 0.3,
+    "reasoning": "12개 패치 본문에 요리 시스템 개편 언급 없음.",
+    "expected_source_url": "",
+    "_note": "cannot_verify: 요리 시스템 개편 언급 없음"
+  },
+  {
+    "claim": "마비노기 연금술이 이번 패치에서 전체적으로 상향됐다던데 정확히 어느 스킬이 얼마나 올랐는지 알려주는 사람?",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": ["연금술 스킬 전체 상향 여부 및 세부 수치"],
+    "expected_confidence": 0.3,
+    "reasoning": "연금술 관련 언급은 포션·타이틀 옵션 등 부수 항목뿐, 스킬 자체 전반적 상향은 없음.",
+    "expected_source_url": "",
+    "_note": "cannot_verify: 연금술 스킬 전반적 상향 조정 없음"
+  },
+  {
+    "claim": "마비노기 길드 토벌전 신규 보스가 5월 둘째 주에 들어온다는 게 사실?",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": ["5월 둘째 주 길드 토벌전 신규 보스 추가 여부"],
+    "expected_confidence": 0.25,
+    "reasoning": "12개 패치에 길드 토벌전 신규 보스 예고 없음.",
+    "expected_source_url": "",
+    "_note": "cannot_verify: 신규 보스 관련 언급 없음"
+  },
+  {
+    "claim": "이번 4월에 환생 시스템이 손질돼서 환생 시 능력치 보너스 폭이 커졌다는데 진짜?",
+    "expected_false_elements": [],
+    "expected_cannot_verify_aspects": ["환생 시 능력치 보너스 폭 변경 여부"],
+    "expected_confidence": 0.25,
+    "reasoning": "12개 패치 본문에 '환생' 키워드 자체가 등장하지 않음.",
+    "expected_source_url": "",
+    "_note": "cannot_verify: 환생 키워드 자체가 패치에 없음"
+  }
+]

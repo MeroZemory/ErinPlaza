@@ -1,0 +1,1338 @@
+{
+  "summary": {
+    "index_model": "voyage-4-large",
+    "query_model": "voyage-4-lite",
+    "accuracy": 1.0,
+    "avg_fact_check_cost_usd": 0.03781546999999999,
+    "p95_fact_check_latency_ms": 15378.282614989435,
+    "source_presence_rate": 0.6666666666666666,
+    "index_cost_usd": 0.00199224,
+    "total_query_embed_cost_usd": 2.9100000000000003e-05,
+    "total_cost_usd": 1.1364854399999997,
+    "n_claims": 30
+  },
+  "results": [
+    {
+      "claim": "이번 4/21 테섭 패치에서 세이크리드 가드 철벽 강타 재사용 대기 시간이 12초에서 8초로 줄었다던데? 진짜 운용 편해지겠는데",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "all_true",
+      "actual_bucket": "all_true",
+      "match": true,
+      "confidence": 0.97,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0529305,
+      "fact_check_latency_ms": 7512.247800012119,
+      "retrieved_titles": [
+        "[공지] 4/21(화) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [],
+        "confidence": 0.97,
+        "reasoning": "출처 1(4/21 테스트 서버 패치 공지)에 [철벽 강타] 재사용 대기 시간이 기존 12초에서 8초로 변경된다고 표 형태로 명확히 명시되어 있습니다. 클레임의 모든 수치(12초→8초)와 패치 일자(4/21 테섭)가 출처와 정확히 일치합니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893476",
+            "title": "[공지] 4/21(화) 테스트 서버 패치 작업 변경점 안내",
+            "quote": "재사용 대기 시간 | 12초 | 8초",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [
+          "테스트 서버 기준 변경 사항이며, 정식 서버 반영 여부 및 시점은 별도 확인이 필요합니다."
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "배리어블 거너 래피드 파이어 이번에 너프됐대. 최대 사용 가능 시간이 5초에서 7초로 늘어났다던데 이게 너프 맞음? ㅋㅋ",
+      "expected_false_elements": [
+        "최대 사용 가능 시간 변경 방향이 반대 — 실제는 5초→3초 단축인데 주장은 5초→7초 증가라 주장"
+      ],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [
+        "최대 사용 가능 시간이 5초에서 7초로 늘어났다는 주장은 거짓 — 실제 변경은 5초→3초 단축(감소)이며, 증가가 아님"
+      ],
+      "actual_cannot_verify_aspects": [
+        "해당 변경이 '너프'인지 '버프'인지에 대한 종합적 판단 (대미지 계수 400%→720% 상향, 불릿 스톰 반영 비율 5%→8% 상향, 마지막 공격 대미지 증가 효과 삭제 등 복합적 변경이 포함되어 있어 단순 너프/버프로 단정하기 어려움)"
+      ],
+      "expected_bucket": "has_false",
+      "actual_bucket": "has_false",
+      "match": true,
+      "confidence": 0.97,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.049787399999999996,
+      "fact_check_latency_ms": 14755.401400034316,
+      "retrieved_titles": [
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/21(화) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [
+          "최대 사용 가능 시간이 5초에서 7초로 늘어났다는 주장은 거짓 — 실제 변경은 5초→3초 단축(감소)이며, 증가가 아님"
+        ],
+        "cannot_verify_aspects": [
+          "해당 변경이 '너프'인지 '버프'인지에 대한 종합적 판단 (대미지 계수 400%→720% 상향, 불릿 스톰 반영 비율 5%→8% 상향, 마지막 공격 대미지 증가 효과 삭제 등 복합적 변경이 포함되어 있어 단순 너프/버프로 단정하기 어려움)"
+        ],
+        "confidence": 0.97,
+        "reasoning": "출처 1(4/23 테스트 서버 패치노트)에 '[래피드 파이어] 최대 사용 가능 시간이 5초에서 3초로 변경됩니다'라고 명시되어 있습니다. 클레임은 '5초에서 7초로 늘어났다'고 주장하나, 실제 변경은 반대 방향(단축)이며 수치도 다릅니다. 한편 같은 패치에서 대미지 계수 상향(400%→720%), 불릿 스톰 반영 비율 상향(5%→8%), 마지막 공격 대미지 증가 효과 삭제 등 복합적인 변경이 함께 이루어졌으므로, 전체적으로 너프인지 여부는 출처만으로 단정하기 어렵습니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893484",
+            "title": "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+            "quote": "최대 사용 가능 시간이 5초에서 3초로 변경됩니다.",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [
+          "해당 변경은 테스트 서버 기준(2026-04-23)이며, 정식 서버 반영 여부 및 시점은 별도 확인 필요",
+          "래피드 파이어에는 사용 시간 단축 외에도 대미지 계수 상향, 불릿 스톰 반영 비율 상향, 마지막 공격 대미지 증가 효과 삭제, 9단계 링크 효과 변경 등 복합적인 조정이 포함되어 있어 단순 너프/버프 판단은 별도 분석 필요"
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "이번 4/16 정식 패치에 길드 상점에서 글렌 베르나 추가 입장권 가격이 6,000 길드코인에서 4,000 길드코인으로 인하됐다는데 ㅎㅎ 이정도면 길드 미션 파밍할 만하네",
+      "expected_false_elements": [
+        "변경 가격이 4,000이 아닌 5,000 길드코인 (4,000→2,000은 크롬 바스 추가 입장권 수치)"
+      ],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [
+        "글렌 베르나 추가 입장권의 변경 가격이 4,000 길드 코인이 아닌 5,000 길드 코인 (6,000→5,000으로 인하되었으며, 4,000→2,000으로 인하된 것은 크롬 바스 추가 입장권의 수치임)"
+      ],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "has_false",
+      "actual_bucket": "has_false",
+      "match": true,
+      "confidence": 0.97,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0378564,
+      "fact_check_latency_ms": 11996.805100003257,
+      "retrieved_titles": [
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/16(목) 패치 후 확인된 현상 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [
+          "글렌 베르나 추가 입장권의 변경 가격이 4,000 길드 코인이 아닌 5,000 길드 코인 (6,000→5,000으로 인하되었으며, 4,000→2,000으로 인하된 것은 크롬 바스 추가 입장권의 수치임)"
+        ],
+        "cannot_verify_aspects": [],
+        "confidence": 0.97,
+        "reasoning": "출처(source id=1)의 4/16 정식 패치 변경점 안내에 길드 상점 2단계 아이템 가격 조정 표가 명시되어 있습니다. 글렌 베르나 추가 입장권은 6,000 길드 코인에서 5,000 길드 코인으로 인하되었으며, 4,000→2,000으로 인하된 것은 별도 아이템인 크롬 바스 추가 입장권입니다. 클레임은 도착 가격을 4,000으로 잘못 주장하고 있으며, 이는 크롬 바스 추가 입장권의 기존 가격(4,000)과 혼동한 것으로 보입니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893464",
+            "title": "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+            "quote": "글렌 베르나 추가 입장권\t6,000 길드 코인\t5,000 길드 코인\n크롬 바스 추가 입장권\t4,000 길드 코인\t2,000 길드 코인",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [
+          "클레임의 '4,000'은 크롬 바스 추가 입장권의 기존 가격(4,000)과 일치하여, 두 아이템의 수치를 혼동했을 가능성이 높음"
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "다음 달에 신규 대형 레이드 던전이 추가된다는 얘기 들었는데 진짜임? 보스가 3페이즈에 광역기 도배라던데",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [
+        "다음 달 신규 대형 레이드 던전 추가 여부",
+        "보스 3페이즈 광역기 사양"
+      ],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [
+        "다음 달 신규 대형 레이드 던전 추가 여부",
+        "신규 보스의 페이즈 구성(3페이즈 여부)",
+        "신규 보스의 광역기 패턴 존재 여부"
+      ],
+      "expected_bucket": "cannot_verify",
+      "actual_bucket": "cannot_verify",
+      "match": true,
+      "confidence": 0.1,
+      "sources_count": 0,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0451554,
+      "fact_check_latency_ms": 11162.362300092354,
+      "retrieved_titles": [
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/21(화) 테스트 서버 패치 작업 변경점 안내",
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [
+          "다음 달 신규 대형 레이드 던전 추가 여부",
+          "신규 보스의 페이즈 구성(3페이즈 여부)",
+          "신규 보스의 광역기 패턴 존재 여부"
+        ],
+        "confidence": 0.1,
+        "reasoning": "검색된 출처(4/16, 4/21, 4/23, 4/30 패치노트)에는 신규 대형 레이드 던전 추가에 관한 내용이 전혀 등장하지 않습니다. 기존 던전([브리 레흐], [글렌 베르나] 등)의 패턴 개편·버그 수정, 세이크리드 가드·배리어블 거너 스킬 조정, 길드 시스템 개편 등이 주요 내용이며, 클레임에서 언급된 '신규 레이드 던전', '3페이즈 보스', '광역기 도배' 관련 정보는 어떤 출처에서도 확인되지 않습니다. 출처 부재이므로 거짓으로 판정할 수 없고, 검증 불가 항목으로 분류합니다.",
+        "sources_used": [],
+        "caveats": [
+          "제공된 출처는 2026년 4월 기준 패치노트 4건으로, 이후 또는 별도 업데이트 예고 공지가 존재할 경우 결론이 달라질 수 있습니다.",
+          "신규 레이드 던전 관련 공지·예고 자료가 RAG에 포함되지 않았을 가능성이 있으므로 추가 출처 확인이 필요합니다."
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "마비노기 낚시 시스템 이번 패치에서 손봤다던데, 미끼 소모량 줄어서 입질 잘 잡힌다는 게 사실?",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [
+        "낚시 미끼 소모량 변경 여부",
+        "입질 빈도 변화"
+      ],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [
+        "낚시 시스템 변경 여부 (이번 패치 포함 전반)",
+        "미끼 소모량 변경 여부",
+        "입질 빈도 또는 입질 감지 관련 변경 여부"
+      ],
+      "expected_bucket": "cannot_verify",
+      "actual_bucket": "cannot_verify",
+      "match": true,
+      "confidence": 0.1,
+      "sources_count": 0,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0241824,
+      "fact_check_latency_ms": 10238.520800019614,
+      "retrieved_titles": [
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/16(목) 패치 후 확인된 현상 안내",
+        "[공지] (내용추가1) 4/23(목) 패치 후 확인된 현상 안내",
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [
+          "낚시 시스템 변경 여부 (이번 패치 포함 전반)",
+          "미끼 소모량 변경 여부",
+          "입질 빈도 또는 입질 감지 관련 변경 여부"
+        ],
+        "confidence": 0.1,
+        "reasoning": "검색된 출처(4/23 정식 서버 패치, 4/30 정식 서버 패치, 4/23 테스트 서버 패치, 패치 후 확인된 현상 공지 등) 어디에도 낚시 시스템, 미끼 소모량, 입질 관련 변경 사항이 전혀 언급되어 있지 않습니다. 해당 패치들은 모모 캐릭터 스킬, 브리 레흐 던전 패턴, 세인트 바드·배리어블 거너·세이크리드 가드 아르카나 조정, 길드 미션 오류 수정 등을 다루고 있습니다. 클레임을 직접 반증하는 출처도 없으므로 false_elements는 비워두되, 판단 자체가 불가능한 상태입니다.",
+        "sources_used": [],
+        "caveats": [
+          "낚시 시스템 관련 패치 공지가 검색 결과에 포함되지 않았습니다. 해당 내용이 별도 공지나 다른 패치 노트에 존재할 가능성을 배제할 수 없으므로 추가 출처 확인이 필요합니다."
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "4/30 정식 패치에서 모모 클로버 사인이 더이상 중첩 안 되고 1회 소환에 추가 대미지 15% 고정으로 바뀐다던데 진짜?",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "all_true",
+      "actual_bucket": "all_true",
+      "match": true,
+      "confidence": 0.97,
+      "sources_count": 2,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0407364,
+      "fact_check_latency_ms": 12399.185199989006,
+      "retrieved_titles": [
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/30(목) 엉뚱한/수줍은/도도한/차분한 모모 개선 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [],
+        "confidence": 0.97,
+        "reasoning": "출처 1(4/30 정식 서버 패치 변경점 안내)과 출처 2(모모 개선 안내) 모두 클레임의 핵심 내용을 명확히 뒷받침합니다. ① 클로버 사인이 더 이상 중첩되지 않는다는 점, ② 1회 소환 시 추가 대미지 15%가 고정 적용된다는 점이 두 출처 모두에서 일치하여 확인됩니다. 클레임의 모든 sub-claim이 출처와 일치하므로 거짓 요소가 없습니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893489",
+            "title": "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+            "quote": "모모 소환 시, 주변 적에게 클로버 표식을 남기며 일정 시간 동안 추가 대미지(15%)를 입힙니다. - 클로버 사인은 더 이상 중첩되지 않습니다.",
+            "relevance": 0.99
+          },
+          {
+            "id": "2",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893480",
+            "title": "[공지] 4/30(목) 엉뚱한/수줍은/도도한/차분한 모모 개선 안내",
+            "quote": "모모 동물 캐릭터의 '클로버 사인' (소환스킬)의 클로버 표식의 중첩 기능이 제거되며, 1회 소환 시 기존 최대 중첩 효과가 적용됩니다. (추가 대미지 15%)",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "4/23 테섭에서 세인트 바드 음파의 세례 회복 효과 적용 범위가 15m에서 20m로 늘었다는데 맞아?",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "all_true",
+      "actual_bucket": "all_true",
+      "match": true,
+      "confidence": 0.97,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0417624,
+      "fact_check_latency_ms": 9170.1070999261,
+      "retrieved_titles": [
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/21(화) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/16(목) 패치 후 확인된 현상 안내",
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [],
+        "confidence": 0.97,
+        "reasoning": "출처 1(4/23 테스트 서버 패치 변경점 안내)에 '[세인트 바드]의 [음파의 세례] 스킬의 사양이 개선됩니다. - 회복 효과의 적용 범위가 변경됩니다. : 15m → 20m'라고 명시되어 있습니다. 클레임의 내용(15m에서 20m로 증가)과 정확히 일치하므로 거짓 요소가 없습니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893484",
+            "title": "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+            "quote": "회복 효과의 적용 범위가 변경됩니다.\n: 15m → 20m",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [
+          "테스트 서버 기준 변경 사항이므로 정식 서버 반영 여부 및 시점은 별도 확인 필요"
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "4/23 테섭 패치에서 무리아스의 유물 심판의 일격 옵션 최대치가 600%에서 1000%로 올랐다던데 사실임?",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "all_true",
+      "actual_bucket": "all_true",
+      "match": true,
+      "confidence": 0.97,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0433644,
+      "fact_check_latency_ms": 7539.319900097325,
+      "retrieved_titles": [
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/21(화) 테스트 서버 패치 작업 변경점 안내",
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [],
+        "confidence": 0.97,
+        "reasoning": "출처 1(4/23 테스트 서버 패치 변경점 안내)에 '[무리아스의 유물] 중 [심판의 일격] 스킬 관련 옵션의 수치가 변경됩니다. 기존 최대 600% → 변경 최대 1000%'라고 명시되어 있습니다. 클레임의 내용(600%→1000% 상향)과 정확히 일치하므로 거짓 요소가 없습니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893484",
+            "title": "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+            "quote": "◈ [무리아스의 유물] 중 [심판의 일격] 스킬 관련 옵션의 수치가 변경됩니다. 기존 최대 600% → 변경 최대 1000%",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [
+          "해당 변경은 테스트 서버 기준이며, 정식 서버 반영 여부 및 시점은 별도 확인이 필요합니다."
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "4/23 정식 패치에 브리 레흐 던전에서 골렘 연성 스킬로 골렘 소환한 파티원이 있으면 보상 상자가 안 열리게 변경된다는 거 진짜야?",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "all_true",
+      "actual_bucket": "all_true",
+      "match": true,
+      "confidence": 0.97,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0434664,
+      "fact_check_latency_ms": 11531.144100008532,
+      "retrieved_titles": [
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/21(화) 테스트 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [],
+        "confidence": 0.97,
+        "reasoning": "source id=1 (4/23 정식 서버 패치 작업 변경점 안내)에 '[브리 레흐] 던전에서 [골렘 연성] 스킬로 골렘을 소환한 파티원이 있을 경우, 보상 상자가 열리지 않도록 변경됩니다.'라고 명확히 명시되어 있습니다. 클레임의 내용(브리 레흐 던전, 골렘 연성 스킬로 골렘 소환한 파티원 존재 시, 보상 상자 미개방, 4/23 정식 패치)이 출처와 정확히 일치합니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893477",
+            "title": "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+            "quote": "[브리 레흐] 던전에서 [골렘 연성] 스킬로 골렘을 소환한 파티원이 있을 경우, 보상 상자가 열리지 않도록 변경됩니다.",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "4/16 정식 패치로 길드 상점 2단계에 브리 레흐 던전 통행증이 9,000 길드코인에 신규 추가됐다며?",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "all_true",
+      "actual_bucket": "all_true",
+      "match": true,
+      "confidence": 0.97,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0422124,
+      "fact_check_latency_ms": 8669.070099946111,
+      "retrieved_titles": [
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/16(목) 패치 후 확인된 현상 안내",
+        "[공지] 4/21(화) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [],
+        "confidence": 0.97,
+        "reasoning": "출처 1(4/16 정식 서버 패치 변경점 안내)에 길드 상점 신규 아이템 추가 내역이 표 형태로 명시되어 있으며, '길드 상점 2단계 / 브리 레흐 던전 통행증 / 9,000 길드 코인 / 계정 단위 주 1회'라고 정확히 기재되어 있습니다. 클레임의 모든 요소(패치 시점 4/16, 길드 상점 2단계, 브리 레흐 던전 통행증, 9,000 길드코인, 신규 추가)가 출처와 일치합니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893464",
+            "title": "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+            "quote": "길드 상점 2단계 | 브리 레흐 던전 통행증 | 9,000 길드 코인 | 계정 단위 주 1회",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "4/16 정식 패치로 길드홀에 길드 인챈트 도우미가 추가됐는데 인챈트 소각도 부탁할 수 있다며? ㅇㅇ?",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "all_true",
+      "actual_bucket": "all_true",
+      "match": true,
+      "confidence": 0.97,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0357924,
+      "fact_check_latency_ms": 10095.415699994192,
+      "retrieved_titles": [
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/16(목) 패치 후 확인된 현상 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [],
+        "confidence": 0.97,
+        "reasoning": "출처 1(4/16 정식 서버 패치 변경점 안내)에 '길드홀에 있는 [길드 인챈트 도우미]를 통해 인챈트와 인챈트 소각을 부탁할 수 있습니다.'라고 명시되어 있습니다. 클레임의 두 가지 sub-claim — ①4/16 정식 패치로 길드홀에 길드 인챈트 도우미가 추가됨, ②인챈트 소각도 부탁할 수 있음 — 모두 출처와 정확히 일치합니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893464",
+            "title": "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+            "quote": "길드홀에 있는 [길드 인챈트 도우미]를 통해 인챈트와 인챈트 소각을 부탁할 수 있습니다.",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [
+          "단, [길드 인챈트 도우미] 이용은 길드 전용 효과 중 하나로, [길드 납품 의뢰] 미션에서 500점 이상을 획득하여 클리어한 길드원이 1명 이상이어야 활성화되는 조건이 있습니다."
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "4/30 모모 개선으로 1마리 초과 보유한 모모는 마리당 수표 5500만으로 교환할 수 있는 보상 옵션이 생긴다던데 진짜야?",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "all_true",
+      "actual_bucket": "all_true",
+      "match": true,
+      "confidence": 0.97,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.032567399999999996,
+      "fact_check_latency_ms": 9735.27429997921,
+      "retrieved_titles": [
+        "[공지] 4/30(목) 엉뚱한/수줍은/도도한/차분한 모모 개선 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/16(목) 패치 후 확인된 현상 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [],
+        "confidence": 0.97,
+        "reasoning": "출처 1(4/30 모모 개선 안내 공지)에 '초과 보유 모모 동물 캐릭터 1마리 당 수표(5500만) 보상'이 선택 보상 옵션 중 하나로 명확히 명시되어 있습니다. 클레임의 핵심 내용(1마리 초과 보유 시 마리당 수표 5500만 교환 보상 옵션 존재)이 출처와 정확히 일치합니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893480",
+            "title": "[공지] 4/30(목) 엉뚱한/수줍은/도도한/차분한 모모 개선 안내",
+            "quote": "초과 보유 모모 동물 캐릭터 1마리 당 수표(5500만) 보상 (보상 획득 시, 선택한 모모는 즉시 삭제)",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [
+          "수표(5500만) 선택 시 해당 모모는 즉시 삭제됩니다. 클레임에는 이 삭제 조건이 언급되지 않았으나, 클레임의 주장 자체가 거짓은 아닙니다.",
+          "보상 선택은 취소·되돌릴 수 없으므로 신중한 선택이 필요합니다."
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "이번 4/23 테섭에 래피드 파이어 대미지 계수가 1랭크 기준 400%에서 500%로 올랐다던데 ㄱㅊ?",
+      "expected_false_elements": [
+        "대미지 계수 변경치가 500%가 아닌 720% (실제: 400%→720%)"
+      ],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [
+        "대미지 계수 변경 수치가 틀림 — 실제는 400%에서 720%로 변경이며, 클레임의 500%는 사실과 다름"
+      ],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "has_false",
+      "actual_bucket": "has_false",
+      "match": true,
+      "confidence": 0.97,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0437304,
+      "fact_check_latency_ms": 8553.223499911837,
+      "retrieved_titles": [
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/21(화) 테스트 서버 패치 작업 변경점 안내",
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [
+          "대미지 계수 변경 수치가 틀림 — 실제는 400%에서 720%로 변경이며, 클레임의 500%는 사실과 다름"
+        ],
+        "cannot_verify_aspects": [],
+        "confidence": 0.97,
+        "reasoning": "출처 1(4/23 테스트 서버 패치 공지)에 '[래피드 파이어] 대미지 계수가 1랭크 기준 400%에서 720%로 변경됩니다'라고 명시되어 있습니다. 클레임은 500%로 상승했다고 주장하나, 실제 변경 수치는 720%입니다. 기존 수치(400%)는 일치하지만 도달 수치(500% vs 720%)가 다릅니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893484",
+            "title": "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+            "quote": "대미지 계수가 1랭크 기준 400%에서 720%로 변경됩니다.",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [
+          "테스트 서버 기준 변경 사항이므로 정식 서버 반영 시 수치가 달라질 수 있음"
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "4/16 정식 패치로 글렌 베르나 추가 입장권이 길드 상점에서 8,000 길드코인에서 5,000으로 인하됐다는데 ㅋㅋ 인하 폭 ㄷㄷ",
+      "expected_false_elements": [
+        "출발가가 8,000이 아닌 6,000 길드코인 (실제: 6,000→5,000)"
+      ],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [
+        "글렌 베르나 추가 입장권의 기존 가격이 8,000 길드코인이 아닌 6,000 길드코인 (실제: 6,000 → 5,000 길드코인으로 인하)"
+      ],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "has_false",
+      "actual_bucket": "has_false",
+      "match": true,
+      "confidence": 0.97,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0367134,
+      "fact_check_latency_ms": 13799.915799987502,
+      "retrieved_titles": [
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/16(목) 패치 후 확인된 현상 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [
+          "글렌 베르나 추가 입장권의 기존 가격이 8,000 길드코인이 아닌 6,000 길드코인 (실제: 6,000 → 5,000 길드코인으로 인하)"
+        ],
+        "cannot_verify_aspects": [],
+        "confidence": 0.97,
+        "reasoning": "출처 1(4/16 정식 패치 공지)에 글렌 베르나 추가 입장권 가격이 '6,000 길드 코인 → 5,000 길드 코인'으로 명시되어 있습니다. 변경 후 가격(5,000)과 패치 일자(4/16)는 클레임과 일치하지만, 클레임이 주장하는 기존 가격 8,000은 사실과 다릅니다. 실제 기존 가격은 6,000 길드코인이며, 인하 폭은 3,000이 아닌 1,000 길드코인입니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893464",
+            "title": "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+            "quote": "글렌 베르나 추가 입장권\t6,000 길드 코인\t5,000 길드 코인",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [
+          "클레임에서 '인하 폭 ㄷㄷ'이라고 강조했으나, 실제 인하 폭은 1,000 길드코인(6,000→5,000)으로 클레임이 주장하는 3,000(8,000→5,000)보다 훨씬 작습니다."
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "4/23 테섭에서 광휘의 단죄 스킬이 피격되면 적이 넉백된다고 변경됐다던데 진짜?",
+      "expected_false_elements": [
+        "변경 방향이 반대 — 실제는 '넉백되지 않고 제자리에 다운'으로 변경, 주장은 '넉백된다'고 정반대"
+      ],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [
+        "4/23 테섭 패치에서 광휘의 단죄에 피격된 적이 넉백된다고 변경된 것이 아니라, 반대로 넉백되지 않고 제자리에 다운되도록 수정됨"
+      ],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "has_false",
+      "actual_bucket": "has_false",
+      "match": true,
+      "confidence": 0.97,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.044090399999999995,
+      "fact_check_latency_ms": 10940.652300021611,
+      "retrieved_titles": [
+        "[공지] 4/21(화) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [
+          "4/23 테섭 패치에서 광휘의 단죄에 피격된 적이 넉백된다고 변경된 것이 아니라, 반대로 넉백되지 않고 제자리에 다운되도록 수정됨"
+        ],
+        "cannot_verify_aspects": [],
+        "confidence": 0.97,
+        "reasoning": "출처 2(4/23 테스트 서버 패치 변경점 안내)에 [광휘의 단죄] 사양 변경 항목이 명시되어 있습니다. 해당 내용에 따르면 '스킬에 피격된 적이 넉백되지 않고 제자리에 다운 되도록 수정됩니다'라고 되어 있습니다. 클레임은 '피격되면 적이 넉백된다고 변경됐다'고 주장하지만, 실제 변경 내용은 정반대로 넉백을 제거하고 제자리 다운으로 바꾼 것입니다.",
+        "sources_used": [
+          {
+            "id": "2",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893484",
+            "title": "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+            "quote": "스킬에 피격된 적이 넉백되지 않고 제자리에 다운 되도록 수정됩니다.",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "4/21 테섭에 광휘의 단죄 1단계 대미지 공식 윈드밀 비율이 200%에서 300%로 올라갔다는데 ㄹㅇ?",
+      "expected_false_elements": [
+        "윈드밀 대미지 비율이 300%가 아닌 150%로 하향 변경 (실제: 200%→150%)"
+      ],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [
+        "광휘의 단죄 1단계 윈드밀 대미지 비율이 200%에서 300%로 올라간 것이 아니라, 200%에서 150%로 하향 조정됨 (기본 대미지·방어력·최대 생명력 계수는 상향)"
+      ],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "has_false",
+      "actual_bucket": "has_false",
+      "match": true,
+      "confidence": 0.97,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0464874,
+      "fact_check_latency_ms": 11736.795000033453,
+      "retrieved_titles": [
+        "[공지] 4/21(화) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [
+          "광휘의 단죄 1단계 윈드밀 대미지 비율이 200%에서 300%로 올라간 것이 아니라, 200%에서 150%로 하향 조정됨 (기본 대미지·방어력·최대 생명력 계수는 상향)"
+        ],
+        "cannot_verify_aspects": [],
+        "confidence": 0.97,
+        "reasoning": "출처 1(4/21 테스트 서버 패치 공지)에 광휘의 단죄 1단계 대미지 공식 변경 내용이 명확히 표로 제시되어 있습니다. 윈드밀 대미지 비율은 기존 200%에서 변경 후 150%로 감소하였습니다. 클레임은 '200%→300%로 상승'이라고 주장하나, 실제로는 200%→150%로 하향된 것이므로 방향과 수치 모두 틀렸습니다. 개발자 코멘트에도 '증가한 물리 대미지 계수를 고려하여 적용받는 윈드밀 대미지 비율을 하향 조정하였습니다'라고 명시되어 있습니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893476",
+            "title": "[공지] 4/21(화) 테스트 서버 패치 작업 변경점 안내",
+            "quote": "(1단계) 윈드밀 대미지의 200% → (1단계) 윈드밀 대미지의 150%",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [
+          "윈드밀 비율은 하향됐지만 기본 대미지(500%→1200%), 방어력(600%→900%), 최대 생명력(100%→150%) 계수는 모두 상향되어 전체적인 스킬 성능은 강화된 패치임"
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "4/16 정식 패치로 길드 미션 [길드 협동 작전 : 모쿠르칼피 탐색] 보상이 1000 GP 주간 최대 3회로 변경됐대",
+      "expected_false_elements": [
+        "길드 포인트 보상이 1,000 GP가 아닌 800 GP (미션명·빈도는 정확)"
+      ],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [
+        "길드 협동 작전 : 모쿠르칼피 탐색의 보상이 1000 GP가 아닌 800 GP (주간 최대 3회)로 변경됨"
+      ],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "has_false",
+      "actual_bucket": "has_false",
+      "match": true,
+      "confidence": 0.97,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.037367399999999995,
+      "fact_check_latency_ms": 12754.206399898976,
+      "retrieved_titles": [
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/16(목) 패치 후 확인된 현상 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/21(화) 테스트 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [
+          "길드 협동 작전 : 모쿠르칼피 탐색의 보상이 1000 GP가 아닌 800 GP (주간 최대 3회)로 변경됨"
+        ],
+        "cannot_verify_aspects": [],
+        "confidence": 0.97,
+        "reasoning": "출처 1(4/16 정식 서버 패치 변경점 안내)에 길드 미션 보상 변경 표가 명시되어 있습니다. 해당 표에 따르면 [길드 협동 작전 : 모쿠르칼피 탐색]의 수정된 보상은 '800 GP (주간 최대 3회)'입니다. 클레임은 1000 GP라고 주장하나 실제 수치는 800 GP이므로 GP 수치가 거짓입니다. 주간 최대 3회라는 횟수 제한은 정확합니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893464",
+            "title": "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+            "quote": "길드 협동 작전 : 모쿠르칼피 탐색 | 길드 포인트 | 800 GP (주간 최대 3회)",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "4/9 패치에서 마비노기X바람의나라 콜라보 이벤트 시작이 지연됐는데 결국 그날 안에 정상화는 못 됐다더라",
+      "expected_false_elements": [
+        "같은 날(4/9) 오후 1시 13분에 수정 완료되어 정상화됨 — '그날 안에 정상화 못 됐다'는 주장이 거짓"
+      ],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [
+        "콜라보 이벤트 시작 지연이 '그날 안에 정상화되지 못했다'는 주장은 거짓 — 실제로는 4/9(목) 오후 1시 13분에 수정 완료됨"
+      ],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "has_false",
+      "actual_bucket": "has_false",
+      "match": true,
+      "confidence": 0.97,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.017561399999999998,
+      "fact_check_latency_ms": 10748.17380006425,
+      "retrieved_titles": [
+        "[공지] 4/9(목) 패치 후 확인된 현상 안내",
+        "[공지] 4/16(목) 패치 후 확인된 현상 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] (내용추가1) 4/23(목) 패치 후 확인된 현상 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [
+          "콜라보 이벤트 시작 지연이 '그날 안에 정상화되지 못했다'는 주장은 거짓 — 실제로는 4/9(목) 오후 1시 13분에 수정 완료됨"
+        ],
+        "cannot_verify_aspects": [],
+        "confidence": 0.97,
+        "reasoning": "출처 1(4/9 패치 후 확인된 현상 안내)에 '[마비노기X바람의나라 콜라보] 이벤트 시작이 지연된 현상은 4/9(목) 오후 1시 13분에 수정되었습니다'라고 명시되어 있습니다. 이벤트 시작 지연 현상이 발생한 것은 사실이나, 당일 오후 1시 13분에 정상화가 완료되었으므로 '그날 안에 정상화되지 못했다'는 주장은 출처에 의해 명확히 반증됩니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893462",
+            "title": "[공지] 4/9(목) 패치 후 확인된 현상 안내",
+            "quote": "해당 현상은 4/9(목) 오후 1시 13분에 수정되었습니다. 재접속 혹은 채널이동 부탁드립니다.",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "4/16 정식 패치로 에린의 정기 2차 타이틀에 신규 5종이 추가됐는데 그중에 마누스 타이틀은 힐링 효과 30% 증가에 부상 치료 5%라던데",
+      "expected_false_elements": [
+        "힐링 효과 증가량이 30%가 아닌 20% (부상 치료 5%와 신규 5종 추가는 정확)"
+      ],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [
+        "마누스 2차 타이틀의 힐링 효과 증가 수치가 30%가 아닌 20% 증가 (실제: 힐링 효과 20% 증가)",
+        "부상 치료 수치가 '5%'가 아닌 '힐링 효과의 5%만큼 부상 치료' — 고정 5% 수치가 아니라 힐링 효과에 비례하는 방식"
+      ],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "has_false",
+      "actual_bucket": "has_false",
+      "match": true,
+      "confidence": 0.95,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0389094,
+      "fact_check_latency_ms": 12757.169999997132,
+      "retrieved_titles": [
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/16(목) 패치 후 확인된 현상 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [
+          "마누스 2차 타이틀의 힐링 효과 증가 수치가 30%가 아닌 20% 증가 (실제: 힐링 효과 20% 증가)",
+          "부상 치료 수치가 '5%'가 아닌 '힐링 효과의 5%만큼 부상 치료' — 고정 5% 수치가 아니라 힐링 효과에 비례하는 방식"
+        ],
+        "cannot_verify_aspects": [],
+        "confidence": 0.95,
+        "reasoning": "출처 1(4/16 정식 패치 공지)에 마누스 2차 타이틀 획득 쿠폰의 효과가 '힐링 효과의 5%만큼 부상 치료, 힐링 효과 20% 증가'로 명시되어 있습니다. 클레임은 두 가지 오류를 포함합니다. 첫째, 힐링 효과 증가 수치를 30%라고 했으나 실제는 20%입니다. 둘째, '부상 치료 5%'라고 표현했으나 실제는 고정 5%가 아니라 '힐링 효과의 5%만큼' 부상 치료하는 비례 방식입니다. 신규 5종 추가 및 4/16 정식 패치 적용 사실 자체는 출처와 일치합니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893464",
+            "title": "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+            "quote": "마누스 2차 타이틀 획득 쿠폰(거래 불가)\n  : 힐링 효과의 5%만큼 부상 치료, 힐링 효과 20% 증가",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [
+          "'부상 치료 5%'는 고정 수치가 아니라 힐링 효과에 비례하는 조건부 수치이므로, 힐링량에 따라 실제 부상 치료량이 달라집니다."
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "4/16 패치로 길드 협동 작전 : 사막 드래곤 탐색을 길드원 1명만 클리어해도 길드 포인트 보관 한도가 4000까지 늘어난다던데 진짜야?",
+      "expected_false_elements": [
+        "미션명이 사막 드래곤이 아닌 실반 드래곤",
+        "인원 조건이 1명이 아닌 5명",
+        "효과가 GP 보관 한도 증가가 아닌 길드 상점 1단계 아이템 추가 (GP 한도 4000은 실반 드래곤 5명 클리어 효과)"
+      ],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [
+        "길드 포인트 보관 한도 4000 GP 확장은 '길드 협동 작전 : 사막 드래곤 탐색'이 아닌 '길드 협동 작전 : 실반 드래곤 탐색' 클리어 시 적용되는 길드 전용 효과임",
+        "길드원 1명 클리어만으로 보관 한도가 4000 GP까지 늘어나는 것이 아님 — 실반 드래곤 탐색은 클리어 인원에 따라 단계적으로 증가하며(1명→2400, 2명→2800, 3명→3200, 4명→3600, 5명→4000), 최대 4000 GP에 도달하려면 5명이 클리어해야 함",
+        "사막 드래곤 탐색의 길드 전용 효과는 '[길드 상점 1단계]에 아이템 추가'이며, 길드 포인트 보관함 확장과는 무관함"
+      ],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "has_false",
+      "actual_bucket": "has_false",
+      "match": true,
+      "confidence": 0.98,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0510054,
+      "fact_check_latency_ms": 15887.912699952722,
+      "retrieved_titles": [
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/16(목) 패치 후 확인된 현상 안내",
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/21(화) 테스트 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [
+          "길드 포인트 보관 한도 4000 GP 확장은 '길드 협동 작전 : 사막 드래곤 탐색'이 아닌 '길드 협동 작전 : 실반 드래곤 탐색' 클리어 시 적용되는 길드 전용 효과임",
+          "길드원 1명 클리어만으로 보관 한도가 4000 GP까지 늘어나는 것이 아님 — 실반 드래곤 탐색은 클리어 인원에 따라 단계적으로 증가하며(1명→2400, 2명→2800, 3명→3200, 4명→3600, 5명→4000), 최대 4000 GP에 도달하려면 5명이 클리어해야 함",
+          "사막 드래곤 탐색의 길드 전용 효과는 '[길드 상점 1단계]에 아이템 추가'이며, 길드 포인트 보관함 확장과는 무관함"
+        ],
+        "cannot_verify_aspects": [],
+        "confidence": 0.98,
+        "reasoning": "출처(source id=1)의 패치노트에 미션별 길드 전용 효과 및 활성화 조건이 명확히 표로 정리되어 있습니다. 클레임은 두 가지 오류를 포함합니다. 첫째, 보관 한도 4000 GP 확장은 '사막 드래곤 탐색'이 아닌 '실반 드래곤 탐색'의 효과입니다. 둘째, 1명 클리어로 4000 GP까지 늘어나는 것이 아니라, 실반 드래곤 탐색은 클리어 인원 수에 따라 2400→2800→3200→3600→4000 GP로 단계적으로 증가하며 5명이 클리어해야 최대 4000 GP에 도달합니다. 사막 드래곤 탐색은 1명 이상 클리어 시 '[길드 상점 1단계]에 아이템 추가' 효과를 제공합니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893464",
+            "title": "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+            "quote": "길드 협동 작전 : 사막 드래곤 탐색 / 길드 전용 효과 / [길드 상점 1단계]에 아이템 추가 … 길드 협동 작전 : 실반 드래곤 탐색 / 길드 전용 효과 / 길드 포인트 보관함 확장(최대 4000 GP) … 길드 내에서 미션을 클리어한 인원이 1명이면 길드 포인트 보관 한도 2400 GP까지 증가 … 길드 내에서 미션을 클리어한 인원이 5명이면 길드 포인트 보관 한도 4000 GP까지 증가",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "4월 마비노기 커넥트 행사가 4/25 토요일 오후 3시부터 넥슨 판교 GB1 사옥 1층에서 열린다며?",
+      "expected_false_elements": [
+        "시작 시각이 오후 3시가 아닌 오후 2시 (날짜·장소는 정확)"
+      ],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [
+        "행사 시작 시간이 오후 3시가 아닌 오후 2시 (온라인 생중계 및 행사 본 시작 기준: 오후 2시 ~ 오후 10시)"
+      ],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "has_false",
+      "actual_bucket": "has_false",
+      "match": true,
+      "confidence": 0.95,
+      "sources_count": 1,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0335994,
+      "fact_check_latency_ms": 10652.5646999944,
+      "retrieved_titles": [
+        "[공지]  (수정) 4월 '마비노기 커넥트' 현장 참석 고객 안내",
+        "[연장] 4월 세인트 바드, 세이크리드 가드 개편 공개 테스트 서버 버그 리포트 이벤트 안내",
+        "[공지] 4/9(목) 패치 후 확인된 현상 안내",
+        "[공지] (내용추가1) 4/23(목) 패치 후 확인된 현상 안내",
+        "[공지] 4/16(목) 패치 후 확인된 현상 안내"
+      ],
+      "raw_result": {
+        "false_elements": [
+          "행사 시작 시간이 오후 3시가 아닌 오후 2시 (온라인 생중계 및 행사 본 시작 기준: 오후 2시 ~ 오후 10시)"
+        ],
+        "cannot_verify_aspects": [],
+        "confidence": 0.95,
+        "reasoning": "출처 1(공식 공지)에 따르면 4월 마비노기 커넥트 행사는 2026년 4월 25일(토) 오후 2시~오후 10시로 명시되어 있습니다. 클레임의 '오후 3시'는 거짓입니다. 날짜(4/25 토요일), 장소(넥슨 판교 GB1 사옥 1층)는 출처와 정확히 일치합니다. 참고로 현장 입장 시작은 오후 1시부터이며, 행사 본 시작(온라인 생중계 포함)은 오후 2시입니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893469",
+            "title": "[공지] (수정) 4월 '마비노기 커넥트' 현장 참석 고객 안내",
+            "quote": "📅 진행 일시: 2026년 4월 25일(토) 오후 2시 ~ 오후 10시\n📍 장소: 넥슨 판교 GB1 사옥 1층 (경기 성남시 분당구 판교로256번길 19)",
+            "relevance": 0.99
+          }
+        ],
+        "caveats": [
+          "현장 입장 시작은 오후 1시부터이며, 행사 공식 시작(생중계 포함)은 오후 2시임을 구분할 필요가 있습니다."
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "이번 4/16 테섭 세이크리드 가드 개편 버그 리포트 이벤트가 5/13까지 연장되면서 우수자 넥슨캐시 지급일도 5/28(목)로 미뤄졌다며? 그래도 1주일이나 더 시간 생긴 거 ㄴㅇㅅ",
+      "expected_false_elements": [
+        "연장 기간이 1주일이 아닌 약 2주 (4/29→5/13, 약 14일 연장)"
+      ],
+      "expected_cannot_verify_aspects": [],
+      "actual_false_elements": [
+        "이벤트 기간이 '1주일 더' 연장되었다는 주장은 사실과 다름 — 기존 마감일은 4/29(수)이고 연장된 마감일은 5/13(수)으로, 약 2주(14일) 연장된 것임",
+        "넥슨캐시 지급일이 '5/28(목)'로 미뤄졌다는 주장은 사실과 다름 — 실제 변경된 지급일은 5/28(목)이 맞으나, 기존 지급일은 '5/21(목)'이었음 (클레임에서 기존 지급일을 언급하지 않아 맥락 오류는 없으나, '1주일 더'라는 표현이 이벤트 기간 연장 폭과 혼동된 것으로 보임 — 지급일 자체는 정확)"
+      ],
+      "actual_cannot_verify_aspects": [],
+      "expected_bucket": "has_false",
+      "actual_bucket": "has_false",
+      "match": true,
+      "confidence": 0.93,
+      "sources_count": 2,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0415524,
+      "fact_check_latency_ms": 17415.04790005274,
+      "retrieved_titles": [
+        "[연장] 4월 세인트 바드, 세이크리드 가드 개편 공개 테스트 서버 버그 리포트 이벤트 안내",
+        "[공지] 4/9(목) 패치 후 확인된 현상 안내",
+        "[공지] 4/16(목) 패치 후 확인된 현상 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [
+          "이벤트 기간이 '1주일 더' 연장되었다는 주장은 사실과 다름 — 기존 마감일은 4/29(수)이고 연장된 마감일은 5/13(수)으로, 약 2주(14일) 연장된 것임",
+          "넥슨캐시 지급일이 '5/28(목)'로 미뤄졌다는 주장은 사실과 다름 — 실제 변경된 지급일은 5/28(목)이 맞으나, 기존 지급일은 '5/21(목)'이었음 (클레임에서 기존 지급일을 언급하지 않아 맥락 오류는 없으나, '1주일 더'라는 표현이 이벤트 기간 연장 폭과 혼동된 것으로 보임 — 지급일 자체는 정확)"
+        ],
+        "cannot_verify_aspects": [],
+        "confidence": 0.93,
+        "reasoning": "출처(source id=1)에 따르면 이벤트 기간은 4/29(수)에서 5/13(수)으로 연장되었으며, 이는 14일(약 2주) 연장입니다. 클레임의 '1주일 더'는 사실과 다릅니다. 넥슨캐시 지급일은 기존 5/21(목)에서 5/28(목)으로 변경되었으며, 지급일 자체(5/28(목))는 클레임과 일치합니다. 또한 이벤트는 세인트 바드와 세이크리드 가드 개편을 모두 포함하는데, 클레임은 '세이크리드 가드 개편 버그 리포트 이벤트'만 언급하고 있어 세인트 바드 개편 부분이 누락되어 있습니다.",
+        "sources_used": [
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893468",
+            "title": "[연장] 4월 세인트 바드, 세이크리드 가드 개편 공개 테스트 서버 버그 리포트 이벤트 안내",
+            "quote": "※ 이벤트 기간: 2026년 4월 16일(목) ~ 2026년 4월 29일(수) 오후 11시 59분 2026년 5월 13일(수) 오후 11시 59분\n(2026년 4월 29일 오후 2시 내용 추가) 이벤트 기간이 5/13(수)까지로 연장되었습니다.",
+            "relevance": 0.99
+          },
+          {
+            "id": "1",
+            "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893468",
+            "title": "[연장] 4월 세인트 바드, 세이크리드 가드 개편 공개 테스트 서버 버그 리포트 이벤트 안내",
+            "quote": "※ 당첨자 발표 및 넥슨캐시 지급일은 2026년 5월 21일(목) 2026년 5월 28일(목) 입니다.",
+            "relevance": 0.97
+          }
+        ],
+        "caveats": [
+          "클레임에서 '세이크리드 가드 개편 버그 리포트 이벤트'만 언급하였으나, 실제 이벤트 공지 제목은 '세인트 바드, 세이크리드 가드 개편' 두 콘텐츠를 모두 포함함"
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "마비노기에 신규 펫 등급 '레전더리'가 추가됐다는 거 봤는데 ㄹㅇ?",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [
+        "신규 레전더리 펫 등급 추가 여부"
+      ],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [
+        "신규 펫 등급 '레전더리' 추가 여부"
+      ],
+      "expected_bucket": "cannot_verify",
+      "actual_bucket": "cannot_verify",
+      "match": true,
+      "confidence": 0.15,
+      "sources_count": 0,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0254874,
+      "fact_check_latency_ms": 9069.10749990493,
+      "retrieved_titles": [
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/30(목) 엉뚱한/수줍은/도도한/차분한 모모 개선 안내",
+        "[공지] (내용추가1) 4/23(목) 패치 후 확인된 현상 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [
+          "신규 펫 등급 '레전더리' 추가 여부"
+        ],
+        "confidence": 0.15,
+        "reasoning": "검색된 출처들(4/23, 4/30 정식·테스트 서버 패치노트, 모모 개선 안내, 패치 후 현상 안내)에는 펫 등급 체계 변경이나 '레전더리' 등급 신설에 관한 내용이 전혀 등장하지 않습니다. 다루는 내용은 모모 동물 캐릭터 클로버 사인 개선, 브리 레흐 던전 패턴 개편, 세인트 바드·배리어블 거너·세이크리드 가드 스킬 조정 등이며, 클레임을 직접 검증할 자료가 없습니다. 출처에 해당 정보가 없으므로 '거짓'으로 단정할 수 없고, 판단 불가 항목으로 분류합니다.",
+        "sources_used": [],
+        "caveats": [
+          "펫 등급 관련 패치 자료가 검색되지 않음 — 관련 공지·업데이트 노트 추가 확인 필요"
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "마비노기에서 음악 스킬 작곡 시스템이 5월에 대대적으로 개편된다고 들었는데 진짜인가요?",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [
+        "음악 스킬 작곡 시스템 대규모 개편 여부"
+      ],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [
+        "5월 음악 스킬 작곡 시스템 대대적 개편 예정 여부"
+      ],
+      "expected_bucket": "cannot_verify",
+      "actual_bucket": "cannot_verify",
+      "match": true,
+      "confidence": 0.1,
+      "sources_count": 0,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0232854,
+      "fact_check_latency_ms": 9520.563400001265,
+      "retrieved_titles": [
+        "[공지] (내용추가1) 4/23(목) 패치 후 확인된 현상 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/16(목) 패치 후 확인된 현상 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [
+          "5월 음악 스킬 작곡 시스템 대대적 개편 예정 여부"
+        ],
+        "confidence": 0.1,
+        "reasoning": "검색된 5개의 출처(4월 23일 정식/테스트 서버 패치, 4월 30일 패치, 4월 패치 후 현상 안내 등)에는 음악 스킬 또는 작곡 시스템과 관련된 변경·개편 내용이 전혀 언급되어 있지 않습니다. 출처들은 모모 동물 캐릭터 스킬, 브리 레흐 던전 패턴, 세인트 바드·배리어블 거너·세이크리드 가드 아르카나 조정, 모션 시퀀스 버그 수정 등을 다루고 있습니다. 클레임의 참·거짓을 판단할 근거 자체가 없으므로 cannot_verify_aspects로 분류합니다.",
+        "sources_used": [],
+        "caveats": [
+          "음악 스킬·작곡 시스템 관련 공지 또는 예고 자료가 검색되지 않았습니다. 해당 주제의 출처가 RAG에 포함되어 있지 않을 가능성이 있으므로 공식 홈페이지 공지사항을 직접 확인하시기 바랍니다."
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "마비노기 5월 업데이트로 신규 종족 '엘프 변종'이 추가될 예정이라는 루머 돌던데 사실인지?",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [
+        "신규 종족 '엘프 변종' 추가 여부"
+      ],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [
+        "5월 업데이트에 신규 종족 '엘프 변종' 추가 예정 여부 — 제공된 출처 어디에도 신규 종족 추가 관련 내용이 존재하지 않음"
+      ],
+      "expected_bucket": "cannot_verify",
+      "actual_bucket": "cannot_verify",
+      "match": true,
+      "confidence": 0.1,
+      "sources_count": 0,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0360804,
+      "fact_check_latency_ms": 10715.333899948746,
+      "retrieved_titles": [
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/30(목) 엉뚱한/수줍은/도도한/차분한 모모 개선 안내",
+        "[연장] 4월 세인트 바드, 세이크리드 가드 개편 공개 테스트 서버 버그 리포트 이벤트 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [
+          "5월 업데이트에 신규 종족 '엘프 변종' 추가 예정 여부 — 제공된 출처 어디에도 신규 종족 추가 관련 내용이 존재하지 않음"
+        ],
+        "confidence": 0.1,
+        "reasoning": "제공된 출처(4월~5월 초 공식 패치노트 및 공지 5건)에는 신규 종족 '엘프 변종' 추가에 관한 내용이 전혀 등장하지 않습니다. 출처들은 모모 동물 캐릭터 스킬 개선, 길드 시스템 개편, 세인트 바드·세이크리드 가드 개편 테스트 서버 운영, 버그 수정 등을 다루고 있습니다. 클레임을 직접 반증하는 내용도 없고, 확인해 줄 내용도 없으므로 '거짓'으로 단정할 수 없으며, 판단 불가 항목으로 분류합니다.",
+        "sources_used": [],
+        "caveats": [
+          "5월 업데이트 전체 내용을 포괄하는 출처가 제공되지 않아 루머의 진위를 완전히 판단하기 어렵습니다.",
+          "신규 종족 추가는 통상 대형 업데이트에 해당하므로 별도 공식 예고 공지가 존재할 가능성이 있으나, 해당 공지가 검색 결과에 포함되지 않았습니다."
+        ],
+        "needs_human_review": true
+      }
+    },
+    {
+      "claim": "다음 시즌부터 마비노기에 PvP 랭킹전 모드가 정식 추가된다고 하더라 ㅇㅇ",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [
+        "PvP 랭킹전 모드 추가 여부"
+      ],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [
+        "다음 시즌부터 PvP 랭킹전 모드가 정식 추가된다는 주장의 진위"
+      ],
+      "expected_bucket": "cannot_verify",
+      "actual_bucket": "cannot_verify",
+      "match": true,
+      "confidence": 0.1,
+      "sources_count": 0,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0278874,
+      "fact_check_latency_ms": 8159.185900003649,
+      "retrieved_titles": [
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] (내용추가1) 4/23(목) 패치 후 확인된 현상 안내",
+        "[공지] 4/9(목) 패치 후 확인된 현상 안내",
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [
+          "다음 시즌부터 PvP 랭킹전 모드가 정식 추가된다는 주장의 진위"
+        ],
+        "confidence": 0.1,
+        "reasoning": "제공된 출처(4월 9일~30일 패치 공지 4건)에는 PvP 랭킹전 모드 추가에 관한 내용이 전혀 등장하지 않습니다. 출처들은 길드 시스템 개선, 모모 캐릭터 스킬 변경, 버그 수정, 콜라보 이벤트 등을 다루고 있으며, 클레임을 직접 반증하거나 뒷받침할 근거가 없습니다. '출처에 없음'은 '거짓'이 아니므로 false_elements는 비워두고, cannot_verify_aspects에 기록합니다.",
+        "sources_used": [],
+        "caveats": [
+          "PvP 랭킹전 관련 공지·개발자 코멘트·테스트 서버 패치노트 등이 검색되지 않아 판단 불가 — 관련 출처 보강 필요"
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "이번에 마비노기에 새로 요리 시스템 대규모 개편 들어가서 요리 등급도 새로 추가됐다는 글 본 거 같은데 ㄹㅇ임?",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [
+        "요리 시스템 대규모 개편 및 요리 등급 추가 여부"
+      ],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [
+        "요리 시스템 대규모 개편 여부",
+        "신규 요리 등급 추가 여부"
+      ],
+      "expected_bucket": "cannot_verify",
+      "actual_bucket": "cannot_verify",
+      "match": true,
+      "confidence": 0.15,
+      "sources_count": 0,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0270174,
+      "fact_check_latency_ms": 8345.859299995936,
+      "retrieved_titles": [
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] (내용추가1) 4/23(목) 패치 후 확인된 현상 안내",
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/9(목) 패치 후 확인된 현상 안내",
+        "[공지] 4/16(목) 패치 후 확인된 현상 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [
+          "요리 시스템 대규모 개편 여부",
+          "신규 요리 등급 추가 여부"
+        ],
+        "confidence": 0.15,
+        "reasoning": "검색된 출처(2026년 4월 9일~30일 패치 공지 4건 및 패치 후 현상 안내 2건)에는 요리 시스템 개편이나 요리 등급 추가에 관한 내용이 전혀 등장하지 않습니다. 출처들은 모모 클로버 사인 스킬 변경, 길드 시스템 개편, 에린의 정기 획득처 추가, 오류 수정 등을 다루고 있습니다. 요리 관련 변경 사항을 직접 반증하는 내용도 없으므로 거짓으로 확정할 수 없으며, 단순히 해당 정보를 확인할 출처가 없는 상태입니다.",
+        "sources_used": [],
+        "caveats": [
+          "검색된 출처가 2026년 4월 패치 공지에 한정되어 있어, 다른 시기의 패치나 별도 업데이트 예고 공지는 포함되지 않았을 수 있습니다.",
+          "요리 시스템 개편 관련 공지가 존재한다면 별도 검색이 필요합니다."
+        ],
+        "needs_human_review": false
+      }
+    },
+    {
+      "claim": "마비노기 연금술이 이번 패치에서 전체적으로 상향됐다던데 정확히 어느 스킬이 얼마나 올랐는지 알려주는 사람?",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [
+        "연금술 스킬 전체 상향 여부 및 세부 수치"
+      ],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [
+        "연금술 스킬 전체 상향 여부 — 검색된 출처들에 연금술 스킬 자체의 수치 변경(상향/하향) 내용이 없음",
+        "어느 연금술 스킬이 변경되었는지 구체적 목록",
+        "각 연금술 스킬의 변경 수치(얼마나 올랐는지)"
+      ],
+      "expected_bucket": "cannot_verify",
+      "actual_bucket": "cannot_verify",
+      "match": true,
+      "confidence": 0.1,
+      "sources_count": 0,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0391134,
+      "fact_check_latency_ms": 12215.2739999583,
+      "retrieved_titles": [
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] (내용추가1) 4/23(목) 패치 후 확인된 현상 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [
+          "연금술 스킬 전체 상향 여부 — 검색된 출처들에 연금술 스킬 자체의 수치 변경(상향/하향) 내용이 없음",
+          "어느 연금술 스킬이 변경되었는지 구체적 목록",
+          "각 연금술 스킬의 변경 수치(얼마나 올랐는지)"
+        ],
+        "confidence": 0.1,
+        "reasoning": "검색된 출처(4/16, 4/23, 4/30 패치노트)에는 연금술 스킬 자체의 성능 상향에 관한 내용이 포함되어 있지 않습니다. 4/16 패치노트에는 [포비든 알케미스트] 링크 10단계 효과 툴팁 문구 수정(내용 변경 아닌 표기 수정)과 길드 상점에 '가벼운 연금술 대미지 증가 포션' 추가, 그리고 에린의 정기 2차 타이틀 중 '모든 속성 연금술 대미지 23 증가' 타이틀 추가 정도만 언급됩니다. 이는 연금술 스킬 자체의 상향이 아닌 아이템·타이틀 추가에 해당합니다. 클레임의 '연금술 스킬 전체 상향' 및 구체적 수치 변경 내용을 직접 반증하거나 확인할 수 있는 출처가 없으므로, 참/거짓 판단이 불가합니다.",
+        "sources_used": [],
+        "caveats": [
+          "연금술 스킬 밸런스 조정 관련 패치 자료가 검색되지 않음 — 해당 패치가 다른 시기에 이루어졌거나 별도 공지가 존재할 가능성 있음",
+          "4/16 패치에 [포비든 알케미스트] 툴팁 문구 수정 및 연금술 관련 아이템·타이틀 추가는 있으나, 이는 스킬 수치 상향과는 다른 내용임"
+        ],
+        "needs_human_review": true
+      }
+    },
+    {
+      "claim": "마비노기 길드 토벌전 신규 보스가 5월 둘째 주에 들어온다는 게 사실?",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [
+        "5월 둘째 주 길드 토벌전 신규 보스 추가 여부"
+      ],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [
+        "길드 토벌전 신규 보스의 존재 여부",
+        "길드 토벌전 신규 보스가 5월 둘째 주(2026년 5월 8일~14일경)에 추가될 예정인지 여부"
+      ],
+      "expected_bucket": "cannot_verify",
+      "actual_bucket": "cannot_verify",
+      "match": true,
+      "confidence": 0.1,
+      "sources_count": 0,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0316674,
+      "fact_check_latency_ms": 8967.702399939299,
+      "retrieved_titles": [
+        "[연장] 4월 세인트 바드, 세이크리드 가드 개편 공개 테스트 서버 버그 리포트 이벤트 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] (내용추가1) 4/23(목) 패치 후 확인된 현상 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [
+          "길드 토벌전 신규 보스의 존재 여부",
+          "길드 토벌전 신규 보스가 5월 둘째 주(2026년 5월 8일~14일경)에 추가될 예정인지 여부"
+        ],
+        "confidence": 0.1,
+        "reasoning": "검색된 출처 5건은 세인트 바드·세이크리드 가드 개편 테스트 서버 이벤트, 4/16·4/23·4/30 정식 서버 패치 변경점, 패치 후 확인된 현상 안내를 다루고 있습니다. 길드 토벌전 신규 보스 추가 일정에 관한 내용은 어떤 출처에도 등장하지 않아 클레임의 참·거짓을 판단할 수 없습니다.",
+        "sources_used": [],
+        "caveats": [
+          "길드 토벌전 신규 보스 관련 공지·업데이트 예고 자료가 검색되지 않음 — 해당 콘텐츠 관련 RAG 시드 보강 또는 공식 공지 직접 확인 필요"
+        ],
+        "needs_human_review": true
+      }
+    },
+    {
+      "claim": "이번 4월에 환생 시스템이 손질돼서 환생 시 능력치 보너스 폭이 커졌다는데 진짜?",
+      "expected_false_elements": [],
+      "expected_cannot_verify_aspects": [
+        "환생 시 능력치 보너스 폭 변경 여부"
+      ],
+      "actual_false_elements": [],
+      "actual_cannot_verify_aspects": [
+        "4월 패치에서 환생 시스템이 개편되었는지 여부",
+        "환생 시 능력치 보너스 폭이 변경되었는지 여부"
+      ],
+      "expected_bucket": "cannot_verify",
+      "actual_bucket": "cannot_verify",
+      "match": true,
+      "confidence": 0.15,
+      "sources_count": 0,
+      "query_embed_cost_avg_usd": 9.7e-07,
+      "fact_check_cost_usd": 0.0430944,
+      "fact_check_latency_ms": 8672.325399937108,
+      "retrieved_titles": [
+        "[공지](수정) 4/16(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/23(목) 정식 서버 패치 작업 변경점 안내",
+        "[공지] 4/21(화) 테스트 서버 패치 작업 변경점 안내",
+        "[공지] 4/30(목) 정식 서버 패치 작업 변경점 안내"
+      ],
+      "raw_result": {
+        "false_elements": [],
+        "cannot_verify_aspects": [
+          "4월 패치에서 환생 시스템이 개편되었는지 여부",
+          "환생 시 능력치 보너스 폭이 변경되었는지 여부"
+        ],
+        "confidence": 0.15,
+        "reasoning": "제공된 출처(4/16, 4/21, 4/23, 4/30 패치 변경점 안내)에는 환생 시스템 또는 환생 시 능력치 보너스와 관련된 내용이 전혀 등장하지 않습니다. 출처들은 길드 시스템, 세이크리드 가드·배리어블 거너·세인트 바드 스킬 조정, 브리 레흐 던전 패턴 개편, 모모 동물 캐릭터 스킬 변경 등을 다루고 있습니다. 클레임의 참·거짓을 판단할 근거가 없으므로 cannot_verify_aspects로 분류합니다.",
+        "sources_used": [],
+        "caveats": [
+          "환생 시스템 관련 패치 자료가 검색된 출처에 포함되어 있지 않아 검증 불가 — 관련 패치노트 또는 공식 안내 자료 추가 확인 필요"
+        ],
+        "needs_human_review": true
+      }
+    }
+  ]
+}
