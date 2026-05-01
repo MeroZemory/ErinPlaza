@@ -3,1054 +3,4199 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>에린광장 — 마비노기 팩트체크 · 패치 제안 · 로드맵</title>
+  <meta name="description" content="에린광장. 마비노기 팩트체크, 패치 제안, 로드맵 추적을 한곳에서 보는 유저 공론장." />
+  <title>에린광장 - 마비노기 공론장</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.min.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Black+Han+Sans&family=JetBrains+Mono:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" />
   <style>
     :root {
-      --night-deep:   #06091e;
-      --night-base:   #0d1230;
-      --night-raise:  #161b3d;
-      --night-edge:   #2a2f54;
-      --paper:        #f1eae7;
-      --paper-2:      #e8ddd2;
-      --paper-edge:   #c4a878;
-      --paper-fold:   #ddd0c0;
-      --ink-paper:    #2c2640;
-      --ink-paper-2:  #5a5274;
-      --ink-paper-3:  #8a829e;
-      --ink-night:    #f1eae7;
-      --ink-night-2:  #aaa9c8;
-      --ink-night-3:  #707095;
-      --cobalt:       #2b3094;
-      --cobalt-soft:  rgba(43,48,148,0.18);
-      --magenta:      #cd3a8d;
-      --magenta-soft: rgba(205,58,141,0.16);
-      --lantern:      #b04848;
-      --lantern-warm: #d96b5b;
-      --gold:         #d4a85f;
-      --gold-soft:    rgba(212,168,95,0.2);
-      --starlight:    #fff3b8;
-      --ok:           #4d8a5c;
-      --warn:         #b88532;
-      --bad:          #b84545;
-      --neutral:      #6e6788;
-      --halo:         0 0 3px 1px hsla(0,0%,100%,0.6);
-      --paper-shadow:
-        0 1px 0 0 rgba(255,255,255,0.5) inset,
-        0 0 0 1px rgba(196,168,120,0.25),
-        0 6px 20px -8px rgba(34,28,16,0.4),
-        0 1px 2px rgba(34,28,16,0.15);
-      --serif-ko:   "Gowun Batang","Pretendard Variable",ui-serif,Georgia,serif;
-      --display-ko: "Black Han Sans","Gowun Batang","Pretendard Variable",sans-serif;
-      --sans:       "Pretendard Variable","Noto Sans KR",-apple-system,sans-serif;
-      --mono:       "JetBrains Mono",ui-monospace,"SFMono-Regular",monospace;
-      --space-section: clamp(4rem,3rem + 4vw,7.5rem);
-      --max-w: 1180px;
-      --duration: 280ms;
-      --ease: cubic-bezier(0.16,1,0.3,1);
+      --bg: #f5f7f4;
+      --bg-soft: #edf2ee;
+      --surface: #ffffff;
+      --surface-2: #f8faf7;
+      --surface-3: #eef5f0;
+      --ink: #1d2421;
+      --ink-2: #44504b;
+      --ink-3: #75817b;
+      --line: #d9e2dc;
+      --line-strong: #bdcbc3;
+      --nav: #111b18;
+      --nav-2: #182824;
+      --nav-3: #223a33;
+      --nav-text: #e9f0ea;
+      --green: #1f765e;
+      --green-2: #dbece5;
+      --blue: #415da8;
+      --blue-2: #dfe6f6;
+      --brick: #b65040;
+      --brick-2: #f3e0dc;
+      --amber: #a97424;
+      --amber-2: #f3ead7;
+      --violet: #7651a6;
+      --violet-2: #ece4f4;
+      --cyan: #287780;
+      --cyan-2: #dceff0;
+      --paper: #fbf3e4;
+      --paper-2: #f4e7d1;
+      --paper-line: #d9c49c;
+      --gold: #d7a94e;
+      --radius: 8px;
+      --shadow: 0 18px 44px rgba(28, 46, 39, 0.10), 0 2px 8px rgba(28, 46, 39, 0.06);
+      --shadow-soft: 0 8px 24px rgba(28, 46, 39, 0.08);
+      --sans: "Pretendard Variable", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+      --max: 1240px;
     }
 
-    *,*::before,*::after { box-sizing: border-box; }
+    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--night-deep);
-      color: var(--ink-night);
+      min-width: 320px;
+      background:
+        linear-gradient(180deg, rgba(31, 118, 94, 0.08), transparent 380px),
+        var(--bg);
+      color: var(--ink);
       font-family: var(--sans);
-      font-size: 16.5px;
-      line-height: 1.7;
-      letter-spacing: -0.012em;
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: 0;
       word-break: keep-all;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    ::selection { background: var(--magenta); color: var(--paper); }
-    a { color: var(--starlight); text-decoration: none; transition: color var(--duration) var(--ease); }
-    a:hover { color: var(--gold); }
-    code,pre,kbd { font-family: var(--mono); font-size: 0.86em; }
 
-    .wrap { width: min(var(--max-w),calc(100% - 3rem)); margin-inline: auto; }
-    section { padding-block: var(--space-section); position: relative; }
+    ::selection { background: rgba(31, 118, 94, 0.22); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .mono { font-family: var(--mono); }
+    .page { min-height: 100vh; }
+    .wrap { width: min(var(--max), calc(100% - 32px)); margin-inline: auto; }
 
-    /* ── Night ── */
-    .night {
-      background:
-        radial-gradient(ellipse 80% 60% at 50% 0%,var(--night-raise),transparent 70%),
-        radial-gradient(circle at 15% 110%,rgba(176,72,72,0.10),transparent 50%),
-        radial-gradient(circle at 85% 110%,rgba(43,48,148,0.18),transparent 55%),
-        var(--night-deep);
-      color: var(--ink-night);
+    .skip-link {
+      position: fixed;
+      left: 16px;
+      top: -48px;
+      z-index: 200;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      box-shadow: var(--shadow-soft);
+    }
+    .skip-link:focus { top: 16px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(17, 27, 24, 0.94);
+      color: var(--nav-text);
+      backdrop-filter: blur(18px) saturate(150%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 64px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+      font-weight: 800;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--cyan));
+      color: white;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+    }
+    .brand small {
+      display: block;
+      color: rgba(233, 240, 234, 0.62);
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .topnav::-webkit-scrollbar { display: none; }
+    .topnav a {
+      flex: 0 0 auto;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 10px;
+      border-radius: 6px;
+      color: rgba(233, 240, 234, 0.78);
+      font-size: 0.88rem;
+    }
+    .topnav a:hover,
+    .topnav a:focus-visible {
+      color: white;
+      background: rgba(255, 255, 255, 0.08);
+      outline: none;
+    }
+    .source-chip {
+      flex: 0 0 auto;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 6px;
+      color: rgba(233, 240, 234, 0.76);
+      font-size: 0.8rem;
+    }
+    .top-actions {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .auth-area {
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+    }
+    .auth-button,
+    .profile-button {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--nav-text);
+      padding: 0 10px;
+      font-size: 0.84rem;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+    .auth-button:hover,
+    .auth-button:focus-visible,
+    .profile-button:hover,
+    .profile-button:focus-visible {
+      border-color: rgba(142, 228, 191, 0.45);
+      outline: none;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .google-mark {
+      width: 18px;
+      height: 18px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff;
+      color: #1d2421;
+      font-family: Arial, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+    .profile-button {
+      padding-left: 7px;
+    }
+    .avatar {
+      width: 24px;
+      height: 24px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8ee4bf, #d7a94e);
+      color: #0e251e;
+      font-size: 0.74rem;
+      font-weight: 950;
+    }
+    .profile-menu-wrap {
       position: relative;
-      overflow: hidden;
     }
-    .night::before {
-      content:"";
-      position:absolute;inset:0;
-      background-image:
-        radial-gradient(1px 1px at 12% 18%,var(--starlight),transparent 50%),
-        radial-gradient(1px 1px at 87% 9%,var(--starlight),transparent 50%),
-        radial-gradient(1.4px 1.4px at 33% 78%,var(--starlight),transparent 50%),
-        radial-gradient(1px 1px at 65% 31%,#c0d8ff,transparent 50%),
-        radial-gradient(1px 1px at 22% 62%,#c0d8ff,transparent 50%),
-        radial-gradient(1.6px 1.6px at 76% 56%,var(--starlight),transparent 50%),
-        radial-gradient(1px 1px at 50% 7%,#c0d8ff,transparent 50%),
-        radial-gradient(1px 1px at 9% 88%,var(--starlight),transparent 50%),
-        radial-gradient(1.2px 1.2px at 92% 78%,var(--starlight),transparent 50%),
-        radial-gradient(0.8px 0.8px at 41% 23%,#c0d8ff,transparent 50%),
-        radial-gradient(1px 1px at 58% 93%,var(--starlight),transparent 50%),
-        radial-gradient(0.8px 0.8px at 71% 17%,#c0d8ff,transparent 50%),
-        radial-gradient(1px 1px at 28% 39%,var(--starlight),transparent 50%),
-        radial-gradient(0.8px 0.8px at 6% 47%,#c0d8ff,transparent 50%),
-        radial-gradient(1.2px 1.2px at 95% 39%,var(--starlight),transparent 50%);
-      opacity: 0.55;
-      animation: twinkle 12s ease-in-out infinite alternate;
+    .profile-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      z-index: 180;
+      width: min(260px, calc(100vw - 24px));
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+    .profile-menu[hidden] { display: none; }
+    .profile-card {
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .profile-card strong {
+      display: block;
+      font-size: 0.94rem;
+      line-height: 1.32;
+    }
+    .profile-card span {
+      display: block;
+      margin-top: 3px;
+      color: var(--ink-3);
+      font-size: 0.78rem;
+      font-weight: 750;
+    }
+    .profile-menu button,
+    .profile-menu a {
+      width: 100%;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 0 10px;
+      text-align: left;
+      font-size: 0.84rem;
+      font-weight: 850;
+    }
+    .profile-menu button:hover,
+    .profile-menu a:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #58c79c;
+      box-shadow: 0 0 0 4px rgba(88, 199, 156, 0.14);
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: min(760px, calc(100svh - 28px));
+      padding: clamp(54px, 8vw, 92px) 0 34px;
+      overflow: hidden;
+      background: #07110f;
+      color: var(--nav-text);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(7, 17, 15, 0.94) 0%, rgba(7, 17, 15, 0.72) 42%, rgba(7, 17, 15, 0.42) 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 38%, rgba(0, 0, 0, 0.34));
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: -1;
+      height: 150px;
+      background: linear-gradient(180deg, transparent, rgba(245, 247, 244, 0.10) 48%, var(--bg));
       pointer-events: none;
     }
-    @keyframes twinkle { from { opacity:0.45; } to { opacity:0.7; } }
-
-    /* ── Paper ── */
-    .paper {
-      background:
-        radial-gradient(circle at 0% 0%,rgba(196,168,120,0.18),transparent 60%),
-        radial-gradient(circle at 100% 100%,rgba(176,72,72,0.06),transparent 60%),
-        var(--paper);
-      color: var(--ink-paper);
-      position: relative;
-    }
-    .paper::before {
-      content:"";
-      position:absolute;inset:0;
-      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.27  0 0 0 0 0.22  0 0 0 0 0.16  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-      opacity:0.6;
-      pointer-events:none;
-      mix-blend-mode:multiply;
-    }
-    .paper > * { position:relative; }
-
-    /* ── Topbar ── */
-    .topbar-fixed {
-      position:fixed;top:0;left:0;right:0;z-index:100;
-      background:rgba(6,9,30,0.78);
-      backdrop-filter:blur(14px) saturate(140%);
-      -webkit-backdrop-filter:blur(14px) saturate(140%);
-      border-bottom:1px solid rgba(255,243,184,0.08);
-    }
-    .topbar {
-      display:flex;align-items:center;justify-content:space-between;
-      gap:2rem;padding-block:0.85rem;
-      font-size:0.84rem;color:var(--ink-night-2);letter-spacing:0.02em;
-    }
-    .topbar .brand {
-      font-family:var(--serif-ko);font-weight:700;
-      color:var(--starlight);letter-spacing:0.04em;
-      display:inline-flex;align-items:center;gap:0.7rem;
-    }
-    .topbar .brand .seal {
-      width:22px;height:22px;border:1.5px solid var(--gold);border-radius:50%;
-      display:grid;place-items:center;font-size:0.7rem;color:var(--gold);
-    }
-    .topbar nav { display:flex;gap:1.4rem;flex-wrap:wrap; }
-    .topbar nav a { color:var(--ink-night-2); }
-    .topbar nav a:hover { color:var(--starlight); }
-    .topbar .live-tag {
-      font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;
-      color:var(--gold);border:1px solid rgba(212,168,95,0.3);
-      padding:0.2rem 0.6rem;border-radius:3px;
-    }
-
-    /* ── Eyebrow ── */
-    .eyebrow {
-      display:inline-flex;align-items:center;gap:0.7rem;
-      padding:0.4rem 1rem;
-      background:rgba(43,48,148,0.4);
-      border:1px solid rgba(255,243,184,0.25);
-      border-radius:999px;
-      font-size:0.76rem;font-weight:500;
-      color:var(--starlight);letter-spacing:0.1em;text-transform:uppercase;
-      box-shadow:var(--halo);
-    }
-    .eyebrow .dot {
-      width:6px;height:6px;border-radius:50%;
-      background:var(--starlight);box-shadow:0 0 6px var(--starlight);
-      animation:pulse 2.4s var(--ease) infinite;
-    }
-    @keyframes pulse {
-      0%,100% { opacity:0.5;transform:scale(0.85); }
-      50%      { opacity:1;transform:scale(1.2); }
-    }
-
-    /* ── Hero ── */
-    header.hero {
-      min-height:100vh;display:grid;
-      grid-template-rows:1fr auto;
-      padding:clamp(4.5rem,5vw,6rem) 0 clamp(2rem,4vw,4rem);
+    .hero-scene {
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #07110f;
     }
     .hero-grid {
-      align-self:center;
-      display:grid;
-      grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
-      gap:clamp(2rem,4vw,5rem);align-items:center;
-      padding-block:clamp(2rem,4vw,3rem);
-      position:relative;z-index:4;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(380px, 0.82fr);
+      gap: clamp(28px, 5vw, 74px);
+      align-items: center;
+      min-height: calc(min(760px, calc(100svh - 28px)) - 126px);
     }
-    @media (max-width:900px) { .hero-grid { grid-template-columns:1fr;gap:2.5rem; } }
-
-    h1.display {
-      font-family:var(--display-ko);font-weight:400;
-      font-size:clamp(2.4rem,1rem + 6vw,5.4rem);
-      line-height:1.05;letter-spacing:-0.025em;
-      margin:1.6rem 0 1.4rem;color:var(--paper);
-      text-shadow:0 0 24px rgba(255,243,184,0.18),0 1px 0 rgba(0,0,0,0.4);
+    .hero-grid > * { min-width: 0; }
+    .hero-copy {
+      min-height: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
     }
-    h1.display em {
-      font-style:normal;
-      background:linear-gradient(180deg,var(--starlight) 0%,var(--gold) 70%,var(--lantern-warm) 100%);
-      -webkit-background-clip:text;background-clip:text;color:transparent;
-      filter:drop-shadow(0 0 8px rgba(255,243,184,0.25));
+    .eyebrow {
+      width: fit-content;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      padding: 0 12px;
+      border: 1px solid rgba(142, 228, 191, 0.28);
+      border-radius: 999px;
+      background: rgba(14, 39, 32, 0.62);
+      color: #8ee4bf;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 0 36px rgba(31, 118, 94, 0.16);
     }
-
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #8ee4bf;
+      box-shadow: 0 0 0 5px rgba(142, 228, 191, 0.12), 0 0 18px rgba(142, 228, 191, 0.74);
+    }
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      color: #f7fff9;
+      font-size: clamp(4.7rem, 9.8vw, 9.4rem);
+      font-weight: 950;
+      line-height: 0.92;
+      letter-spacing: 0;
+      text-shadow: 0 28px 72px rgba(0, 0, 0, 0.42), 0 0 36px rgba(142, 228, 191, 0.10);
+    }
+    .hero-statement {
+      margin: 16px 0 0;
+      color: var(--gold);
+      font-size: clamp(1.42rem, 2.4vw, 2.4rem);
+      font-weight: 920;
+      line-height: 1.16;
+      letter-spacing: 0;
+      text-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+    }
     .lede {
-      font-size:clamp(1.05rem,0.9rem + 0.4vw,1.2rem);
-      color:var(--ink-night-2);max-width:50ch;margin:0 0 2.5rem;line-height:1.7;
+      margin: 24px 0 0;
+      max-width: 620px;
+      color: rgba(233, 240, 234, 0.78);
+      font-size: clamp(1.08rem, 1.2vw, 1.3rem);
+      line-height: 1.7;
+      overflow-wrap: anywhere;
     }
-    .lede strong { color:var(--starlight);font-weight:600; }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 32px;
+    }
+    .button {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 750;
+    }
+    .button.primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .hero .button {
+      border-color: rgba(233, 240, 234, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--nav-text);
+      backdrop-filter: blur(12px);
+    }
+    .hero .button.primary {
+      border-color: #8ee4bf;
+      background: #f4fff8;
+      color: #0e251e;
+      box-shadow: 0 14px 34px rgba(142, 228, 191, 0.18);
+    }
+    .button:hover,
+    .button:focus-visible {
+      border-color: var(--green);
+      outline: 2px solid rgba(31, 118, 94, 0.16);
+      outline-offset: 2px;
+    }
+    .hero-board {
+      align-self: center;
+      position: relative;
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid rgba(233, 240, 234, 0.16);
+      border-radius: 8px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06)),
+        rgba(13, 30, 27, 0.72);
+      box-shadow:
+        0 30px 88px rgba(0, 0, 0, 0.38),
+        0 1px 0 rgba(255, 255, 255, 0.12) inset;
+      backdrop-filter: blur(18px) saturate(140%);
+    }
+    .hero-board::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 18px;
+      right: 18px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(142, 228, 191, 0.55), transparent);
+    }
+    .hero-verdict-card {
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px solid rgba(215, 169, 78, 0.26);
+      border-radius: 6px;
+      background:
+        linear-gradient(180deg, rgba(251, 243, 228, 0.11), rgba(251, 243, 228, 0.06)),
+        rgba(2, 10, 8, 0.34);
+    }
+    .verdict-label {
+      color: rgba(244, 255, 248, 0.56);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .verdict-claim {
+      margin: 9px 0 12px;
+      color: #f7fff9;
+      font-size: 0.98rem;
+      font-weight: 830;
+      line-height: 1.48;
+    }
+    .verdict-result {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(233, 240, 234, 0.16);
+    }
+    .verdict-result strong {
+      color: #eda295;
+      font-size: 1.18rem;
+      font-weight: 930;
+    }
+    .verdict-result span {
+      min-width: 0;
+      color: rgba(233, 240, 234, 0.58);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .hero-board-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 2px 16px;
+      border-bottom: 1px solid rgba(233, 240, 234, 0.10);
+    }
+    .hero-board-title {
+      margin: 0;
+      color: #f4fff8;
+      font-size: 1rem;
+      font-weight: 900;
+    }
+    .hero-board-sub {
+      color: rgba(233, 240, 234, 0.56);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .hero-metric {
+      min-height: 98px;
+      padding: 14px;
+      border: 1px solid rgba(233, 240, 234, 0.10);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .hero-metric .label {
+      color: rgba(233, 240, 234, 0.56);
+    }
+    .hero-metric .big-number {
+      margin-top: 12px;
+      color: #f7fff9;
+      font-size: 2rem;
+    }
+    .hero-board .brief-text {
+      margin-top: 10px;
+      color: rgba(233, 240, 234, 0.78);
+    }
+    .hero-metric.wide {
+      grid-column: 1 / -1;
+      min-height: 76px;
+    }
+    .hero-stat-strip {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      z-index: 2;
+      width: min(var(--max), calc(100% - 32px));
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      margin-top: 0;
+      overflow: hidden;
+      border: 1px solid rgba(233, 240, 234, 0.12);
+      border-radius: 8px;
+      background: rgba(233, 240, 234, 0.12);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.22);
+      transform: translateX(-50%);
+    }
+    .hero-stat-item {
+      min-height: 86px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 16px 18px;
+      background: rgba(7, 17, 15, 0.70);
+      backdrop-filter: blur(12px);
+    }
+    .hero-stat-item strong {
+      color: #f7fff9;
+      font-family: var(--mono);
+      font-size: clamp(1.45rem, 2vw, 2rem);
+      line-height: 1;
+    }
+    .hero-stat-item span {
+      margin-top: 7px;
+      color: rgba(233, 240, 234, 0.58);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .data-brief {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      min-width: 0;
+    }
+    .brief-card,
+    .metric-card,
+    .feature-card,
+    .row-card,
+    .source-card,
+    .empty-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+    }
+    .brief-card {
+      min-height: 148px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .brief-card.intent {
+      min-height: 136px;
+      border-left: 4px solid var(--green);
+    }
+    .brief-card.wide { grid-column: 1 / -1; min-height: 136px; }
+    .label {
+      color: var(--ink-3);
+      font-size: 0.82rem;
+      font-weight: 750;
+    }
+    .big-number {
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 2.4rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .big-number small {
+      color: var(--ink-3);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .intent-title {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      font-weight: 900;
+    }
+    .brief-text {
+      margin: 10px 0 0;
+      color: var(--ink-2);
+      font-size: 0.94rem;
+      overflow-wrap: anywhere;
+    }
 
-    /* ── Hero Fact Card ── */
-    .hero-verdict {
-      background:rgba(13,18,48,0.7);
-      border:1px solid rgba(255,243,184,0.12);
-      border-radius:6px;
-      padding:1.8rem;
-      backdrop-filter:blur(8px);
-      position:relative;
+    .section {
+      padding: 42px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
     }
-    .hero-verdict::before {
-      content:"";position:absolute;top:0;left:1.5rem;right:1.5rem;height:1px;
-      background:linear-gradient(90deg,transparent,rgba(255,243,184,0.3),transparent);
+    .section.dark {
+      background: var(--nav);
+      color: var(--nav-text);
+      border-bottom-color: rgba(255, 255, 255, 0.08);
     }
-    .hero-verdict .verdict-label {
-      font-family:var(--mono);font-size:0.72rem;letter-spacing:0.12em;
-      text-transform:uppercase;color:var(--ink-night-3);margin-bottom:0.8rem;
-    }
-    .hero-verdict .claim {
-      font-family:var(--serif-ko);font-size:1.05rem;line-height:1.6;
-      color:var(--ink-night);margin-bottom:1.2rem;
-    }
-    .hero-verdict .claim-source {
-      font-family:var(--mono);font-size:0.74rem;color:var(--ink-night-3);
-      margin-bottom:1.2rem;
-    }
-    .verdict-row {
-      display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
-    }
-    .verdict-big {
-      font-family:var(--serif-ko);font-weight:700;font-size:1.5rem;
-    }
-    .verdict-big.bad  { color:var(--bad); }
-    .verdict-big.ok   { color:var(--ok); }
-    .verdict-big.warn { color:var(--warn); }
-    .verdict-big.neut { color:var(--neutral); }
-    .conf-bar-wrap {
-      flex:1;min-width:120px;
-    }
-    .conf-bar-label {
-      font-family:var(--mono);font-size:0.7rem;color:var(--ink-night-3);
-      display:flex;justify-content:space-between;margin-bottom:0.3rem;
-    }
-    .conf-bar {
-      height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;
-    }
-    .conf-bar-fill {
-      height:100%;border-radius:2px;transition:width 0.6s var(--ease);
-    }
-    .conf-bar-fill.bad  { background:var(--bad); }
-    .conf-bar-fill.ok   { background:var(--ok); }
-    .conf-bar-fill.warn { background:var(--warn); }
-    .conf-bar-fill.neut { background:var(--neutral); }
-    .verdict-source {
-      margin-top:1rem;padding-top:0.8rem;
-      border-top:1px solid rgba(255,255,255,0.07);
-      font-family:var(--mono);font-size:0.72rem;color:var(--ink-night-3);
-      display:flex;flex-wrap:wrap;gap:0.5rem 1rem;
-    }
-    .verdict-source a {
-      color:var(--gold);opacity:0.8;
-    }
-    .verdict-source a:hover { opacity:1; }
-
-    /* ── Stats strip ── */
-    .stats-strip {
-      display:flex;flex-wrap:wrap;gap:1.5rem 3rem;
-      padding:1.4rem 0;
-      border-top:1px solid rgba(255,243,184,0.1);
-      position:relative;z-index:4;
-    }
-    .stat-item { }
-    .stat-item .si-val {
-      font-family:var(--serif-ko);font-weight:700;
-      font-size:clamp(1.6rem,1rem + 2vw,2.2rem);
-      line-height:1;color:var(--starlight);letter-spacing:-0.02em;
-    }
-    .stat-item .si-val .si-unit {
-      font-size:0.6em;color:var(--gold);font-family:var(--mono);letter-spacing:0.05em;
-    }
-    .stat-item .si-label {
-      font-family:var(--mono);font-size:0.72rem;letter-spacing:0.1em;
-      text-transform:uppercase;color:var(--ink-night-3);margin-top:0.2rem;
-    }
-
-    /* ── Section heads ── */
+    .section.alt { background: var(--surface-2); }
     .section-head {
-      max-width:78ch;margin:0 auto 3rem;
-      display:flex;align-items:baseline;gap:1.2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 20px;
     }
-    .section-head .sh-num {
-      font-family:var(--mono);font-size:0.8rem;letter-spacing:0.15em;
-      color:var(--gold);flex-shrink:0;
-      padding-top:0.5rem;border-top:1px solid;
+    .section-kicker {
+      margin: 0 0 6px;
+      color: var(--green);
+      font-weight: 800;
+      font-size: 0.86rem;
     }
-    .night .section-head .sh-num { border-top-color:var(--gold); }
-    .paper .section-head .sh-num { border-top-color:var(--paper-edge);color:var(--ink-paper-2); }
-    .section-head h2 {
-      font-family:var(--serif-ko);font-weight:700;
-      font-size:clamp(1.8rem,1rem + 2.2vw,2.6rem);
-      line-height:1.2;letter-spacing:-0.025em;margin:0;
+    .dark .section-kicker { color: #78d9b2; }
+    .section h2 {
+      margin: 0;
+      font-size: 1.92rem;
+      line-height: 1.22;
+      letter-spacing: 0;
     }
-    .night .section-head h2 { color:var(--paper); }
-    .paper .section-head h2 { color:var(--ink-paper); }
+    .section-desc {
+      margin: 8px 0 0;
+      max-width: 760px;
+      color: var(--ink-2);
+      font-size: 0.98rem;
+    }
+    .dark .section-desc { color: rgba(233, 240, 234, 0.68); }
 
-    /* ── Fact-check cards ── */
-    .fc-grid {
-      display:grid;
-      grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:1.2rem;
-      max-width:var(--max-w);margin-inline:auto;
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
     }
-    @media (max-width:900px) { .fc-grid { grid-template-columns:repeat(2,1fr); } }
-    @media (max-width:600px) { .fc-grid { grid-template-columns:1fr; } }
-
-    .fc-card {
-      background:var(--paper);
-      border:1px solid var(--paper-fold);
-      border-radius:4px;
-      padding:1.5rem 1.6rem;
-      box-shadow:var(--paper-shadow);
-      position:relative;
-      display:flex;flex-direction:column;gap:0.8rem;
-      transition:transform var(--duration) var(--ease);
+    .metric-card {
+      padding: 18px;
+      min-height: 132px;
     }
-    .fc-card:hover { transform:translateY(-2px); }
-    .fc-card::before {
-      content:"";position:absolute;top:0;left:1rem;right:1rem;height:1px;
-      background:linear-gradient(90deg,transparent,var(--paper-edge),transparent);
-      opacity:0.6;
+    .metric-card .metric {
+      margin-top: 18px;
+      font-family: var(--mono);
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1;
     }
-    .fc-card .fc-meta {
-      font-family:var(--mono);font-size:0.7rem;letter-spacing:0.08em;
-      color:var(--ink-paper-3);display:flex;justify-content:space-between;align-items:center;
-    }
-    .fc-card .fc-claim {
-      font-family:var(--serif-ko);font-size:0.97rem;line-height:1.6;
-      color:var(--ink-paper);flex:1;
-    }
-    .fc-card .fc-bottom {
-      display:flex;align-items:center;justify-content:space-between;gap:0.8rem;
-      padding-top:0.8rem;border-top:1px dashed var(--paper-fold);
-    }
-    .fc-card .fc-src {
-      font-family:var(--mono);font-size:0.7rem;color:var(--ink-paper-3);
-      max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    .metric-card .hint {
+      margin-top: 10px;
+      color: var(--ink-3);
+      font-size: 0.84rem;
     }
 
-    /* ── Swatch ── */
-    .swatch {
-      display:inline-flex;align-items:center;gap:0.4rem;
-      font-family:var(--mono);font-size:0.78rem;
-      padding:0.18rem 0.6rem;border-radius:3px;border:1px solid;white-space:nowrap;
+    .status-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 16px;
+      align-items: start;
     }
-    .swatch.ok   { color:var(--ok);  border-color:var(--ok);  background:rgba(77,138,92,0.08); }
-    .swatch.warn { color:var(--warn);border-color:var(--warn);background:rgba(184,133,50,0.08); }
-    .swatch.bad  { color:var(--bad); border-color:var(--bad); background:rgba(184,69,69,0.08); }
-    .swatch.neut { color:var(--neutral);border-color:var(--neutral);background:rgba(110,103,136,0.08); }
-    .swatch.half { color:var(--warn);border-color:var(--warn);background:rgba(184,133,50,0.08); }
-
-    .conf-pct {
-      font-family:var(--mono);font-size:0.8rem;color:var(--ink-paper-2);
+    .status-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
     }
-
-    /* ── Proposals section ── */
-    .proposal-list {
-      display:flex;flex-direction:column;gap:1.4rem;
-      max-width:860px;margin-inline:auto;
+    .panel-head {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
     }
-    .proposal {
-      background:rgba(22,27,61,0.6);
-      border:1px solid rgba(255,243,184,0.1);
-      border-radius:6px;
-      padding:1.8rem 2rem;
-      backdrop-filter:blur(6px);
-      position:relative;
+    .panel-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 850;
     }
-    .proposal::before {
-      content:"";position:absolute;top:0;left:1.5rem;right:1.5rem;height:1px;
-      background:linear-gradient(90deg,transparent,rgba(255,243,184,0.2),transparent);
+    .panel-sub {
+      display: block;
+      margin-top: 2px;
+      color: var(--ink-3);
+      font-size: 0.82rem;
+      font-weight: 500;
     }
-    .proposal-head {
-      display:flex;align-items:flex-start;justify-content:space-between;
-      gap:1rem;margin-bottom:1.2rem;
+    .chart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 16px;
     }
-    .proposal-title {
-      font-family:var(--serif-ko);font-weight:700;font-size:1.1rem;
-      color:var(--paper);line-height:1.5;
+    .chart-row {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr) 58px;
+      gap: 12px;
+      align-items: center;
     }
-    .proposal-meta {
-      font-family:var(--mono);font-size:0.72rem;color:var(--ink-night-3);
-      text-align:right;flex-shrink:0;
+    .chart-name {
+      color: var(--ink-2);
+      font-size: 0.88rem;
+      font-weight: 750;
     }
-    .dual-vote {
-      display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+    .bar-track {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e8eee9;
     }
-    @media (max-width:600px) { .dual-vote { grid-template-columns:1fr; } }
-    .vote-col .vc-label {
-      font-family:var(--mono);font-size:0.7rem;letter-spacing:0.08em;
-      text-transform:uppercase;color:var(--ink-night-3);margin-bottom:0.5rem;
+    .bar-fill {
+      height: 100%;
+      min-width: 2px;
+      border-radius: inherit;
+      background: var(--green);
     }
-    .vote-bar-wrap {
-      display:flex;align-items:center;gap:0.8rem;
-    }
-    .vote-bar {
-      flex:1;height:8px;background:rgba(255,255,255,0.08);
-      border-radius:4px;overflow:hidden;
-    }
-    .vote-bar-fill {
-      height:100%;border-radius:4px;transition:width 0.6s var(--ease);
-    }
-    .vote-col:first-child .vote-bar-fill { background:var(--magenta); }
-    .vote-col:last-child  .vote-bar-fill { background:var(--cobalt); opacity:0.8; }
-    .vote-pct {
-      font-family:var(--mono);font-weight:700;font-size:1.1rem;
-      min-width:3.5rem;text-align:right;
-    }
-    .vote-col:first-child .vote-pct { color:var(--magenta); }
-    .vote-col:last-child  .vote-pct { color:var(--ink-night-2); }
-    .delta-pill {
-      display:inline-flex;align-items:center;gap:0.3rem;
-      font-family:var(--mono);font-size:0.72rem;
-      padding:0.15rem 0.55rem;border-radius:3px;
-      margin-top:0.8rem;
-    }
-    .delta-pill.neg { color:var(--bad); background:rgba(184,69,69,0.12);border:1px solid rgba(184,69,69,0.25); }
-    .delta-pill.pos { color:var(--ok);  background:rgba(77,138,92,0.12); border:1px solid rgba(77,138,92,0.25); }
-    .vote-col .vc-sub {
-      font-size:0.78rem;color:var(--ink-night-3);margin-top:0.5rem;
+    .bar-fill.blue { background: var(--blue); }
+    .bar-fill.amber { background: var(--amber); }
+    .bar-fill.brick { background: var(--brick); }
+    .bar-fill.violet { background: var(--violet); }
+    .chart-count {
+      text-align: right;
+      font-family: var(--mono);
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 0.92rem;
     }
 
-    /* ── Roadmap (parchment) ── */
-    .roadmap-head {
-      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
-      gap:1rem;max-width:860px;margin:0 auto 2.5rem;
+    .source-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .fulfil-ring {
-      position:relative;width:96px;height:96px;flex-shrink:0;
+    .source-card {
+      padding: 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
     }
-    .fulfil-ring svg { transform:rotate(-90deg); }
-    .fulfil-ring .ring-label {
-      position:absolute;inset:0;display:flex;flex-direction:column;
-      align-items:center;justify-content:center;
-      font-family:var(--serif-ko);
+    .source-name {
+      min-width: 0;
+      font-weight: 800;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
-    .fulfil-ring .ring-pct {
-      font-weight:700;font-size:1.4rem;color:var(--ink-paper);line-height:1;
+    .source-meta {
+      color: var(--ink-3);
+      font-size: 0.84rem;
     }
-    .fulfil-ring .ring-sub {
-      font-family:var(--mono);font-size:0.62rem;color:var(--ink-paper-3);
-      letter-spacing:0.05em;text-transform:uppercase;
-    }
-    .roadmap-stat-group {
-      display:flex;gap:2rem;flex-wrap:wrap;
-    }
-    .rm-stat .rm-val {
-      font-family:var(--serif-ko);font-weight:700;
-      font-size:clamp(1.4rem,1rem + 1.5vw,1.8rem);
-      color:var(--ink-paper);line-height:1;
-    }
-    .rm-stat .rm-label {
-      font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;
-      letter-spacing:0.1em;color:var(--ink-paper-3);margin-top:0.25rem;
+    .source-count {
+      color: var(--green);
+      font-family: var(--mono);
+      font-weight: 800;
     }
 
-    .timeline {
-      position:relative;max-width:860px;margin-inline:auto;padding-left:0;
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
     }
-    .timeline::before {
-      content:"";position:absolute;left:11px;top:0;bottom:0;width:2px;
-      background:linear-gradient(180deg,var(--gold) 0%,var(--paper-edge) 100%);
+    .focus-grid.single,
+    .request-list.single {
+      grid-template-columns: minmax(0, 1fr);
     }
-    .tl-row {
-      position:relative;padding:1.2rem 0 1.2rem 2.8rem;
-      border-bottom:1px dashed var(--paper-fold);
+    .flow-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
     }
-    .tl-row:last-child { border-bottom:none; }
-    .tl-row::before {
-      content:"";position:absolute;left:4px;top:1.6rem;
-      width:16px;height:16px;background:var(--paper);
-      border:2px solid var(--cobalt);transform:rotate(45deg);
-      box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--gold);
+    .flow-toolbar.compact {
+      margin: 0;
+      box-shadow: none;
     }
-    .tl-row.done::before  { background:var(--cobalt); }
-    .tl-row.now::before   { background:var(--magenta);border-color:var(--magenta);animation:pulse 2s ease-in-out infinite; }
-    .tl-row.hold::before  { background:var(--bad);border-color:var(--bad); }
-    .tl-row.plan::before  { background:var(--paper); }
-    .tl-row .when {
-      font-family:var(--mono);font-size:0.76rem;letter-spacing:0.08em;
-      color:var(--gold);text-transform:uppercase;
+    .flow-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-3);
+      font-size: 0.84rem;
+      font-weight: 800;
     }
-    .tl-row.hold .when { color:var(--bad); }
-    .tl-row.plan .when { color:var(--ink-paper-3); }
-    .tl-row h4 {
-      font-family:var(--serif-ko);font-weight:700;font-size:1.1rem;
-      margin:0.25rem 0 0.4rem;color:var(--ink-paper);
+    .flow-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
     }
-    .tl-row p { margin:0;font-size:0.9rem;color:var(--ink-paper-2);line-height:1.6; }
-    .tl-row .tl-id {
-      font-family:var(--mono);font-size:0.7rem;color:var(--ink-paper-3);
-      padding:0.1rem 0.4rem;border:1px solid var(--paper-fold);border-radius:3px;
-      display:inline-block;margin-top:0.5rem;
+    .flow-count {
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 850;
     }
-    .tl-badge {
-      display:inline-block;font-family:var(--mono);font-size:0.7rem;
-      padding:0.1rem 0.5rem;border-radius:3px;margin-left:0.5rem;
-      vertical-align:middle;
+    .feature-card {
+      min-height: 206px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .tl-badge.done { background:rgba(43,48,148,0.12);color:var(--cobalt);border:1px solid rgba(43,48,148,0.2); }
-    .tl-badge.now  { background:rgba(205,58,141,0.12);color:var(--magenta);border:1px solid rgba(205,58,141,0.2); }
-    .tl-badge.hold { background:rgba(184,69,69,0.1);color:var(--bad);border:1px solid rgba(184,69,69,0.2); }
-    .tl-badge.plan { background:rgba(184,133,50,0.1);color:var(--warn);border:1px solid rgba(184,133,50,0.2); }
+    .feature-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .feature-title {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.45;
+      font-weight: 850;
+    }
+    .feature-body {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 0.92rem;
+    }
+    .feature-card.primary-card,
+    .row-card.primary-card,
+    .claim-card.primary-card {
+      min-height: 310px;
+      padding: 20px;
+    }
+    .feature-card.primary-card .feature-title,
+    .row-card.primary-card h3,
+    .claim-card.primary-card h3 {
+      font-size: clamp(1.2rem, 1.7vw, 1.55rem);
+      line-height: 1.36;
+    }
+    .feature-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-3);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .tag {
+      min-height: 26px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 6px;
+      padding: 0 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .tag.green { background: var(--green-2); color: var(--green); border-color: rgba(31, 118, 94, 0.18); }
+    .tag.blue { background: var(--blue-2); color: var(--blue); border-color: rgba(65, 93, 168, 0.18); }
+    .tag.brick { background: var(--brick-2); color: var(--brick); border-color: rgba(182, 80, 64, 0.18); }
+    .tag.amber { background: var(--amber-2); color: var(--amber); border-color: rgba(169, 116, 36, 0.18); }
+    .tag.violet { background: var(--violet-2); color: var(--violet); border-color: rgba(118, 81, 166, 0.18); }
+    .tag.cyan { background: var(--cyan-2); color: var(--cyan); border-color: rgba(40, 119, 128, 0.18); }
+    .dark .tag.green { background: rgba(120, 217, 178, 0.13); color: #8ee4bf; border-color: rgba(142, 228, 191, 0.22); }
+    .dark .tag.blue { background: rgba(120, 149, 230, 0.14); color: #a9bdf5; border-color: rgba(169, 189, 245, 0.22); }
+    .dark .tag.brick { background: rgba(225, 117, 100, 0.14); color: #eda295; border-color: rgba(237, 162, 149, 0.22); }
+    .dark .tag.amber { background: rgba(224, 174, 88, 0.14); color: #ecc982; border-color: rgba(236, 201, 130, 0.22); }
+    .dark .tag.violet { background: rgba(186, 151, 226, 0.14); color: #d3b6f2; border-color: rgba(211, 182, 242, 0.22); }
+    .dark .tag.cyan { background: rgba(99, 199, 209, 0.14); color: #9adce2; border-color: rgba(154, 220, 226, 0.22); }
 
-    /* ── Board summary strip ── */
-    .board-strip {
-      max-width:860px;margin:0 auto 2rem;
-      display:flex;flex-wrap:wrap;gap:0.8rem;
-      padding:1rem 1.2rem;
-      background:var(--paper);border:1px solid var(--paper-fold);
-      border-left:4px solid var(--cobalt);
-      box-shadow:var(--paper-shadow);
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) auto;
+      gap: 12px;
+      margin-bottom: 14px;
     }
-    .board-strip .bs-label {
-      font-family:var(--mono);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;
-      color:var(--ink-paper-3);flex-basis:100%;
+    .searchbox {
+      min-width: 0;
+      min-height: 44px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0 14px;
+      outline: none;
     }
-    .board-stat {
-      display:flex;flex-direction:column;
+    .searchbox:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(31, 118, 94, 0.12);
     }
-    .board-stat .bst-val {
-      font-family:var(--serif-ko);font-weight:700;font-size:1.3rem;color:var(--ink-paper);line-height:1;
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    .board-stat .bst-lbl {
-      font-family:var(--mono);font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;
-      color:var(--ink-paper-3);margin-top:0.2rem;
+    .filter-group::-webkit-scrollbar { display: none; }
+    .filter-button {
+      flex: 0 0 auto;
+      min-height: 44px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink-2);
+      padding: 0 12px;
+      font-weight: 800;
+      font-size: 0.86rem;
     }
-    .board-sep { width:1px;background:var(--paper-fold);align-self:stretch; }
-
-    /* ── Scroll divider ── */
-    .scroll-divider {
-      width:min(720px,90%);margin:0 auto;
-      display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;
-    }
-    .scroll-divider::before,.scroll-divider::after {
-      content:"";height:1px;
-      background:linear-gradient(90deg,transparent,var(--paper-edge),transparent);
-    }
-    .scroll-divider .gem {
-      width:10px;height:10px;transform:rotate(45deg);
-      background:var(--gold);
-      box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--paper-edge);
-    }
-
-    /* ── Footer ── */
-    footer.foot {
-      padding:4rem 0 5rem;
-      border-top:1px solid rgba(255,243,184,0.12);
-      background:var(--night-deep);color:var(--ink-night-2);font-size:0.85rem;
-      position:relative;
-    }
-    footer.foot::before {
-      content:"";position:absolute;top:0;left:50%;
-      transform:translate(-50%,-50%) rotate(45deg);
-      width:14px;height:14px;background:var(--gold);box-shadow:0 0 12px var(--gold);
-    }
-    footer .foot-grid {
-      display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;
-    }
-    @media (max-width:800px) { footer .foot-grid { grid-template-columns:1fr; } }
-    footer h5 {
-      font-family:var(--mono);font-size:0.72rem;text-transform:uppercase;
-      letter-spacing:0.12em;color:var(--gold);margin:0 0 0.7rem;
-    }
-    footer ul { list-style:none;padding:0;margin:0; }
-    footer ul li { padding:0.2rem 0; }
-    footer .brand-mark {
-      font-family:var(--serif-ko);font-weight:700;color:var(--starlight);
-      letter-spacing:0.04em;font-size:1rem;display:block;margin-bottom:0.5rem;
-    }
-    footer .foot-copy {
-      margin-top:3rem;padding-top:1.5rem;
-      border-top:1px solid rgba(255,243,184,0.06);
-      font-family:var(--mono);font-size:0.72rem;color:var(--ink-night-3);
-      letter-spacing:0.05em;
+    .filter-button[aria-pressed="true"] {
+      background: var(--nav);
+      border-color: var(--nav);
+      color: var(--nav-text);
     }
 
+    .data-table {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+    .data-row {
+      display: grid;
+      grid-template-columns: 92px 168px minmax(0, 1fr) 180px;
+      gap: 14px;
+      align-items: start;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .data-row:last-child { border-bottom: 0; }
+    .data-row:hover { background: var(--surface-2); }
+    .row-id {
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+    .row-title {
+      margin: 0;
+      color: var(--ink);
+      font-weight: 820;
+      line-height: 1.46;
+    }
+    .row-desc {
+      margin: 5px 0 0;
+      color: var(--ink-2);
+      font-size: 0.9rem;
+    }
+    .row-meta {
+      color: var(--ink-3);
+      font-size: 0.84rem;
+    }
+    .load-more {
+      display: flex;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .dark .data-table,
+    .dark .row-card,
+    .dark .empty-card {
+      background: var(--nav-2);
+      border-color: rgba(255, 255, 255, 0.10);
+      box-shadow: none;
+    }
+    .dark .data-row { border-bottom-color: rgba(255, 255, 255, 0.08); }
+    .dark .data-row:hover { background: var(--nav-3); }
+    .dark .row-title { color: var(--nav-text); }
+    .dark .row-desc { color: rgba(233, 240, 234, 0.68); }
+    .dark .row-id,
+    .dark .row-meta { color: rgba(233, 240, 234, 0.50); }
+
+    .roadmap-brief {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+      margin-bottom: 16px;
+    }
+    .roadmap-score,
+    .timeline-mini {
+      border: 1px solid rgba(217, 196, 156, 0.42);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(251, 243, 228, 0.97), rgba(244, 231, 209, 0.97));
+      color: var(--ink);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.24);
+    }
+    .roadmap-score {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+      padding: 18px;
+    }
+    .roadmap-ring {
+      --value: 0%;
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, var(--paper) 58%, transparent 59%),
+        conic-gradient(var(--green) 0 var(--value), rgba(31, 118, 94, 0.13) var(--value) 100%);
+      box-shadow: 0 0 0 1px rgba(217, 196, 156, 0.72) inset;
+    }
+    .roadmap-ring strong {
+      display: block;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 1.32rem;
+      line-height: 1;
+      text-align: center;
+    }
+    .roadmap-ring small {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink-3);
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-align: center;
+    }
+    .roadmap-score h3 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+    .roadmap-score p {
+      margin: 8px 0 0;
+      color: var(--ink-2);
+      font-size: 0.88rem;
+    }
+    .timeline-mini {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0;
+      padding: 14px 16px;
+      overflow: hidden;
+    }
+    .timeline-mini::before {
+      content: "";
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      top: 42px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(215, 169, 78, 0.18), rgba(215, 169, 78, 0.82), rgba(215, 169, 78, 0.18));
+    }
+    .timeline-item {
+      position: relative;
+      min-width: 0;
+      padding: 42px 10px 2px;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      top: 20px;
+      left: 12px;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--green);
+      background: var(--paper);
+      transform: rotate(45deg);
+      box-shadow: 0 0 0 3px var(--paper);
+    }
+    .timeline-item.planned::before { border-color: var(--blue); }
+    .timeline-item.open::before { border-color: var(--amber); }
+    .timeline-item.held::before { border-color: var(--brick); background: var(--brick); }
+    .timeline-item.other::before { border-color: var(--violet); }
+    .timeline-when {
+      color: var(--amber);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .timeline-title {
+      margin: 7px 0 0;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 850;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .timeline-id {
+      display: inline-flex;
+      margin-top: 9px;
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .request-layout {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .request-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .request-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .row-card {
+      min-height: 210px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .row-card h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.42;
+    }
+    .row-card p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 0.9rem;
+    }
+    .dark .row-card p { color: rgba(233, 240, 234, 0.68); }
+
+    .participation-section {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(237, 242, 238, 0.92)),
+        var(--bg-soft);
+    }
+    .participation-grid {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .participation-rail,
+    .participation-stage,
+    .composer-card,
+    .mini-ticket,
+    .poll-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+    }
+    .participation-rail {
+      position: sticky;
+      top: 86px;
+      padding: 12px;
+    }
+    .participation-tab {
+      width: 100%;
+      min-height: 58px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .participation-tab + .participation-tab { margin-top: 6px; }
+    .participation-tab strong {
+      display: block;
+      font-size: 0.94rem;
+      line-height: 1.32;
+    }
+    .participation-tab > span {
+      display: block;
+      margin: 0;
+      color: inherit;
+    }
+    .participation-tab > span > span {
+      display: block;
+      margin-top: 3px;
+      color: var(--ink-3);
+      font-size: 0.78rem;
+      font-weight: 650;
+    }
+    .participation-tab[aria-selected="true"] {
+      border-color: rgba(31, 118, 94, 0.22);
+      background: var(--green-2);
+    }
+    .participation-tab em {
+      min-width: 30px;
+      min-height: 30px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--green);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-style: normal;
+      font-weight: 900;
+    }
+    .participation-summary {
+      margin-top: 12px;
+      padding: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: 0.86rem;
+    }
+    .participation-summary strong {
+      display: block;
+      color: var(--ink);
+      font-size: 1.35rem;
+      font-family: var(--mono);
+      line-height: 1;
+    }
+    .participation-stage { padding: 18px; }
+    .participation-pane[hidden] { display: none; }
+    .activity-feed {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .activity-feed h3 {
+      margin: 0 0 8px;
+      font-size: 0.86rem;
+      font-weight: 900;
+    }
+    .activity-feed-list {
+      display: grid;
+      gap: 7px;
+    }
+    .activity-item {
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: 0.8rem;
+      line-height: 1.42;
+    }
+    .activity-item strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.82rem;
+    }
+    .pane-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .pane-head h3 {
+      margin: 0;
+      font-size: 1.18rem;
+      line-height: 1.28;
+    }
+    .pane-head p {
+      margin: 5px 0 0;
+      color: var(--ink-2);
+      font-size: 0.9rem;
+    }
+    .poll-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    .poll-card {
+      min-height: 230px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .poll-card h4 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.42;
+    }
+    .poll-card p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 0.9rem;
+    }
+    .poll-question {
+      margin: 0;
+      font-size: clamp(1.25rem, 2vw, 1.75rem);
+      line-height: 1.28;
+      font-weight: 930;
+    }
+    .poll-subject,
+    .answer-box {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface-2);
+    }
+    .poll-subject strong,
+    .answer-box strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--ink-3);
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+    .poll-subject span,
+    .answer-box p {
+      display: block;
+      margin: 0;
+      color: var(--ink);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+    .answer-box {
+      border-color: rgba(65, 93, 168, 0.18);
+      background: var(--blue-2);
+    }
+    .answer-box p {
+      color: #26385f;
+    }
+    .text-disclosure {
+      margin-top: 10px;
+      border-top: 1px dashed rgba(68, 80, 75, 0.22);
+      padding-top: 9px;
+    }
+    .text-disclosure summary {
+      width: fit-content;
+      min-height: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink-2);
+      padding: 0 10px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 900;
+      list-style: none;
+    }
+    .text-disclosure summary::-webkit-details-marker { display: none; }
+    .text-disclosure summary::after {
+      content: "+";
+      color: var(--green);
+      font-family: var(--mono);
+      font-weight: 900;
+    }
+    .text-disclosure[open] summary::after { content: "-"; }
+    .text-disclosure p {
+      margin: 10px 0 0;
+      color: var(--ink);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .poll-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      color: var(--ink-3);
+      font-size: 0.8rem;
+      font-weight: 760;
+    }
+    .choice-row,
+    .inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .choice-button,
+    .inline-button {
+      min-height: 36px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink-2);
+      padding: 0 11px;
+      font-size: 0.84rem;
+      font-weight: 850;
+    }
+    .choice-button[aria-pressed="true"],
+    .inline-button[aria-pressed="true"] {
+      border-color: var(--green);
+      background: var(--green);
+      color: #fff;
+    }
+    .composer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .composer-card {
+      padding: 16px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field span {
+      color: var(--ink-2);
+      font-size: 0.82rem;
+      font-weight: 850;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 9px 11px;
+      outline: none;
+    }
+    .field textarea {
+      min-height: 116px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(31, 118, 94, 0.12);
+    }
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      align-items: center;
+    }
+    .ticket-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .claim-card {
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .claim-card h3 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.44;
+      font-weight: 900;
+    }
+    .claim-card p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .claim-source {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      color: var(--ink-3);
+      font-size: 0.8rem;
+      font-weight: 820;
+    }
+    .mini-ticket {
+      padding: 12px;
+      box-shadow: none;
+    }
+    .mini-ticket strong {
+      display: block;
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+    .mini-ticket span {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink-3);
+      font-size: 0.8rem;
+    }
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 300;
+      max-width: min(360px, calc(100% - 36px));
+      padding: 12px 14px;
+      border: 1px solid rgba(31, 118, 94, 0.22);
+      border-radius: 8px;
+      background: var(--nav);
+      color: var(--nav-text);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.24);
+      transform: translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .auth-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 320;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+    .auth-modal[hidden] { display: none; }
+    .auth-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 17, 15, 0.58);
+      backdrop-filter: blur(6px);
+    }
+    .auth-dialog {
+      position: relative;
+      z-index: 1;
+      width: min(520px, 100%);
+      max-height: min(720px, calc(100svh - 36px));
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.30);
+    }
+    .auth-dialog-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+    .auth-dialog-head h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      line-height: 1.32;
+      font-weight: 930;
+    }
+    .auth-dialog-head p {
+      margin: 5px 0 0;
+      color: var(--ink-2);
+      font-size: 0.88rem;
+    }
+    .icon-button {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink-2);
+      font-weight: 900;
+    }
+    .auth-body {
+      padding: 18px;
+    }
+    .auth-step {
+      display: grid;
+      gap: 12px;
+    }
+    .auth-step[hidden] { display: none; }
+    .google-login-button {
+      width: 100%;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 900;
+    }
+    .google-login-button:hover,
+    .google-login-button:focus-visible {
+      border-color: var(--green);
+      outline: 3px solid rgba(31, 118, 94, 0.12);
+    }
+    .auth-benefits {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .auth-benefits li,
+    .linked-account {
+      padding: 10px 11px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: 0.86rem;
+      font-weight: 750;
+    }
+    .linked-account strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+    .auth-form {
+      display: grid;
+      gap: 12px;
+    }
+    .check-field {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 8px;
+      align-items: start;
+      color: var(--ink-2);
+      font-size: 0.84rem;
+      font-weight: 750;
+    }
+    .check-field input {
+      margin-top: 4px;
+      accent-color: var(--green);
+    }
+    .auth-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .auth-notice {
+      margin: 0;
+      color: var(--ink-3);
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .factcheck-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+    }
+    .factcheck-actions strong {
+      color: var(--ink);
+      font-size: 0.98rem;
+    }
+    .factcheck-actions span {
+      color: var(--ink-3);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .archive-layout {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .archive-panel,
+    .archive-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+    }
+    .archive-panel {
+      position: sticky;
+      top: 86px;
+      overflow: hidden;
+    }
+    .archive-panel-head {
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+    .archive-panel-head h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 900;
+    }
+    .archive-panel-head p {
+      margin: 4px 0 0;
+      color: var(--ink-3);
+      font-size: 0.84rem;
+    }
+    .archive-stat {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .archive-stat:last-child { border-bottom: 0; }
+    .archive-stat span {
+      color: var(--ink-2);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+    .archive-stat strong {
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 1.22rem;
+      line-height: 1;
+    }
+    .archive-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .archive-card {
+      min-height: 286px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .archive-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .archive-grade {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(31, 118, 94, 0.18);
+      background: var(--green-2);
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .verdict-pill.true {
+      background: var(--green-2);
+      color: var(--green);
+    }
+    .verdict-pill.false {
+      background: var(--brick-2);
+      color: var(--brick);
+    }
+    .verdict-pill.partial {
+      background: var(--amber-2);
+      color: var(--amber);
+    }
+    .archive-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.42;
+      font-weight: 900;
+    }
+    .archive-record {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 0.92rem;
+      line-height: 1.56;
+    }
+    .archive-evidence {
+      margin-top: auto;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface-2);
+    }
+    .evidence-kicker {
+      color: var(--ink-3);
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+    .evidence-source {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-top: 6px;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 850;
+    }
+    .evidence-source code {
+      color: var(--green);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+    .evidence-text {
+      margin: 8px 0 0;
+      color: var(--ink-2);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) minmax(320px, 0.72fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+    .trust-main,
+    .trust-breakdown {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+    .trust-headline {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .trust-score {
+      margin: 10px 0 0;
+      color: var(--ink);
+      font-size: 3.1rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .trust-score small {
+      color: var(--ink-3);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .sentiment-score-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .sentiment-score {
+      min-height: 112px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface-2);
+    }
+    .sentiment-score span {
+      display: block;
+      color: var(--ink-3);
+      font-size: 0.78rem;
+      font-weight: 850;
+    }
+    .sentiment-score strong {
+      display: block;
+      margin-top: 14px;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .sentiment-score em {
+      display: block;
+      margin-top: 8px;
+      color: var(--green);
+      font-style: normal;
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+    .score-delta {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: var(--green-2);
+      color: var(--green);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .trust-trend {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-top: 20px;
+    }
+    .trust-trend.large {
+      min-height: 270px;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      color: var(--ink-2);
+      font-size: 0.82rem;
+      font-weight: 850;
+    }
+    .chart-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chart-legend i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .legend-green { background: var(--green); }
+    .legend-blue { background: var(--blue); }
+    .legend-amber { background: var(--amber); }
+    .legend-brick { background: var(--brick); }
+    .trend-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+    }
+    .breakdown-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .breakdown-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 900;
+    }
+    .readiness-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(120px, 0.8fr) 86px;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .readiness-item:last-child { border-bottom: 0; }
+    .readiness-title {
+      margin: 0;
+      font-weight: 820;
+    }
+    .readiness-note {
+      margin: 2px 0 0;
+      color: var(--ink-3);
+      font-size: 0.84rem;
+    }
+    .criteria-bar {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e8eee9;
+    }
+    .criteria-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green), var(--blue));
+    }
+    .ready-state {
+      justify-self: end;
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+    .ready-state.ok { color: var(--green); }
+    .ready-state.wait { color: var(--amber); }
+    .ready-state.no { color: var(--brick); }
+
+    .empty-card {
+      padding: 16px;
+      color: var(--ink-2);
+    }
+    .empty-card strong { color: var(--ink); }
+    .dark .empty-card { color: rgba(233, 240, 234, 0.70); }
+    .dark .empty-card strong { color: var(--nav-text); }
+
+    .foot {
+      padding: 32px 0 44px;
+      background: var(--nav);
+      color: rgba(233, 240, 234, 0.68);
+      font-size: 0.88rem;
+    }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
+      gap: 18px;
+    }
+    .foot h2 {
+      margin: 0 0 8px;
+      color: var(--nav-text);
+      font-size: 1.05rem;
+    }
+    .foot a {
+      color: var(--nav-text);
+      text-decoration: underline;
+      text-decoration-color: rgba(233, 240, 234, 0.28);
+      text-underline-offset: 3px;
+    }
+
+    .screen-reader {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 1120px) {
+      .hero-grid,
+      .status-grid,
+      .roadmap-brief,
+      .participation-grid,
+      .request-layout,
+      .archive-layout,
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+      .metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sentiment-score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-grid { min-height: auto; }
+      .participation-rail { position: static; }
+    }
+    @media (max-width: 840px) {
+      .topbar-inner { align-items: stretch; flex-direction: column; padding: 10px 0; }
+      .topnav { width: 100%; flex-wrap: wrap; overflow: visible; }
+      .topnav a { min-height: 32px; }
+      .source-chip { display: none; }
+      .top-actions { width: 100%; justify-content: space-between; }
+      .auth-area { width: 100%; }
+      .auth-button,
+      .profile-menu-wrap,
+      .profile-button { flex: 1 1 auto; }
+      .profile-button { width: 100%; }
+      .section { scroll-margin-top: 122px; }
+      .hero { min-height: auto; padding: 44px 0 30px; }
+      h1 { font-size: clamp(3.7rem, 18vw, 5.8rem); }
+      .hero-copy { min-height: auto; padding: 0; }
+      .hero-stat-strip { display: none; }
+      .data-brief { grid-template-columns: 1fr; }
+      .metric-grid,
+      .focus-grid,
+      .poll-list,
+      .composer-grid,
+      .request-list,
+      .sentiment-score-grid,
+      .archive-list,
+      .foot-grid {
+        grid-template-columns: 1fr;
+      }
+      .archive-panel { position: static; }
+      .form-actions { justify-content: stretch; }
+      .form-actions .button { width: 100%; }
+      .section-head { grid-template-columns: 1fr; }
+      .toolbar { grid-template-columns: 1fr; }
+      .filter-group { flex-wrap: wrap; overflow: visible; }
+      .data-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .chart-row { grid-template-columns: 92px minmax(0, 1fr) 48px; }
+      .readiness-item { grid-template-columns: 1fr 72px; }
+      .criteria-bar { grid-column: 1 / -1; }
+      .trend-caption { flex-direction: column; gap: 2px; }
+      .timeline-mini { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline-mini::before { display: none; }
+      .timeline-item { padding: 12px 10px 12px 30px; }
+      .timeline-item::before { top: 18px; left: 7px; }
+      .hero-board { padding: 14px; }
+      .hero-metrics { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(var(--max), calc(100% - 20px)); }
+      .hero { padding: 22px 0 12px; }
+      .hero-grid { gap: 18px; }
+      h1 { font-size: clamp(3.2rem, 20vw, 4.6rem); }
+      .section { padding: 30px 0; }
+      .brief-card, .metric-card, .feature-card, .row-card { padding: 14px; }
+      .filter-button { padding: 0 10px; }
+      .hero-statement { margin-top: 12px; font-size: 1.24rem; }
+      .lede { margin-top: 18px; font-size: 1rem; }
+      .hero-actions { margin-top: 20px; }
+      .hero-board { padding: 12px; }
+      .hero-board-head { padding-bottom: 10px; }
+      .hero-verdict-card { margin-top: 10px; padding: 12px; }
+      .verdict-claim { font-size: 0.9rem; }
+      .hero-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .hero-metric,
+      .hero-metric.wide { grid-column: auto; min-height: 78px; padding: 10px; }
+      .hero-metric .big-number { margin-top: 8px; font-size: 1.55rem; }
+      .hero-board .brief-text { margin-top: 8px; font-size: 0.74rem; line-height: 1.45; }
+      .roadmap-score { grid-template-columns: 1fr; }
+      .roadmap-ring { width: 84px; height: 84px; }
+      .timeline-mini { grid-template-columns: 1fr; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      *,*::before,*::after {
-        animation-duration:0.01ms !important;
-        transition-duration:0.01ms !important;
-        scroll-behavior:auto !important;
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">본문으로 이동</a>
+  <div class="page">
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="#top" aria-label="에린광장 홈">
+          <span class="brand-mark" aria-hidden="true">에</span>
+          <span>에린광장<small>마비노기 공론장</small></span>
+        </a>
+        <nav class="topnav" aria-label="주요 화면">
+          <a href="#participate">참여</a>
+          <a href="#overview">대시보드</a>
+          <a href="#focus">핵심 안건</a>
+          <a href="#roadmap">로드맵</a>
+          <a href="#requests">패치 제안</a>
+          <a href="#factcheck">팩트체크</a>
+          <a href="#archive">아카이브</a>
+          <a href="#trust">신뢰도</a>
+        </nav>
+        <div class="top-actions">
+          <span class="source-chip"><span class="status-dot" aria-hidden="true"></span><span id="top-source">업데이트 중</span></span>
+          <div class="auth-area" id="auth-area" aria-live="polite">
+            <button class="auth-button" id="login-open" type="button">
+              <span class="google-mark" aria-hidden="true">G</span>
+              Google로 로그인
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
 
-  <!-- ═════════════ TOPBAR ═════════════ -->
-  <div class="topbar-fixed" role="banner">
-    <div class="wrap topbar">
-      <span class="brand">
-        <span class="seal" aria-hidden="true">에</span>
-        에린광장
-      </span>
-      <nav aria-label="바로가기">
-        <a href="#factcheck">팩트체크</a>
-        <a href="#proposals">패치 제안</a>
-        <a href="#roadmap">로드맵</a>
-      </nav>
-      <span class="live-tag">마비노기 커넥트 3.17 · 203건 추적 중</span>
-    </div>
+    <main id="main">
+      <section class="hero" id="top">
+        <canvas class="hero-scene" id="hero-scene" aria-hidden="true"></canvas>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <div>
+              <p class="eyebrow">밀레시안 공론장</p>
+              <h1>에린광장</h1>
+              <p class="hero-statement">소문은 사실로, 건의는 기록으로</p>
+              <p class="lede">패치 루머는 출처로 확인하고, 건의는 안건으로 모으고, 약속은 일정으로 추적합니다.</p>
+            </div>
+            <div class="hero-actions">
+              <a class="button primary" href="#participate">지금 참여</a>
+              <a class="button" href="#archive">판정 보기</a>
+              <a class="button" href="#roadmap">로드맵 추적</a>
+            </div>
+          </div>
+
+          <aside class="hero-board" aria-label="에린광장 현황">
+            <div class="hero-board-head">
+              <div>
+                <p class="hero-board-title">오늘의 광장</p>
+                <span class="hero-board-sub">공식 답변 기반</span>
+              </div>
+              <span class="tag green">LIVE</span>
+            </div>
+            <div class="hero-verdict-card">
+              <span class="verdict-label">대표 판정</span>
+              <p class="verdict-claim">"브리 레흐 시간 제한 삭제 요구는 아직 끝난 안건이 아니다"</p>
+              <div class="verdict-result">
+                <strong id="hero-verdict-state">확인 중</strong>
+                <span id="hero-verdict-source">#181</span>
+              </div>
+            </div>
+            <div class="hero-metrics">
+              <div class="hero-metric">
+                <span class="label">수집 안건</span>
+                <div class="big-number" id="hero-total">-</div>
+              </div>
+              <div class="hero-metric">
+                <span class="label">로드맵 약속</span>
+                <div class="big-number" id="hero-connect">-</div>
+              </div>
+              <div class="hero-metric wide">
+                <span class="label">이행 추적</span>
+                <p class="brief-text" id="hero-source">상태별 추적 중</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+        <div class="wrap hero-stat-strip" aria-label="수집 현황">
+          <div class="hero-stat-item">
+            <strong id="hero-stat-total">-</strong>
+            <span>전체 알림판</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong id="hero-stat-connect">-</strong>
+            <span>커넥트 약속</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong id="hero-stat-dated">-</strong>
+            <span>날짜 확정</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong id="hero-stat-open">-</strong>
+            <span>일정 미정</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="overview">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">대시보드</p>
+              <h2>오늘의 광장</h2>
+            </div>
+          </div>
+
+          <div class="metric-grid" aria-label="핵심 지표">
+            <article class="metric-card">
+              <span class="label">수집 안건</span>
+              <div class="metric" id="metric-raw">-</div>
+              <div class="hint">공식 알림판 전체</div>
+            </article>
+            <article class="metric-card">
+              <span class="label">분류 항목</span>
+              <div class="metric" id="metric-numbered">-</div>
+              <div class="hint">번호가 있는 안건</div>
+            </article>
+            <article class="metric-card">
+              <span class="label">패치 제안 후보</span>
+              <div class="metric" id="metric-requests">-</div>
+              <div class="hint">요청·답변 묶음</div>
+            </article>
+            <article class="metric-card">
+              <span class="label">일정 확정</span>
+              <div class="metric" id="metric-dated">-</div>
+              <div class="hint">날짜가 있는 약속</div>
+            </article>
+            <article class="metric-card">
+              <span class="label">일정 미정</span>
+              <div class="metric" id="metric-open">-</div>
+              <div class="hint">추적이 필요한 약속</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="source-map">
+        <div class="wrap status-grid">
+          <div class="status-panel">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">로드맵 상태</h3>
+                <span class="panel-sub">마비노기 커넥트 약속</span>
+              </div>
+              <span class="tag green" id="connect-total-tag">-</span>
+            </div>
+            <div class="chart-list" id="status-chart"></div>
+          </div>
+
+          <div class="source-list" id="source-list" aria-label="자료 요약"></div>
+        </div>
+      </section>
+
+      <section class="section participation-section" id="participate">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">참여</p>
+              <h2>광장에 올릴 안건</h2>
+            </div>
+          </div>
+
+          <div class="participation-grid">
+            <aside class="participation-rail" aria-label="참여 메뉴">
+              <button class="participation-tab" type="button" data-panel="vote" aria-selected="true">
+                <span><strong>오늘의 응답</strong><span>답변 만족도와 추적 우선순위</span></span>
+                <em id="vote-tab-count">0</em>
+              </button>
+              <button class="participation-tab" type="button" data-panel="proposal" aria-selected="false">
+                <span><strong>안건 제안</strong><span>새 개선안을 광장에 올리기</span></span>
+                <em id="proposal-tab-count">0</em>
+              </button>
+              <button class="participation-tab" type="button" data-panel="report" aria-selected="false">
+                <span><strong>주장 큐</strong><span>AI가 모은 미확인 주장 확인</span></span>
+                <em id="report-tab-count">0</em>
+              </button>
+              <div class="participation-summary">
+                <strong id="participation-total">0</strong>
+                <span>내 참여</span>
+              </div>
+              <div class="activity-feed">
+                <h3>내 활동</h3>
+                <div class="activity-feed-list" id="activity-feed"></div>
+              </div>
+            </aside>
+
+            <div class="participation-stage">
+              <section class="participation-pane" id="pane-vote" data-pane="vote">
+                <div class="pane-head">
+                  <div>
+                    <h3>오늘의 응답</h3>
+                    <p>운영진 답변, 로드맵 일정, 미정 안건의 추적 우선순위를 하나씩 응답합니다.</p>
+                  </div>
+                  <span class="tag green" id="vote-count-label">0건 응답</span>
+                </div>
+                <div class="poll-list" id="poll-list"></div>
+              </section>
+
+              <section class="participation-pane" id="pane-proposal" data-pane="proposal" hidden>
+                <div class="pane-head">
+                  <div>
+                    <h3>안건 제안</h3>
+                    <p>제목, 분류, 근거를 남기면 검토 목록에 올라갑니다.</p>
+                  </div>
+                  <span class="tag cyan">제안서</span>
+                </div>
+                <form class="composer-card composer-grid" id="proposal-form">
+                  <label class="field">
+                    <span>안건 제목</span>
+                    <input id="proposal-title" name="title" type="text" placeholder="예: 브리 레흐 제한 시간 재검토" required />
+                  </label>
+                  <label class="field">
+                    <span>분류</span>
+                    <select id="proposal-category" name="category">
+                      <option>전투</option>
+                      <option>생활</option>
+                      <option>편의성</option>
+                      <option>경제</option>
+                      <option>기타</option>
+                    </select>
+                  </label>
+                  <label class="field full">
+                    <span>근거 또는 관련 항목</span>
+                    <input id="proposal-evidence" name="evidence" type="text" placeholder="공지 링크, 알림판 번호, 관련 키워드" />
+                  </label>
+                  <label class="field full">
+                    <span>제안 내용</span>
+                    <textarea id="proposal-body" name="body" placeholder="문제, 원하는 변경, 기대 효과를 적어주세요." required></textarea>
+                  </label>
+                  <div class="form-actions">
+                    <button class="button primary" type="submit">안건 올리기</button>
+                  </div>
+                </form>
+                <div class="ticket-list" id="proposal-ticket-list"></div>
+              </section>
+
+              <section class="participation-pane" id="pane-report" data-pane="report" hidden>
+                <div class="pane-head">
+                  <div>
+                    <h3>확인되지 않은 주장</h3>
+                    <p>익명 유저와 운영진 발언에서 자동 수집될 주장 후보입니다.</p>
+                  </div>
+                  <span class="tag amber">중복 제거</span>
+                </div>
+                <div class="ticket-list" id="claim-ticket-list"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="focus">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">우선순위</p>
+              <h2>핵심 안건</h2>
+            </div>
+          </div>
+          <div class="flow-toolbar" aria-label="핵심 안건 탐색">
+            <div class="flow-meta">
+              <span class="tag green">랜덤 피드</span>
+              <span id="focus-count-label" class="flow-count">-</span>
+            </div>
+            <div class="flow-actions">
+              <button class="button" type="button" data-flow-next="focus">다음 안건</button>
+              <button class="button" type="button" data-flow-toggle="focus" id="focus-toggle">더보기</button>
+            </div>
+          </div>
+          <div class="focus-grid" id="focus-grid"></div>
+        </div>
+      </section>
+
+      <section class="section dark" id="roadmap">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">로드맵</p>
+              <h2>약속 이행 현황</h2>
+            </div>
+          </div>
+
+          <div class="roadmap-brief" aria-label="로드맵 요약">
+            <article class="roadmap-score">
+              <div class="roadmap-ring" id="roadmap-ring">
+                <div>
+                  <strong id="roadmap-rate">-</strong>
+                  <small>날짜 확정</small>
+                </div>
+              </div>
+              <div>
+                <h3>일정이 보이는 약속</h3>
+                <p id="roadmap-rate-copy">상태를 계산하는 중입니다.</p>
+              </div>
+            </article>
+            <div class="timeline-mini" id="roadmap-timeline" role="list"></div>
+          </div>
+
+          <div class="toolbar" role="search">
+            <label class="screen-reader" for="roadmap-search">로드맵 검색</label>
+            <input id="roadmap-search" class="searchbox" type="search" placeholder="예: 브리 레흐, 전투 분석기, 세이크리드, 서버 통합" />
+            <div class="filter-group" aria-label="상태 필터" id="status-filters"></div>
+          </div>
+
+          <div class="data-table" id="roadmap-table" aria-live="polite"></div>
+          <div class="load-more">
+            <button class="button" id="roadmap-more" type="button">더 보기</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="requests">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">패치 제안</p>
+              <h2>패치 제안 후보</h2>
+            </div>
+          </div>
+
+          <div class="request-layout">
+            <aside class="request-sidebar">
+              <div class="status-panel">
+                <div class="panel-head">
+                  <div>
+                    <h3 class="panel-title">카테고리 상위</h3>
+                    <span class="panel-sub" id="request-total-label">제안 후보 -</span>
+                  </div>
+                </div>
+                <div class="chart-list" id="request-category-chart"></div>
+              </div>
+              <div class="empty-card">
+                <strong>후보 탐색</strong><br />
+                <span id="request-vote-summary">0건 응답</span>
+                <div class="flow-actions" style="margin-top:10px">
+                  <button class="button" type="button" data-flow-next="request">다음 후보</button>
+                  <button class="button" type="button" data-flow-toggle="request" id="request-toggle">더보기</button>
+                </div>
+              </div>
+            </aside>
+            <div class="request-list" id="request-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="factcheck">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">팩트체크</p>
+              <h2>팩트체크 큐</h2>
+            </div>
+          </div>
+
+          <div class="factcheck-actions">
+            <div>
+              <strong>AI 수집 주장 큐</strong>
+              <span>익명 유저/운영진 발언에서 중복 제거된 미확인 주장</span>
+            </div>
+            <div class="flow-actions">
+              <span class="flow-count" id="fact-count-label">-</span>
+              <button class="button" type="button" data-flow-next="fact">다음 주장</button>
+              <button class="button primary" type="button" data-flow-toggle="fact" id="fact-toggle">더보기</button>
+            </div>
+          </div>
+
+          <div class="focus-grid" id="factcheck-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="archive">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">팩트 아카이브</p>
+              <h2>판정 보관소</h2>
+            </div>
+          </div>
+
+          <div class="archive-layout">
+            <aside class="archive-panel" aria-label="판정 보관소 요약">
+              <div class="archive-panel-head">
+                <h3>기록 상태</h3>
+                <p>AI가 공식 근거 행과 대조한 1급 기록</p>
+              </div>
+              <div class="archive-stat">
+                <span>보관 판정</span>
+                <strong id="archive-total">-</strong>
+              </div>
+              <div class="archive-stat">
+                <span>1급 기록</span>
+                <strong id="archive-grade-one">-</strong>
+              </div>
+              <div class="archive-stat">
+                <span>근거 행</span>
+                <strong id="archive-evidence-count">-</strong>
+              </div>
+            </aside>
+            <div class="archive-list" id="archive-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="trust">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">광장 지표</p>
+              <h2>운영 신뢰도와 유저 체감</h2>
+            </div>
+          </div>
+
+          <div class="trust-grid">
+            <article class="trust-main">
+              <div class="trust-headline">
+                <div>
+                  <span class="label">월간 체감 지표 목업</span>
+                  <div class="trust-score">6.1 <small>/ 10</small></div>
+                  <span class="score-delta">종합 +0.5</span>
+                </div>
+                <span class="tag amber">지표 설계안</span>
+              </div>
+              <div class="sentiment-score-grid" aria-label="주요 체감 지표">
+                <div class="sentiment-score">
+                  <span>운영 신뢰도</span>
+                  <strong>5.8</strong>
+                  <em>+0.4</em>
+                </div>
+                <div class="sentiment-score">
+                  <span>유저 만족도</span>
+                  <strong>6.2</strong>
+                  <em>+0.7</em>
+                </div>
+                <div class="sentiment-score">
+                  <span>패치 기대감</span>
+                  <strong>6.8</strong>
+                  <em>+0.5</em>
+                </div>
+                <div class="sentiment-score">
+                  <span>소통 명확도</span>
+                  <strong>5.4</strong>
+                  <em>+0.3</em>
+                </div>
+              </div>
+              <svg class="trust-trend large" viewBox="0 0 720 300" role="img" aria-label="운영 신뢰도, 유저 만족도, 패치 기대감, 소통 명확도 월별 추세 예시">
+                <line x1="42" y1="42" x2="690" y2="42" stroke="#d9e2dc" stroke-dasharray="4 8" />
+                <line x1="42" y1="106" x2="690" y2="106" stroke="#d9e2dc" stroke-dasharray="4 8" />
+                <line x1="42" y1="170" x2="690" y2="170" stroke="#d9e2dc" stroke-dasharray="4 8" />
+                <line x1="42" y1="234" x2="690" y2="234" stroke="#d9e2dc" stroke-dasharray="4 8" />
+                <path d="M42 212 L101 199 L160 205 L219 218 L278 206 L337 192 L396 181 L455 170 L514 166 L573 146 L632 146 L690 132" fill="none" stroke="var(--green)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M42 226 L101 218 L160 214 L219 222 L278 210 L337 204 L396 190 L455 176 L514 168 L573 154 L632 148 L690 120" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M42 198 L101 190 L160 184 L219 174 L278 168 L337 160 L396 148 L455 140 L514 132 L573 118 L632 110 L690 102" fill="none" stroke="var(--amber)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M42 232 L101 224 L160 228 L219 220 L278 218 L337 210 L396 204 L455 196 L514 188 L573 180 L632 176 L690 164" fill="none" stroke="var(--brick)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="690" cy="132" r="7" fill="var(--green)" stroke="var(--surface)" stroke-width="4" />
+                <circle cx="690" cy="120" r="7" fill="var(--blue)" stroke="var(--surface)" stroke-width="4" />
+                <circle cx="690" cy="102" r="7" fill="var(--amber)" stroke="var(--surface)" stroke-width="4" />
+                <circle cx="690" cy="164" r="7" fill="var(--brick)" stroke="var(--surface)" stroke-width="4" />
+                <text x="42" y="278" fill="#75817b" font-size="13" font-family="JetBrains Mono">2025.05</text>
+                <text x="604" y="278" fill="#75817b" font-size="13" font-family="JetBrains Mono">2026.04</text>
+              </svg>
+              <div class="chart-legend" aria-label="차트 범례">
+                <span><i class="legend-green"></i>운영 신뢰도</span>
+                <span><i class="legend-blue"></i>유저 만족도</span>
+                <span><i class="legend-amber"></i>패치 기대감</span>
+                <span><i class="legend-brick"></i>소통 명확도</span>
+              </div>
+              <div class="trend-caption">
+                <span>12개월 추세</span>
+                <span>실서비스에서는 투표, 패치 반응, 이행률, 확인된 판정을 합산</span>
+              </div>
+            </article>
+            <div class="trust-breakdown">
+              <div class="breakdown-head">
+                <h3 class="breakdown-title">지표 구성</h3>
+                <span class="tag green">목업</span>
+              </div>
+              <div class="readiness-item">
+                <div>
+                  <p class="readiness-title">로드맵 이행률</p>
+                  <p class="readiness-note">약속 이행과 지연 비율</p>
+                </div>
+                <div class="criteria-bar"><div class="criteria-fill" style="width:51%"></div></div>
+                <span class="ready-state ok">5.1 · 30%</span>
+              </div>
+              <div class="readiness-item">
+                <div>
+                  <p class="readiness-title">유저 만족도</p>
+                  <p class="readiness-note">답변 만족도와 패치 반응</p>
+                </div>
+                <div class="criteria-bar"><div class="criteria-fill" style="width:64%"></div></div>
+                <span class="ready-state ok">6.4 · 25%</span>
+              </div>
+              <div class="readiness-item">
+                <div>
+                  <p class="readiness-title">패치 기대감</p>
+                  <p class="readiness-note">예정 항목의 선호도</p>
+                </div>
+                <div class="criteria-bar"><div class="criteria-fill" style="width:68%"></div></div>
+                <span class="ready-state ok">6.8 · 20%</span>
+              </div>
+              <div class="readiness-item">
+                <div>
+                  <p class="readiness-title">소통 명확도</p>
+                  <p class="readiness-note">답변 구체성과 일정 공개</p>
+                </div>
+                <div class="criteria-bar"><div class="criteria-fill" style="width:54%"></div></div>
+                <span class="ready-state wait">5.4 · 15%</span>
+              </div>
+              <div class="readiness-item">
+                <div>
+                  <p class="readiness-title">판정 보관소</p>
+                  <p class="readiness-note">1급 사실/반증 누적</p>
+                </div>
+                <div class="criteria-bar"><div class="criteria-fill" style="width:78%"></div></div>
+                <span class="ready-state ok">7.8 · 10%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-grid">
+        <div>
+          <h2>에린광장</h2>
+          <p>
+            마비노기 유저를 위한 비공식 공론장입니다.
+            넥슨 또는 마비노기 운영팀의 공식 서비스가 아닙니다.
+          </p>
+        </div>
+        <div>
+          <h2>출처</h2>
+          <p><a href="https://mabinogi.nexon.com/page/event/2021/0318_list/index.asp" target="_blank" rel="noopener">밀레시안 건의 사항 알림판</a></p>
+          <p><a href="https://mabinogi.nexon.com" target="_blank" rel="noopener">마비노기 공식 사이트</a></p>
+        </div>
+        <div>
+          <h2>운영 원칙</h2>
+          <p>출처 없는 판정 금지</p>
+          <p>개인 비방 금지</p>
+          <p>월별 변경 이력 공개</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="auth-modal" id="auth-modal" hidden>
+    <div class="auth-backdrop" data-auth-close></div>
+    <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <div class="auth-dialog-head">
+        <div>
+          <h2 id="auth-title">에린광장 로그인</h2>
+          <p id="auth-copy">Google 계정으로 가입하고 내 응답과 제안을 저장합니다.</p>
+        </div>
+        <button class="icon-button" type="button" aria-label="닫기" data-auth-close>×</button>
+      </div>
+      <div class="auth-body">
+        <div class="auth-step" id="auth-step-start">
+          <button class="google-login-button" id="google-auth-start" type="button">
+            <span class="google-mark" aria-hidden="true">G</span>
+            Google로 계속
+          </button>
+          <ul class="auth-benefits">
+            <li>만족도 응답, 추적 우선순위, 팩트체크 요청을 내 활동으로 묶습니다.</li>
+            <li>중복 안건 제안과 반복 투표를 줄이는 계정 식별 목업입니다.</li>
+            <li>실서비스에서는 Google OAuth와 서버 세션으로 교체됩니다.</li>
+          </ul>
+          <p class="auth-notice">현재 화면은 프론트엔드 목업입니다. 실제 Google 인증 요청이나 개인정보 저장은 수행하지 않습니다.</p>
+        </div>
+
+        <form class="auth-step auth-form" id="auth-step-profile" hidden>
+          <div class="linked-account">
+            <strong>Google 계정 확인됨</strong>
+            <span id="auth-google-email">millesian.google@example.com</span>
+          </div>
+          <label class="field">
+            <span>광장 닉네임</span>
+            <input id="auth-nickname" name="nickname" type="text" value="밀레시안_토론자" maxlength="18" required />
+          </label>
+          <label class="field">
+            <span>대표 서버</span>
+            <select id="auth-world" name="world">
+              <option>류트</option>
+              <option>만돌린</option>
+              <option>하프</option>
+              <option>울프</option>
+              <option>서버 비공개</option>
+            </select>
+          </label>
+          <label class="check-field">
+            <input id="auth-rules" type="checkbox" required />
+            <span>출처 기반 토론, 개인 비방 금지, 중복 안건 정리 원칙에 동의합니다.</span>
+          </label>
+          <div class="auth-actions">
+            <button class="button" type="button" data-auth-close>나중에</button>
+            <button class="button primary" type="submit">가입 완료</button>
+          </div>
+        </form>
+      </div>
+    </section>
   </div>
 
-  <!-- ═════════════ HERO ═════════════ -->
-  <header class="hero night" id="top">
-    <div class="wrap hero-grid">
+  <script>
+    const DATA_URL = "data/community-board.json";
+    const state = {
+      data: null,
+      filter: "all",
+      query: "",
+      roadmapLimit: 24,
+      activePanel: "vote",
+      currentPollKey: null,
+      currentFocusKey: null,
+      focusExpanded: false,
+      currentRequestKey: null,
+      requestExpanded: false,
+      currentFactKey: null,
+      factExpanded: false,
+      authUser: null,
+      votes: {},
+      proposals: [],
+      claimConfirms: {},
+      activities: []
+    };
 
-      <!-- Left: headline + stats -->
-      <div>
-        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>AI 팩트체크 · 마비노기</span>
-        <h1 class="display">
-          소문은 <em>사실</em>로,<br>
-          건의는 <em>기록</em>으로
-        </h1>
-        <p class="lede">
-          마비노기 커뮤니티에 떠도는 <strong>패치 루머·개발자 약속</strong>을 출처 기반으로 검증하고,
-          가중 투표로 정제된 패치 제안을 공식 알림판과 연결한다.
-        </p>
-      </div>
+    const statusDefs = {
+      dated: { label: "일정 확정", color: "green", bar: "green", desc: "특정 날짜가 있는 항목" },
+      planned: { label: "진행/예정", color: "blue", bar: "blue", desc: "월, 상반기, 상시, 검토 등" },
+      open: { label: "일정 미정", color: "amber", bar: "amber", desc: "`-`, 미정, 공란" },
+      held: { label: "보류", color: "brick", bar: "brick", desc: "보류 또는 유지 결정" },
+      other: { label: "기타", color: "violet", bar: "violet", desc: "규칙 밖 상태" }
+    };
 
-      <!-- Right: hero fact-check example -->
-      <div class="hero-verdict" aria-label="최신 팩트체크 예시">
-        <div class="verdict-label">팩트체크 #최신</div>
-        <p class="claim">"브리 레흐 던전 시간 제한이 2026년 상반기 내 삭제된다"</p>
-        <p class="claim-source">출처 주장 — 마비노기 커넥트 3.17 방송</p>
-        <div class="verdict-row">
-          <span class="verdict-big bad">✘ 거짓</span>
-          <div class="conf-bar-wrap">
-            <div class="conf-bar-label">
-              <span>신뢰도</span><span>97%</span>
+    const requestTabsForAnalysis = [
+      "2025년 밀레시안 개선 희망안",
+      "간담회 현장 요청 리스트",
+      "추가 건의&문의 답변"
+    ];
+
+    const focusIds = ["181", "33", "45", "170", "171", "177", "179", "125", "34"];
+    const timelineIds = ["170", "33", "45", "177", "181"];
+
+    const factcheckTerms = [
+      {
+        claim: "브리 레흐 시간 제한 삭제 요구는 아직 끝난 안건이 아니다",
+        term: "브리 레흐 시간 제한 삭제",
+        angle: "완료인지, 보류 상태로 계속 남겨야 하는지 논쟁이 붙는 안건입니다.",
+        origin: "익명 유저 주장"
+      },
+      {
+        claim: "서버 통합 매칭은 취소가 아니라 다시 일정이 잡힌 장기 프로젝트다",
+        term: "서버 통합 매칭",
+        angle: "지연을 취소로 볼지, 일정 재공지로 볼지 갈리는 주장입니다.",
+        origin: "운영진 입장 요약"
+      },
+      {
+        claim: "전투 분석기는 파티 공개 딜미터기가 아니라 개인 확인 도구에 가깝다",
+        term: "전투 분석기",
+        angle: "딜미터기 공개 범위를 두고 반응이 크게 갈리는 쟁점입니다.",
+        origin: "익명 유저 주장"
+      },
+      {
+        claim: "수리비 개선은 완료로 닫을 사안이 아니고 추가 조치가 남아 있다",
+        term: "수리비 개선",
+        angle: "보상 상향을 수리비 개선으로 인정할 수 있는지가 핵심 논점입니다.",
+        origin: "익명 유저 주장"
+      },
+      {
+        claim: "세공 개편은 로드맵이 나온 게 아니라 아직 확인 단계에 가깝다",
+        term: "세공 개편 로드맵",
+        angle: "로드맵 공개 요구에 실제 일정이 답변됐는지 확인해야 하는 주장입니다.",
+        origin: "익명 유저 주장"
+      },
+      {
+        claim: "다중 클라이언트는 즉시 차단보다 효율을 줄이는 쪽으로 방향이 잡혔다",
+        term: "다중 클라이언트 접속",
+        angle: "다클라 허용/차단 논쟁에서 운영 방향을 어떻게 읽을지가 쟁점입니다.",
+        origin: "운영진 입장 요약"
+      },
+      {
+        claim: "퓨리 파이터 3월 조정은 공식 기록상 하향보다 상향 조정으로 분류된다",
+        term: "퓨리 파이터 대미지",
+        angle: "체감과 별개로 공식 기록이 어떤 방향의 패치로 적혔는지 확인하는 주장입니다.",
+        origin: "커뮤니티 주장"
+      },
+      {
+        claim: "특성 프리셋 슬롯은 상반기 약속이 아니라 하반기 일정으로 남아 있다",
+        term: "특성 프리셋 슬롯",
+        angle: "기대 일정과 공식 기록의 차이를 확인해야 하는 주장입니다.",
+        origin: "익명 유저 주장"
+      }
+    ];
+
+    const archiveItems = [
+      {
+        id: "181",
+        grade: "1급 사실",
+        verdict: "보류",
+        tone: "partial",
+        title: "브리 레흐 시간 제한 삭제 요구는 완료가 아니라 보류로 남아 있다",
+        record: "공식 알림판의 해당 행은 '브리 레흐 시간 제한 삭제 보류'로 기록되어 있습니다."
+      },
+      {
+        id: "33",
+        grade: "1급 사실",
+        verdict: "진행",
+        tone: "true",
+        title: "서버 통합 매칭은 취소가 아니라 일정이 다시 잡힌 장기 프로젝트다",
+        record: "공식 기록에는 기술적 난이도로 지연됐지만 진행 중이며 테스트 서버와 정식 서버 일정이 함께 남아 있습니다."
+      },
+      {
+        id: "45",
+        grade: "1급 사실",
+        verdict: "개인 확인",
+        tone: "true",
+        title: "전투 분석기는 파티 공개 딜미터기가 아니라 개인 확인 도구에 가깝다",
+        record: "수집된 행은 '개인만 확인 가능한 전투 분석기' 도입 여부를 설문으로 결정한다고 기록합니다."
+      },
+      {
+        id: "66",
+        sourceTab: "추가 건의&문의 답변",
+        grade: "1급 사실",
+        verdict: "추가 조치",
+        tone: "partial",
+        title: "수리비 개선은 완료로 닫을 사안이 아니고 추가 조치가 남아 있다",
+        record: "공식 답변은 완료 처리가 수리비 의견 전체 해결을 뜻하지 않으며 하반기 추가 조치를 계획한다고 설명합니다."
+      },
+      {
+        id: "2",
+        sourceTab: "간담회 현장 요청 리스트",
+        grade: "1급 사실",
+        verdict: "확인 단계",
+        tone: "partial",
+        title: "세공 개편은 로드맵이 나온 게 아니라 아직 확인 단계에 가깝다",
+        record: "공식 답변은 현재 개편 확인 단계이며 전반적인 방향이 수립되면 사전 안내하겠다고 남아 있습니다."
+      },
+      {
+        id: "21",
+        sourceTab: "추가 건의&문의 답변",
+        grade: "1급 사실",
+        verdict: "효율 축소",
+        tone: "partial",
+        title: "다중 클라이언트는 즉시 차단보다 효율을 줄이는 쪽으로 방향이 잡혔다",
+        record: "공식 답변은 바로 막는 대신 우선 효율을 줄이는 데 집중하고 이후 방향을 판단한다고 기록합니다."
+      },
+      {
+        id: "170",
+        grade: "1급 사실",
+        verdict: "참",
+        tone: "true",
+        title: "퓨리 파이터 3월 조정은 공식 기록상 하향보다 상향 조정으로 분류된다",
+        record: "2026년 3월 17일 커넥트 항목에 대미지 계수와 의지 스탯 상향 조정, 3월 19일 일정이 함께 있습니다."
+      },
+      {
+        id: "177",
+        grade: "1급 반증",
+        verdict: "거짓",
+        tone: "false",
+        title: "세이크리드 가드 한손무기 외형 제공은 이미 완료됐다",
+        record: "완료 기록은 아니며, 수집 상태는 7월 일정입니다."
+      },
+      {
+        id: "179",
+        grade: "1급 사실",
+        verdict: "하반기",
+        tone: "true",
+        title: "특성 프리셋 슬롯은 상반기 약속이 아니라 하반기 일정으로 남아 있다",
+        record: "수집 상태는 상반기가 아니라 하반기로 기록되어 있습니다."
+      }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const fmt = new Intl.NumberFormat("ko-KR");
+    const satisfactionLabels = ["만족", "보통", "불만족"];
+    const trackingLabels = ["계속 추적", "지켜보기", "낮은 우선"];
+
+    function normalize(value) {
+      return String(value ?? "").replace(/\s+/g, " ").trim();
+    }
+
+    function truncate(value, length = 130) {
+      const text = normalize(value);
+      if (text.length <= length) return text;
+      return text.slice(0, length - 1) + "…";
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function expandableText(value, previewLength, label) {
+      const full = normalize(value);
+      if (!full) return { preview: "-", disclosure: "" };
+      const preview = truncate(full, previewLength);
+      const disclosure = full === preview ? "" : `
+        <details class="text-disclosure">
+          <summary>${escapeHtml(label)}</summary>
+          <p>${escapeHtml(full)}</p>
+        </details>
+      `;
+      return { preview, disclosure };
+    }
+
+    function rowsFor(tabName) {
+      return state.data?.tabs?.[tabName] ?? [];
+    }
+
+    function numberedRows(tabName) {
+      return rowsFor(tabName).filter((row) => normalize(row.no));
+    }
+
+    function connectRows() {
+      return numberedRows("마비노기 커넥트 약속 이행 현황");
+    }
+
+    function requestRows() {
+      return requestTabsForAnalysis.flatMap((tab) =>
+        numberedRows(tab).map((row) => ({ ...row, sourceTab: tab }))
+      );
+    }
+
+    function classifyStatus(row) {
+      const status = normalize(row.status);
+      const content = normalize(row.content);
+      if (/보류|유지 결정|진행하지 않기로 결정/.test(status) || /보류/.test(content)) return "held";
+      if (!status || status === "-" || status === "미정") return "open";
+      if (/상시|검토|논의|진행|예정|준비|상반기|하반기|겨울|내년|월 중|방송|설문|테스트 서버|정식 서버/.test(status)) return "planned";
+      if (/\d{1,2}월\s*\d{1,2}일/.test(status)) return "dated";
+      if (/^\d{1,2}월$/.test(status) || /\d{1,2}월\s*업데이트/.test(status)) return "planned";
+      return "other";
+    }
+
+    function statusLabel(row) {
+      const key = classifyStatus(row);
+      return statusDefs[key]?.label ?? "기타";
+    }
+
+    function statusCounts(rows) {
+      return rows.reduce((acc, row) => {
+        const key = classifyStatus(row);
+        acc[key] = (acc[key] ?? 0) + 1;
+        return acc;
+      }, { dated: 0, planned: 0, open: 0, held: 0, other: 0 });
+    }
+
+    function countBy(rows, getter) {
+      return rows.reduce((acc, row) => {
+        const key = normalize(getter(row)) || "미분류";
+        acc[key] = (acc[key] ?? 0) + 1;
+        return acc;
+      }, {});
+    }
+
+    function sortedEntries(obj) {
+      return Object.entries(obj).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko"));
+    }
+
+    function rowSource(row) {
+      return normalize(row.sourceTab || row._tab || "마비노기 커넥트 약속 이행 현황");
+    }
+
+    function splitOfficialAnswer(row) {
+      const raw = String(row.content ?? "");
+      const parts = raw.split(/\n?답변\s*[:\t]?\s*/);
+      const question = normalize(row.schedule || parts[0] || row.content);
+      const answer = normalize(parts.length > 1 ? parts.slice(1).join(" ") : "");
+      return {
+        question,
+        answer: answer || normalize(row.status) || normalize(row.content)
+      };
+    }
+
+    function rowCategory(row) {
+      return pollMode(row).category;
+    }
+
+    function isUnscheduledRoadmap(row) {
+      const source = rowSource(row);
+      const status = normalize(row.status);
+      return !requestTabsForAnalysis.includes(source) && (!status || status === "-" || status === "미정");
+    }
+
+    function pollMode(row) {
+      const source = rowSource(row);
+      if (requestTabsForAnalysis.includes(source)) {
+        return {
+          category: "운영진 답변 만족도",
+          question: "이 답변이 만족스럽나요?",
+          answerLabel: "운영진 답변",
+          labels: satisfactionLabels,
+          activity: "만족도 평가",
+          action: "평가"
+        };
+      }
+      if (isUnscheduledRoadmap(row)) {
+        return {
+          category: "추적 우선순위",
+          question: "이 안건을 계속 추적할까요?",
+          answerLabel: "현재 공식 기록",
+          labels: trackingLabels,
+          activity: "추적 우선순위",
+          action: "표시"
+        };
+      }
+      return {
+        category: "로드맵 일정 만족도",
+        question: "이 일정과 진행상태가 만족스럽나요?",
+        answerLabel: "로드맵 상태·문장",
+        labels: satisfactionLabels,
+        activity: "만족도 평가",
+        action: "평가"
+      };
+    }
+
+    function hasVoteNumber(row) {
+      const no = normalize(row.no);
+      return no && !["-", "–", "—"].includes(no);
+    }
+
+    function voteKeyForRow(row) {
+      return `vote-${rowSource(row)}-${normalize(row.no) || normalize(row.content).slice(0, 24)}`;
+    }
+
+    function pickRandomItem(candidates, currentKey, keyName) {
+      const current = candidates.find((item) => item.key === currentKey);
+      if (current) return current;
+      if (candidates.length === 0) {
+        state[keyName] = null;
+        return null;
+      }
+      const next = candidates[Math.floor(Math.random() * candidates.length)];
+      state[keyName] = next.key;
+      return next;
+    }
+
+    function advanceRandomItem(candidates, currentKey, keyName) {
+      const pool = candidates.filter((item) => item.key !== currentKey);
+      const source = pool.length ? pool : candidates;
+      if (source.length === 0) {
+        state[keyName] = null;
+        return null;
+      }
+      const next = source[Math.floor(Math.random() * source.length)];
+      state[keyName] = next.key;
+      return next;
+    }
+
+    function choiceButtons(key, labels = satisfactionLabels, action = "평가") {
+      const selected = state.votes[key];
+      return labels.map((label) => `
+        <button class="choice-button" type="button" data-vote-key="${escapeHtml(key)}" data-choice="${escapeHtml(label)}" data-vote-action="${escapeHtml(action)}" aria-pressed="${selected === label}">
+          ${escapeHtml(label)}
+        </button>
+      `).join("");
+    }
+
+    function voteCount() {
+      return Object.keys(state.votes).length;
+    }
+
+    function totalParticipationCount() {
+      return voteCount() + Object.keys(state.claimConfirms).length + state.proposals.length;
+    }
+
+    function pushActivity(title, detail) {
+      state.activities.unshift({ title, detail });
+      state.activities = state.activities.slice(0, 5);
+      renderActivityFeed();
+    }
+
+    function renderActivityFeed() {
+      const feed = $("activity-feed");
+      if (!feed) return;
+      feed.innerHTML = state.activities.length
+        ? state.activities.map((item) => `
+          <div class="activity-item">
+            <strong>${escapeHtml(item.title)}</strong>
+            <span>${escapeHtml(item.detail)}</span>
+          </div>
+        `).join("")
+        : `<div class="activity-item"><strong>아직 활동이 없습니다</strong><span>응답, 제안, 주장 확인을 시작하세요.</span></div>`;
+    }
+
+    function setActivePanel(panel) {
+      state.activePanel = panel;
+      document.querySelectorAll(".participation-tab").forEach((button) => {
+        const active = button.dataset.panel === panel;
+        button.setAttribute("aria-selected", String(active));
+      });
+      document.querySelectorAll(".participation-pane").forEach((pane) => {
+        pane.hidden = pane.dataset.pane !== panel;
+      });
+    }
+
+    function showToast(message) {
+      const toast = $("toast");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function userInitial(name) {
+      return normalize(name).slice(0, 1) || "밀";
+    }
+
+    function loadAuthUser() {
+      try {
+        const raw = window.localStorage.getItem("erinplaza.authUser");
+        state.authUser = raw ? JSON.parse(raw) : null;
+      } catch {
+        state.authUser = null;
+      }
+    }
+
+    function saveAuthUser(user) {
+      state.authUser = user;
+      try {
+        if (user) {
+          window.localStorage.setItem("erinplaza.authUser", JSON.stringify(user));
+        } else {
+          window.localStorage.removeItem("erinplaza.authUser");
+        }
+      } catch {
+        // Storage may be unavailable in preview contexts.
+      }
+      renderAuth();
+    }
+
+    function renderAuth() {
+      const area = $("auth-area");
+      if (!area) return;
+      const user = state.authUser;
+      area.innerHTML = user ? `
+        <div class="profile-menu-wrap">
+          <button class="profile-button" id="profile-toggle" type="button" aria-expanded="false" aria-controls="profile-menu">
+            <span class="avatar" aria-hidden="true">${escapeHtml(userInitial(user.nickname))}</span>
+            <span>${escapeHtml(user.nickname)}</span>
+          </button>
+          <div class="profile-menu" id="profile-menu" hidden>
+            <div class="profile-card">
+              <strong>${escapeHtml(user.nickname)}</strong>
+              <span>${escapeHtml(user.email)} · ${escapeHtml(user.world)}</span>
             </div>
-            <div class="conf-bar">
-              <div class="conf-bar-fill bad" style="width:97%"></div>
-            </div>
+            <a href="#participate">내 응답 보기</a>
+            <button type="button" id="logout-button">로그아웃</button>
           </div>
         </div>
-        <div class="verdict-source">
-          <span>근거:</span>
-          <a href="https://mabinogi.nexon.com/page/event/2021/0318_list/index.asp" target="_blank" rel="noopener">건의 사항 알림판 #181</a>
-          <span>— 삭제 보류 확정, 일정 없음</span>
-        </div>
-      </div>
+      ` : `
+        <button class="auth-button" id="login-open" type="button">
+          <span class="google-mark" aria-hidden="true">G</span>
+          Google로 로그인
+        </button>
+      `;
+    }
 
-    </div>
+    function setAuthStep(step) {
+      $("auth-step-start").hidden = step !== "start";
+      $("auth-step-profile").hidden = step !== "profile";
+      $("auth-title").textContent = step === "profile" ? "회원가입 완료하기" : "에린광장 로그인";
+      $("auth-copy").textContent = step === "profile"
+        ? "Google 계정에 표시될 광장 프로필을 설정합니다."
+        : "Google 계정으로 가입하고 내 응답과 제안을 저장합니다.";
+    }
 
-    <!-- Stats strip -->
-    <div class="wrap">
-      <div class="stats-strip" role="list">
-        <div class="stat-item" role="listitem">
-          <div class="si-val">203<span class="si-unit">건</span></div>
-          <div class="si-label">커넥트 약속 추적</div>
-        </div>
-        <div class="stat-item" role="listitem">
-          <div class="si-val">51<span class="si-unit">%</span></div>
-          <div class="si-label">이행 완료</div>
-        </div>
-        <div class="stat-item" role="listitem">
-          <div class="si-val">637<span class="si-unit">건</span></div>
-          <div class="si-label">전체 알림판 데이터</div>
-        </div>
-        <div class="stat-item" role="listitem">
-          <div class="si-val">2026<span class="si-unit">.03.17</span></div>
-          <div class="si-label">최신 마비노기 커넥트</div>
-        </div>
-      </div>
-    </div>
-  </header>
+    function openAuthModal(step = "start") {
+      setAuthStep(step);
+      $("auth-modal").hidden = false;
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(() => {
+        const target = step === "profile" ? $("auth-nickname") : $("google-auth-start");
+        target?.focus();
+      });
+    }
 
-  <!-- ═════════════ FACT-CHECK (PARCHMENT) ═════════════ -->
-  <section class="paper" id="factcheck">
-    <div class="wrap">
+    function closeAuthModal() {
+      $("auth-modal").hidden = true;
+      document.body.style.overflow = "";
+    }
 
-      <div class="section-head">
-        <span class="sh-num">01</span>
-        <h2>팩트체크</h2>
-      </div>
+    function completeMockGoogleLogin() {
+      $("auth-google-email").textContent = "millesian.google@example.com";
+      setAuthStep("profile");
+      requestAnimationFrame(() => $("auth-nickname")?.focus());
+    }
 
-      <div class="fc-grid">
+    function updateParticipationSummary() {
+      const votes = voteCount();
+      $("vote-tab-count").textContent = fmt.format(votes);
+      $("proposal-tab-count").textContent = fmt.format(state.proposals.length);
+      $("report-tab-count").textContent = fmt.format(Object.keys(state.claimConfirms).length);
+      $("participation-total").textContent = fmt.format(totalParticipationCount());
+      $("request-vote-summary").textContent = `${fmt.format(votes)}건 응답 · 후보 ${fmt.format(requestCandidates().length)}건`;
+    }
 
-        <!-- ① 세이크리드 가드 쿨타임 단축 -->
-        <article class="fc-card">
-          <div class="fc-meta">
-            <span>2026.04.21 테스트 서버</span>
-            <span class="conf-pct">99%</span>
+    function renderParticipation() {
+      renderPollList();
+      renderUserTickets();
+      renderActivityFeed();
+      updateParticipationSummary();
+      setActivePanel(state.activePanel);
+    }
+
+    function pollCandidates() {
+      const rows = [...connectRows(), ...requestRows()]
+        .filter((row) => hasVoteNumber(row) && normalize(row.content || row.schedule));
+      const seen = new Set();
+      return rows
+        .map((row) => {
+          const qa = splitOfficialAnswer(row);
+          const mode = pollMode(row);
+          return {
+            key: voteKeyForRow(row),
+            row,
+            source: rowSource(row),
+            category: mode.category,
+            mode,
+            title: truncate(qa.question, 180),
+            titleFull: qa.question,
+            answer: truncate(qa.answer, 420),
+            answerFull: qa.answer
+          };
+        })
+        .filter((item) => {
+          if (seen.has(item.key)) return false;
+          seen.add(item.key);
+          return true;
+        });
+    }
+
+    function currentPollItem(candidates) {
+      const remaining = candidates.filter((item) => !state.votes[item.key]);
+      const current = remaining.find((item) => item.key === state.currentPollKey);
+      if (current) return current;
+      if (remaining.length === 0) {
+        state.currentPollKey = null;
+        return null;
+      }
+      const next = remaining[Math.floor(Math.random() * remaining.length)];
+      state.currentPollKey = next.key;
+      return next;
+    }
+
+    function renderPollList() {
+      const candidates = pollCandidates();
+      const item = currentPollItem(candidates);
+      const remaining = candidates.filter((candidate) => !state.votes[candidate.key]).length;
+      $("vote-count-label").textContent = item
+        ? `${fmt.format(voteCount())}건 응답 · ${fmt.format(remaining)}건 남음`
+        : `${fmt.format(voteCount())}건 응답 · 완료`;
+      $("poll-list").innerHTML = item ? pollCard(item) : `
+        <article class="empty-card">
+          <strong>응답할 안건이 없습니다</strong><br />
+          모든 후보에 응답했습니다.
+        </article>
+      `;
+    }
+
+    function pollCard(item) {
+      const row = item.row;
+      const key = classifyStatus(row);
+      const def = statusDefs[key] ?? statusDefs.other;
+      const subject = expandableText(item.titleFull || item.title, 220, "전체 안건 보기");
+      const answer = expandableText(item.answerFull || item.answer, 520, "전체 문장 보기");
+      const mode = item.mode || pollMode(row);
+      return `
+        <article class="poll-card" data-flow-card="poll">
+          <div class="poll-meta">
+            <span class="tag cyan">${escapeHtml(item.category)}</span>
+            <span class="tag ${def.color}">${escapeHtml(def.label)}</span>
+            <span>#${escapeHtml(row.no)}</span>
+            <span>${escapeHtml(normalize(row.status) || "-")}</span>
           </div>
-          <p class="fc-claim">
-            세이크리드 가드 '철벽 강타' 쿨타임이 12초에서 8초로 단축됐다
-          </p>
-          <div class="fc-bottom">
-            <span class="swatch ok">✔ 참</span>
-            <span class="fc-src">4월 21일 테스트 서버 패치</span>
+          <h4 class="poll-question">${escapeHtml(mode.question)}</h4>
+          <div class="poll-subject">
+            <strong>안건</strong>
+            <span>${escapeHtml(subject.preview)}</span>
+            ${subject.disclosure}
+          </div>
+          <div class="answer-box">
+            <strong>${escapeHtml(mode.answerLabel)}</strong>
+            <p>${escapeHtml(answer.preview)}</p>
+            ${answer.disclosure}
+          </div>
+          <div class="choice-row" aria-label="${escapeHtml(subject.preview)} ${escapeHtml(mode.category)}">
+            ${choiceButtons(item.key, mode.labels, mode.action)}
           </div>
         </article>
+      `;
+    }
 
-        <!-- ② 서버 통합 매칭 -->
-        <article class="fc-card">
-          <div class="fc-meta">
-            <span>알림판 #33</span>
-            <span class="conf-pct">96%</span>
+    function renderUserTickets() {
+      $("proposal-ticket-list").innerHTML = state.proposals.length
+        ? state.proposals.map((item) => `
+          <article class="mini-ticket">
+            <strong>${escapeHtml(item.title)}</strong>
+            <span>${escapeHtml(item.category)} · ${escapeHtml(item.evidence || "근거 미입력")}</span>
+          </article>
+        `).join("")
+        : `<article class="mini-ticket"><strong>올린 안건이 없습니다</strong><span>새 안건을 작성하면 여기에 표시됩니다.</span></article>`;
+
+      const claims = claimCandidates();
+      $("claim-ticket-list").innerHTML = claims.length
+        ? claims.slice(0, 6).map((item) => claimCard(item, false)).join("")
+        : `<article class="mini-ticket"><strong>수집된 주장이 없습니다</strong><span>AI 수집기가 중복 없는 주장을 만들면 여기에 표시됩니다.</span></article>`;
+    }
+
+    function renderBasics() {
+      const data = state.data;
+      const connect = connectRows();
+      const requests = requestRows();
+      const allNumbered = Object.keys(data.tabs).reduce((sum, tab) => sum + numberedRows(tab).length, 0);
+      const counts = statusCounts(connect);
+      const crawled = new Date(data.crawled_at);
+      const crawledKst = crawled.toLocaleString("ko-KR", {
+        timeZone: "Asia/Seoul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      $("top-source").textContent = `업데이트 ${crawledKst}`;
+      $("hero-total").textContent = fmt.format(data.total);
+      $("hero-connect").textContent = fmt.format(connect.length);
+      $("hero-source").textContent = `${fmt.format(counts.dated)}건 일정 확정 · ${fmt.format(counts.open)}건 일정 미정`;
+      $("hero-stat-total").textContent = fmt.format(data.total);
+      $("hero-stat-connect").textContent = fmt.format(connect.length);
+      $("hero-stat-dated").textContent = fmt.format(counts.dated);
+      $("hero-stat-open").textContent = fmt.format(counts.open);
+      $("metric-raw").textContent = fmt.format(data.total);
+      $("metric-numbered").textContent = fmt.format(allNumbered);
+      $("metric-requests").textContent = fmt.format(requests.length);
+      $("metric-dated").textContent = fmt.format(counts.dated);
+      $("metric-open").textContent = fmt.format(counts.open);
+      $("connect-total-tag").textContent = `${fmt.format(connect.length)}건`;
+
+      const verdictRow = findConnectById("181");
+      if (verdictRow) {
+        const key = classifyStatus(verdictRow);
+        const label = key === "held" ? "보류 확인" : "확인 필요";
+        $("hero-verdict-state").textContent = label;
+        $("hero-verdict-source").textContent = `#${verdictRow.no} · ${statusDefs[key]?.label ?? "기타"}`;
+      }
+    }
+
+    function renderStatusChart() {
+      const rows = connectRows();
+      const counts = statusCounts(rows);
+      const total = rows.length || 1;
+      const order = ["dated", "planned", "open", "held", "other"];
+      $("status-chart").innerHTML = order.map((key) => {
+        const def = statusDefs[key];
+        const value = counts[key] ?? 0;
+        const pct = Math.round((value / total) * 1000) / 10;
+        return `
+          <div class="chart-row">
+            <span class="chart-name">${escapeHtml(def.label)}</span>
+            <span class="bar-track" aria-hidden="true"><span class="bar-fill ${def.bar}" style="width:${pct}%"></span></span>
+            <span class="chart-count">${fmt.format(value)}</span>
           </div>
-          <p class="fc-claim">
-            서버 통합 매칭이 2026년 5월 정식 서버에 도입된다
-          </p>
-          <div class="fc-bottom">
-            <span class="swatch ok">✔ 참</span>
-            <span class="fc-src">테스트 서버 4.27 / 정식 5월</span>
+        `;
+      }).join("");
+    }
+
+    function renderSourceList() {
+      const entries = Object.entries(state.data.tabs);
+      $("source-list").innerHTML = entries.map(([name, rows]) => {
+        const numbered = rows.filter((row) => normalize(row.no)).length;
+        return `
+          <article class="source-card">
+            <div>
+              <div class="source-name" title="${escapeHtml(name)}">${escapeHtml(name)}</div>
+              <div class="source-meta">${fmt.format(rows.length)}행 · 안건 ${fmt.format(numbered)}건</div>
+            </div>
+            <span class="source-count">${fmt.format(rows.length)}</span>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function findConnectById(id) {
+      return connectRows().find((row) => normalize(row.no) === id);
+    }
+
+    function findConnectByTerm(term) {
+      return connectRows().find((row) => normalize(row.content).includes(term) || normalize(row.schedule).includes(term));
+    }
+
+    function findEvidenceByTerm(term) {
+      return [...connectRows(), ...requestRows()].find((row) =>
+        normalize(row.content).includes(term) || normalize(row.schedule).includes(term)
+      );
+    }
+
+    function findEvidenceById(id, sourceTab = "") {
+      const rows = sourceTab
+        ? rowsFor(sourceTab).map((row) => ({ ...row, sourceTab }))
+        : connectRows();
+      return rows.find((row) => normalize(row.no) === id);
+    }
+
+    function renderFocusGrid() {
+      const rows = focusIds
+        .map((id) => findConnectById(id))
+        .filter(Boolean);
+      const items = rows.map((row) => ({ key: `focus-${row.no}`, row }));
+      const item = pickRandomItem(items, state.currentFocusKey, "currentFocusKey");
+      $("focus-count-label").textContent = state.focusExpanded
+        ? `${fmt.format(items.length)}건 펼침`
+        : `1건씩 보기 · ${fmt.format(items.length)}건`;
+      $("focus-toggle").textContent = state.focusExpanded ? "접기" : "더보기";
+      $("focus-grid").classList.toggle("single", !state.focusExpanded);
+      $("focus-grid").innerHTML = state.focusExpanded
+        ? rows.map((row) => featureCard(row, false)).join("")
+        : item ? featureCard(item.row, true) : `<article class="empty-card">핵심 안건이 없습니다.</article>`;
+    }
+
+    function featureCard(row, primary = false) {
+      const key = classifyStatus(row);
+      const def = statusDefs[key] ?? statusDefs.other;
+      return `
+        <article class="feature-card ${primary ? "primary-card" : ""}" data-flow-card="focus">
+          <div class="feature-top">
+            <span class="tag ${def.color}">${escapeHtml(def.label)}</span>
+            <span class="row-id">#${escapeHtml(row.no)}</span>
+          </div>
+          <h3 class="feature-title">${escapeHtml(truncate(row.content, 78))}</h3>
+          <p class="feature-body">${escapeHtml(truncate(row.schedule || row.content, 132))}</p>
+          <div class="feature-foot">
+            <span>${escapeHtml(row.broadcast_date)}</span>
+            <span>상태: ${escapeHtml(normalize(row.status) || "-")}</span>
           </div>
         </article>
+      `;
+    }
 
-        <!-- ③ 전투 분석기 4월 도입 -->
-        <article class="fc-card">
-          <div class="fc-meta">
-            <span>알림판 #45</span>
-            <span class="conf-pct">71%</span>
+    function renderStatusFilters() {
+      const filters = [
+        ["all", "전체"],
+        ["dated", statusDefs.dated.label],
+        ["planned", statusDefs.planned.label],
+        ["open", statusDefs.open.label],
+        ["held", statusDefs.held.label],
+        ["other", statusDefs.other.label]
+      ];
+      $("status-filters").innerHTML = filters.map(([key, label]) => `
+        <button class="filter-button" type="button" data-filter="${key}" aria-pressed="${state.filter === key}">
+          ${escapeHtml(label)}
+        </button>
+      `).join("");
+      $("status-filters").querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.filter = button.dataset.filter;
+          state.roadmapLimit = 24;
+          renderRoadmap();
+          renderStatusFilters();
+        });
+      });
+    }
+
+    function filteredRoadmapRows() {
+      const q = state.query.trim().toLowerCase();
+      return connectRows().filter((row) => {
+        const statusOk = state.filter === "all" || classifyStatus(row) === state.filter;
+        if (!statusOk) return false;
+        if (!q) return true;
+        const haystack = [
+          row.no,
+          row.broadcast_date,
+          row.content,
+          row.schedule,
+          row.status
+        ].map(normalize).join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function renderRoadmap() {
+      const rows = filteredRoadmapRows();
+      const visible = rows.slice(0, state.roadmapLimit);
+      if (visible.length === 0) {
+        $("roadmap-table").innerHTML = `<div class="empty-card">검색 결과가 없습니다. 다른 키워드나 상태 필터를 사용하세요.</div>`;
+      } else {
+        $("roadmap-table").innerHTML = visible.map((row) => roadmapRow(row)).join("");
+      }
+      const more = $("roadmap-more");
+      more.textContent = `${fmt.format(rows.length)}건 중 ${fmt.format(visible.length)}건 표시 · 더 보기`;
+      more.hidden = visible.length >= rows.length;
+    }
+
+    function renderRoadmapBrief() {
+      const rows = connectRows();
+      const counts = statusCounts(rows);
+      const total = rows.length || 1;
+      const pct = Math.round(((counts.dated ?? 0) / total) * 100);
+      $("roadmap-rate").textContent = `${pct}%`;
+      $("roadmap-ring").style.setProperty("--value", `${pct}%`);
+      $("roadmap-rate-copy").textContent = `${fmt.format(counts.dated ?? 0)}건 날짜 확정 · ${fmt.format(counts.planned ?? 0)}건 진행/예정 · ${fmt.format(counts.open ?? 0)}건 일정 미정`;
+
+      const items = timelineIds
+        .map((id) => findConnectById(id))
+        .filter(Boolean);
+      $("roadmap-timeline").innerHTML = items.map((row) => {
+        const key = classifyStatus(row);
+        const status = normalize(row.status);
+        const when = status && status !== "-" ? status : statusDefs[key]?.label ?? "상태 확인";
+        return `
+          <article class="timeline-item ${escapeHtml(key)}" role="listitem">
+            <div class="timeline-when" title="${escapeHtml(when)}">${escapeHtml(truncate(when, 26))}</div>
+            <p class="timeline-title">${escapeHtml(truncate(row.content, 64))}</p>
+            <span class="timeline-id">#${escapeHtml(row.no)}</span>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function roadmapRow(row) {
+      const key = classifyStatus(row);
+      const def = statusDefs[key] ?? statusDefs.other;
+      return `
+        <article class="data-row">
+          <div class="row-id">#${escapeHtml(row.no)}</div>
+          <div class="row-meta">
+            ${escapeHtml(row.broadcast_date)}<br />
+            <span class="tag ${def.color}">${escapeHtml(def.label)}</span>
           </div>
-          <p class="fc-claim">
-            전투 분석기가 4월 패치에 도입된다
-          </p>
-          <div class="fc-bottom">
-            <span class="swatch half">◑ 부분참</span>
-            <span class="fc-src">실제 일정: 6월</span>
+          <div>
+            <h3 class="row-title">${escapeHtml(truncate(row.content, 120))}</h3>
+            <p class="row-desc">${escapeHtml(truncate(row.schedule || row.content, 150))}</p>
+          </div>
+          <div class="row-meta">상태<br /><strong>${escapeHtml(normalize(row.status) || "-")}</strong></div>
+        </article>
+      `;
+    }
+
+    function renderRequestCategoryChart() {
+      const rows = requestRows();
+      const categories = sortedEntries(countBy(rows, (row) => row.broadcast_date)).slice(0, 9);
+      const max = categories[0]?.[1] || 1;
+      const palette = ["green", "blue", "amber", "brick", "violet", "blue", "green", "amber", "violet"];
+      $("request-total-label").textContent = `제안 후보 ${fmt.format(requestCandidates().length)}건`;
+      $("request-category-chart").innerHTML = categories.map(([name, count], index) => {
+        const pct = Math.max(4, Math.round((count / max) * 100));
+        return `
+          <div class="chart-row">
+            <span class="chart-name">${escapeHtml(name)}</span>
+            <span class="bar-track" aria-hidden="true"><span class="bar-fill ${palette[index]}" style="width:${pct}%"></span></span>
+            <span class="chart-count">${fmt.format(count)}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function requestCandidates() {
+      const rows = requestRows().filter((row) => hasVoteNumber(row) && normalize(row.content || row.schedule));
+      const seen = new Set();
+      return rows
+        .map((row) => ({ key: voteKeyForRow(row), row }))
+        .filter((item) => {
+          if (seen.has(item.key)) return false;
+          seen.add(item.key);
+          return true;
+        });
+    }
+
+    function renderRequestList() {
+      const items = requestCandidates();
+      const remaining = items.filter((item) => !state.votes[item.key]);
+      const item = pickRandomItem(remaining.length ? remaining : items, state.currentRequestKey, "currentRequestKey");
+      $("request-toggle").textContent = state.requestExpanded ? "접기" : "더보기";
+      $("request-list").classList.toggle("single", !state.requestExpanded);
+      $("request-list").innerHTML = state.requestExpanded
+        ? items.map((candidate) => requestCard(candidate.row, false)).join("")
+        : item ? requestCard(item.row, true) : `<article class="empty-card">패치 제안 후보가 없습니다.</article>`;
+    }
+
+    function requestCard(row, primary = false) {
+      const category = normalize(row.broadcast_date) || "미분류";
+      const voteKey = voteKeyForRow(row);
+      const qa = splitOfficialAnswer(row);
+      return `
+        <article class="row-card ${primary ? "primary-card" : ""}" data-flow-card="request">
+          <div class="feature-top">
+            <span class="tag cyan">${escapeHtml(category)}</span>
+            <span class="row-id">#${escapeHtml(row.no)}</span>
+          </div>
+          <h3>${escapeHtml(truncate(qa.question, primary ? 120 : 94))}</h3>
+          <div class="answer-box">
+            <strong>운영진 답변</strong>
+            <p>${escapeHtml(truncate(qa.answer, primary ? 210 : 150))}</p>
+          </div>
+          <div class="inline-actions" aria-label="운영진 답변 만족도 투표">
+            ${choiceButtons(voteKey)}
+          </div>
+          <div class="feature-foot">
+            <span>${escapeHtml(row.sourceTab || "")}</span>
+            <span>${escapeHtml(normalize(row.status) || "답변")}</span>
           </div>
         </article>
+      `;
+    }
 
-        <!-- ④ 하반기 최상위 던전 -->
-        <article class="fc-card">
-          <div class="fc-meta">
-            <span>출처 미확인</span>
-            <span class="conf-pct">—</span>
+    function claimCandidates() {
+      const seen = new Set();
+      return factcheckTerms
+        .map((item) => {
+          const row = findEvidenceByTerm(item.term);
+          const key = `claim-${normalize(item.claim).toLowerCase()}`;
+          return { ...item, key, row };
+        })
+        .filter((item) => {
+          if (seen.has(item.key)) return false;
+          seen.add(item.key);
+          return true;
+        });
+    }
+
+    function renderFactcheckGrid() {
+      const items = claimCandidates();
+      const remaining = items.filter((item) => !state.claimConfirms[item.key]);
+      const item = pickRandomItem(remaining.length ? remaining : items, state.currentFactKey, "currentFactKey");
+      $("fact-count-label").textContent = state.factExpanded
+        ? `${fmt.format(items.length)}건 펼침`
+        : `1건씩 보기 · ${fmt.format(remaining.length || items.length)}건`;
+      $("fact-toggle").textContent = state.factExpanded ? "접기" : "더보기";
+      $("factcheck-grid").classList.toggle("single", !state.factExpanded);
+      $("factcheck-grid").innerHTML = state.factExpanded
+        ? items.map((claim) => claimCard(claim, false)).join("")
+        : item ? claimCard(item, true) : `<article class="empty-card">확인할 주장이 없습니다.</article>`;
+    }
+
+    function claimCard(item, primary = false) {
+      const row = item.row;
+      const confirmed = Boolean(state.claimConfirms[item.key]);
+      const def = row ? statusDefs[classifyStatus(row)] ?? statusDefs.other : statusDefs.open;
+      return `
+        <article class="claim-card ${primary ? "primary-card" : ""}" data-flow-card="fact">
+          <div class="feature-top">
+            <span class="tag amber">미확인 주장</span>
+            <span class="tag ${def.color}">${row ? "근거 후보 있음" : "근거 없음"}</span>
           </div>
-          <p class="fc-claim">
-            하반기 신규 최상위 던전이 브리 레흐 계열로 추가된다는 루머
-          </p>
-          <div class="fc-bottom">
-            <span class="swatch neut">? 판단불가</span>
-            <span class="fc-src">공식 언급 없음</span>
+          <h3>${escapeHtml(item.claim)}</h3>
+          <p>${escapeHtml(item.angle || "확인이 필요한 주장입니다.")}</p>
+          <div class="answer-box">
+            <strong>근거 후보</strong>
+            <p>${row ? escapeHtml(truncate(row.content, primary ? 220 : 150)) : "아직 연결된 공식 행이 없습니다."}</p>
+          </div>
+          <div class="claim-source">
+            <span>${escapeHtml(item.origin || "AI 수집")}</span>
+            ${row ? `<span>${escapeHtml(rowSource(row))}</span><span>#${escapeHtml(row.no)}</span><span>${escapeHtml(normalize(row.status) || "-")}</span>` : `<span>수집 대기</span>`}
+          </div>
+          <div class="inline-actions" aria-label="팩트체크 요청">
+            <button class="choice-button" type="button" data-claim-confirm="${escapeHtml(item.key)}" aria-pressed="${confirmed}">
+              ${confirmed ? "확인 요청됨" : "팩트체크 요청"}
+            </button>
           </div>
         </article>
+      `;
+    }
 
-        <!-- ⑤ 프레스티지 의상 복각 -->
-        <article class="fc-card">
-          <div class="fc-meta">
-            <span>알림판 #36</span>
-            <span class="conf-pct">98%</span>
+    function renderArchive() {
+      const items = archiveItems
+        .map((item) => ({ ...item, row: findEvidenceById(item.id, item.sourceTab) }))
+        .filter((item) => item.row);
+      const gradeOne = items.filter((item) => item.grade.startsWith("1급")).length;
+      const evidenceCount = new Set(items.map((item) => item.row.no)).size;
+
+      $("archive-total").textContent = fmt.format(items.length);
+      $("archive-grade-one").textContent = fmt.format(gradeOne);
+      $("archive-evidence-count").textContent = fmt.format(evidenceCount);
+      $("archive-list").innerHTML = items.map((item) => archiveCard(item)).join("");
+    }
+
+    function archiveCard(item) {
+      const row = item.row;
+      const status = normalize(row.status) || "-";
+      const evidence = normalize(row.content);
+      return `
+        <article class="archive-card">
+          <div class="archive-card-head">
+            <span class="archive-grade">${escapeHtml(item.grade)}</span>
+            <span class="verdict-pill ${escapeHtml(item.tone)}">${escapeHtml(item.verdict)}</span>
           </div>
-          <p class="fc-claim">
-            2026년 상반기에 프레스티지 의상이 복각 판매될 예정이다
-          </p>
-          <div class="fc-bottom">
-            <span class="swatch bad">✘ 거짓</span>
-            <span class="fc-src">알림판 #36 거부 확정</span>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p class="archive-record">${escapeHtml(item.record)}</p>
+          <div class="archive-evidence">
+            <div class="evidence-kicker">근거</div>
+            <div class="evidence-source">
+              <code>#${escapeHtml(row.no)}</code>
+              <span>${escapeHtml(rowSource(row))}</span>
+              <span>${escapeHtml(row.broadcast_date)}</span>
+              <span>상태: ${escapeHtml(status)}</span>
+            </div>
+            <p class="evidence-text">${escapeHtml(truncate(evidence, 128))}</p>
           </div>
         </article>
+      `;
+    }
 
-        <!-- ⑥ 바람의나라 콜라보 -->
-        <article class="fc-card">
-          <div class="fc-meta">
-            <span>공식 이벤트</span>
-            <span class="conf-pct">100%</span>
-          </div>
-          <p class="fc-claim">
-            마비노기 × 바람의나라 콜라보가 4월 9일부터 5월 6일까지 진행된다
-          </p>
-          <div class="fc-bottom">
-            <span class="swatch ok">✔ 참</span>
-            <span class="fc-src">공식 이벤트 페이지 확인</span>
-          </div>
-        </article>
+    function initHeroScene() {
+      const canvas = $("hero-scene");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let frame = 0;
+      let raf = 0;
+      const pointer = { x: 0.68, y: 0.42 };
+      const nodes = Array.from({ length: 56 }, (_, index) => ({
+        x: (Math.sin(index * 12.9898) * 43758.5453) % 1,
+        y: (Math.sin(index * 78.233) * 24634.6345) % 1,
+        r: 1.3 + (index % 5) * 0.42,
+        phase: index * 0.57,
+        major: index % 13 === 0
+      })).map((node) => ({
+        ...node,
+        x: Math.abs(node.x),
+        y: Math.abs(node.y)
+      }));
 
-      </div>
-    </div>
-  </section>
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(1, Math.floor(rect.width));
+        height = Math.max(1, Math.floor(rect.height));
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
 
-  <!-- ═════════════ PROPOSALS (NIGHT) ═════════════ -->
-  <section class="night" id="proposals">
-    <div class="wrap">
+      const draw = () => {
+        frame += reduceMotion ? 0 : 0.008;
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = "#07110f";
+        ctx.fillRect(0, 0, width, height);
 
-      <div class="section-head" style="margin-inline:0 auto">
-        <span class="sh-num">02</span>
-        <h2>패치 제안</h2>
-      </div>
+        const gridGap = Math.max(56, width / 16);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "rgba(142, 228, 191, 0.055)";
+        for (let x = (frame * 18) % gridGap; x < width; x += gridGap) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x - height * 0.28, height);
+          ctx.stroke();
+        }
+        for (let y = (frame * 12) % gridGap; y < height; y += gridGap) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(width, y + width * 0.18);
+          ctx.stroke();
+        }
 
-      <div class="proposal-list">
+        const points = nodes.map((node) => {
+          const driftX = Math.sin(frame + node.phase) * 10 + (pointer.x - 0.5) * (node.major ? 18 : 8);
+          const driftY = Math.cos(frame * 0.8 + node.phase) * 7 + (pointer.y - 0.5) * (node.major ? 14 : 6);
+          return {
+            ...node,
+            px: node.x * width + driftX,
+            py: node.y * height + driftY
+          };
+        });
 
-        <!-- 제안 1: 브리 레흐 시간 제한 삭제 -->
-        <div class="proposal">
-          <div class="proposal-head">
-            <div class="proposal-title">브리 레흐 던전 시간 제한 삭제</div>
-            <div class="proposal-meta">참여 1,482명 · 갱신 2026.04.15</div>
-          </div>
-          <div class="dual-vote">
-            <div class="vote-col">
-              <div class="vc-label">가중 투표</div>
-              <div class="vote-bar-wrap">
-                <div class="vote-bar"><div class="vote-bar-fill" style="width:63%"></div></div>
-                <span class="vote-pct">63%</span>
-              </div>
-              <div class="vc-sub">캐릭터 인증 · 활동 가중치 반영</div>
-              <span class="delta-pill neg">▼ −11%p vs 단순집계</span>
-            </div>
-            <div class="vote-col">
-              <div class="vc-label">단순 집계</div>
-              <div class="vote-bar-wrap">
-                <div class="vote-bar"><div class="vote-bar-fill" style="width:74%"></div></div>
-                <span class="vote-pct" style="color:var(--ink-night-2)">74%</span>
-              </div>
-              <div class="vc-sub">인증 없는 원시 찬성률</div>
-            </div>
-          </div>
-        </div>
+        for (let i = 0; i < points.length; i += 1) {
+          for (let j = i + 1; j < points.length; j += 1) {
+            const a = points[i];
+            const b = points[j];
+            const dx = a.px - b.px;
+            const dy = a.py - b.py;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const maxDist = a.major || b.major ? 168 : 96;
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * (a.major || b.major ? 0.17 : 0.07);
+              ctx.strokeStyle = `rgba(142, 228, 191, ${alpha})`;
+              ctx.beginPath();
+              ctx.moveTo(a.px, a.py);
+              ctx.lineTo(b.px, b.py);
+              ctx.stroke();
+            }
+          }
+        }
 
-        <!-- 제안 2: 전투 분석기 조기 도입 -->
-        <div class="proposal">
-          <div class="proposal-head">
-            <div class="proposal-title">전투 분석기 조기 도입 (4월→즉시)</div>
-            <div class="proposal-meta">참여 2,091명 · 갱신 2026.04.18</div>
-          </div>
-          <div class="dual-vote">
-            <div class="vote-col">
-              <div class="vc-label">가중 투표</div>
-              <div class="vote-bar-wrap">
-                <div class="vote-bar"><div class="vote-bar-fill" style="width:54%"></div></div>
-                <span class="vote-pct">54%</span>
-              </div>
-              <div class="vc-sub">캐릭터 인증 · 활동 가중치 반영</div>
-              <span class="delta-pill neg">▼ −14%p vs 단순집계</span>
-            </div>
-            <div class="vote-col">
-              <div class="vc-label">단순 집계</div>
-              <div class="vote-bar-wrap">
-                <div class="vote-bar"><div class="vote-bar-fill" style="width:68%"></div></div>
-                <span class="vote-pct" style="color:var(--ink-night-2)">68%</span>
-              </div>
-              <div class="vc-sub">인증 없는 원시 찬성률</div>
-            </div>
-          </div>
-        </div>
+        points.forEach((point) => {
+          const pulse = point.major ? 1 + Math.sin(frame * 2 + point.phase) * 0.18 : 1;
+          ctx.beginPath();
+          ctx.fillStyle = point.major ? "rgba(244, 255, 248, 0.92)" : "rgba(142, 228, 191, 0.62)";
+          ctx.arc(point.px, point.py, point.r * pulse, 0, Math.PI * 2);
+          ctx.fill();
+          if (point.major) {
+            ctx.beginPath();
+            ctx.strokeStyle = "rgba(142, 228, 191, 0.22)";
+            ctx.arc(point.px, point.py, point.r * 5.8, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        });
 
-        <!-- 제안 3: 세이크리드 가드 성역 전개 완화 -->
-        <div class="proposal">
-          <div class="proposal-head">
-            <div class="proposal-title">세이크리드 가드 성역 전개 조건 완화</div>
-            <div class="proposal-meta">참여 876명 · 갱신 2026.04.12</div>
-          </div>
-          <div class="dual-vote">
-            <div class="vote-col">
-              <div class="vc-label">가중 투표</div>
-              <div class="vote-bar-wrap">
-                <div class="vote-bar"><div class="vote-bar-fill" style="width:79%"></div></div>
-                <span class="vote-pct">79%</span>
-              </div>
-              <div class="vc-sub">캐릭터 인증 · 활동 가중치 반영</div>
-              <span class="delta-pill pos">▲ +2%p vs 단순집계</span>
-            </div>
-            <div class="vote-col">
-              <div class="vc-label">단순 집계</div>
-              <div class="vote-bar-wrap">
-                <div class="vote-bar"><div class="vote-bar-fill" style="width:77%"></div></div>
-                <span class="vote-pct" style="color:var(--ink-night-2)">77%</span>
-              </div>
-              <div class="vc-sub">인증 없는 원시 찬성률</div>
-            </div>
-          </div>
-        </div>
+        const markerX = width * 0.68 + (pointer.x - 0.5) * 24;
+        const markerY = height * 0.42 + (pointer.y - 0.5) * 20;
+        ctx.strokeStyle = "rgba(244, 255, 248, 0.30)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(markerX, markerY, 58 + Math.sin(frame * 2) * 3, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "rgba(244, 255, 248, 0.08)";
+        ctx.beginPath();
+        ctx.arc(markerX, markerY, 58, 0, Math.PI * 2);
+        ctx.fill();
 
-      </div>
-    </div>
-  </section>
+        if (!reduceMotion) raf = requestAnimationFrame(draw);
+      };
 
-  <!-- ═════════════ ROADMAP (PARCHMENT) ═════════════ -->
-  <section class="paper" id="roadmap">
-    <div class="wrap">
+      window.addEventListener("resize", () => {
+        resize();
+        if (reduceMotion) draw();
+      });
+      window.addEventListener("pointermove", (event) => {
+        pointer.x = event.clientX / Math.max(1, window.innerWidth);
+        pointer.y = event.clientY / Math.max(1, window.innerHeight);
+      });
+      resize();
+      draw();
+      window.addEventListener("pagehide", () => cancelAnimationFrame(raf), { once: true });
+    }
 
-      <div class="section-head">
-        <span class="sh-num">03</span>
-        <h2>약속 이행 현황</h2>
-      </div>
+    function arrangePrimaryFlow() {
+      const hero = document.querySelector(".hero");
+      const participate = $("participate");
+      if (hero && participate && hero.nextElementSibling !== participate) {
+        hero.after(participate);
+      }
+      if (window.location.hash === "#participate" && participate) {
+        requestAnimationFrame(() => participate.scrollIntoView());
+      }
+    }
 
-      <!-- Board summary -->
-      <div class="board-strip">
-        <div class="bs-label">마비노기 커넥트 알림판 · 수집 2026.04.30</div>
-        <div class="board-stat">
-          <span class="bst-val">203</span>
-          <span class="bst-lbl">총 약속</span>
-        </div>
-        <div class="board-sep" role="separator"></div>
-        <div class="board-stat">
-          <span class="bst-val" style="color:var(--ok)">104</span>
-          <span class="bst-lbl">이행 완료</span>
-        </div>
-        <div class="board-sep" role="separator"></div>
-        <div class="board-stat">
-          <span class="bst-val" style="color:var(--warn)">50</span>
-          <span class="bst-lbl">예정·진행중</span>
-        </div>
-        <div class="board-sep" role="separator"></div>
-        <div class="board-stat">
-          <span class="bst-val" style="color:var(--bad)">2</span>
-          <span class="bst-lbl">보류</span>
-        </div>
-        <div class="board-sep" role="separator"></div>
-        <div class="board-stat">
-          <span class="bst-val" style="color:var(--neutral)">47</span>
-          <span class="bst-lbl">일정 미확인</span>
-        </div>
-      </div>
+    function bindEvents() {
+      $("google-auth-start").addEventListener("click", completeMockGoogleLogin);
+      $("auth-step-profile").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const nickname = normalize($("auth-nickname").value);
+        const world = normalize($("auth-world").value);
+        if (!nickname) {
+          showToast("광장 닉네임을 입력해주세요.");
+          return;
+        }
+        if (!$("auth-rules").checked) {
+          showToast("광장 운영 원칙에 동의해주세요.");
+          return;
+        }
+        saveAuthUser({
+          nickname,
+          world,
+          email: normalize($("auth-google-email").textContent),
+          provider: "google"
+        });
+        closeAuthModal();
+        pushActivity("로그인", `${nickname} · Google`);
+        showToast("Google 계정으로 로그인했습니다.");
+      });
 
-      <!-- Ring + label -->
-      <div class="roadmap-head">
-        <div class="fulfil-ring" role="img" aria-label="이행률 51%">
-          <svg viewBox="0 0 96 96" width="96" height="96">
-            <circle cx="48" cy="48" r="40" fill="none" stroke="var(--paper-fold)" stroke-width="8"/>
-            <circle cx="48" cy="48" r="40" fill="none"
-              stroke="var(--cobalt)" stroke-width="8"
-              stroke-dasharray="251.2" stroke-dashoffset="123"
-              stroke-linecap="round"/>
-          </svg>
-          <div class="ring-label">
-            <span class="ring-pct">51%</span>
-            <span class="ring-sub">이행률</span>
-          </div>
-        </div>
-        <div class="roadmap-stat-group">
-          <div class="rm-stat">
-            <div class="rm-val">2026.03.17</div>
-            <div class="rm-label">최신 방송</div>
-          </div>
-          <div class="rm-stat">
-            <div class="rm-val">637<span style="font-size:0.65em;color:var(--ink-paper-3);font-family:var(--mono)">건</span></div>
-            <div class="rm-label">전체 탭 수집량</div>
-          </div>
-        </div>
-      </div>
+      $("roadmap-search").addEventListener("input", (event) => {
+        state.query = event.target.value;
+        state.roadmapLimit = 24;
+        renderRoadmap();
+      });
+      $("roadmap-more").addEventListener("click", () => {
+        state.roadmapLimit += 24;
+        renderRoadmap();
+      });
 
-      <!-- Timeline -->
-      <div class="timeline" role="list">
+      document.querySelectorAll(".participation-tab").forEach((button) => {
+        button.addEventListener("click", () => setActivePanel(button.dataset.panel));
+      });
 
-        <div class="tl-row done" role="listitem">
-          <div class="when">2026.03.19 완료</div>
-          <h4>퓨리 파이터 대미지 계수 & 의지 스탯 상향 <span class="tl-badge done">완료</span></h4>
-          <p>의지 스탯 전투 기여도 조정 및 딜러 포지션 효율 개선</p>
-          <span class="tl-id">#170</span>
-        </div>
+      document.querySelectorAll("[data-flow-next]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const flow = button.dataset.flowNext;
+          if (flow === "focus") {
+            const items = focusIds.map((id) => findConnectById(id)).filter(Boolean).map((row) => ({ key: `focus-${row.no}`, row }));
+            advanceRandomItem(items, state.currentFocusKey, "currentFocusKey");
+            renderFocusGrid();
+          }
+          if (flow === "request") {
+            const items = requestCandidates();
+            const remaining = items.filter((item) => !state.votes[item.key]);
+            advanceRandomItem(remaining.length ? remaining : items, state.currentRequestKey, "currentRequestKey");
+            renderRequestList();
+          }
+          if (flow === "fact") {
+            const items = claimCandidates();
+            const remaining = items.filter((item) => !state.claimConfirms[item.key]);
+            advanceRandomItem(remaining.length ? remaining : items, state.currentFactKey, "currentFactKey");
+            renderFactcheckGrid();
+          }
+        });
+      });
 
-        <div class="tl-row done" role="listitem">
-          <div class="when">2026.03.19 완료</div>
-          <h4>명장 마감 시간 & 요리 명장 개선 <span class="tl-badge done">완료</span></h4>
-          <p>요리 명장 마감 시간 문제 및 기타 명장 이슈 수정</p>
-          <span class="tl-id">#171</span>
-        </div>
+      document.querySelectorAll("[data-flow-toggle]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const flow = button.dataset.flowToggle;
+          if (flow === "focus") {
+            state.focusExpanded = !state.focusExpanded;
+            renderFocusGrid();
+          }
+          if (flow === "request") {
+            state.requestExpanded = !state.requestExpanded;
+            renderRequestList();
+          }
+          if (flow === "fact") {
+            state.factExpanded = !state.factExpanded;
+            renderFactcheckGrid();
+          }
+        });
+      });
 
-        <div class="tl-row now" role="listitem">
-          <div class="when">테스트 서버 4.27 / 정식 5월</div>
-          <h4>서버 통합 매칭 <span class="tl-badge now">진행중</span></h4>
-          <p>기술적 난이도로 지연됐으나 테스트 서버 4월 27일, 정식 서버 5월 목표</p>
-          <span class="tl-id">#33</span>
-        </div>
+      document.addEventListener("click", (event) => {
+        const loginOpen = event.target.closest("#login-open");
+        if (loginOpen) {
+          openAuthModal("start");
+          return;
+        }
 
-        <div class="tl-row plan" role="listitem">
-          <div class="when">2026년 6월 예정</div>
-          <h4>전투 분석기 도입 <span class="tl-badge plan">예정</span></h4>
-          <p>설문조사 결과 반영, 개인만 열람 가능한 형태로 검토 완료</p>
-          <span class="tl-id">#45 (재언급)</span>
-        </div>
+        const authClose = event.target.closest("[data-auth-close]");
+        if (authClose) {
+          closeAuthModal();
+          return;
+        }
 
-        <div class="tl-row plan" role="listitem">
-          <div class="when">2026년 7월 예정</div>
-          <h4>세이크리드 가드 한손무기 외형 제공 <span class="tl-badge plan">예정</span></h4>
-          <p>한손무기 활용 외형 아이템 지급 방안</p>
-          <span class="tl-id">#177</span>
-        </div>
+        const profileToggle = event.target.closest("#profile-toggle");
+        if (profileToggle) {
+          const menu = $("profile-menu");
+          const nextOpen = menu.hidden;
+          menu.hidden = !nextOpen;
+          profileToggle.setAttribute("aria-expanded", String(nextOpen));
+          return;
+        }
 
-        <div class="tl-row plan" role="listitem">
-          <div class="when">2026년 하반기 예정</div>
-          <h4>특성 프리셋 슬롯 개방 <span class="tl-badge plan">예정</span></h4>
-          <p>여러 특성 빌드를 저장하고 전환하는 프리셋 슬롯 시스템</p>
-          <span class="tl-id">#179</span>
-        </div>
+        const logoutButton = event.target.closest("#logout-button");
+        if (logoutButton) {
+          saveAuthUser(null);
+          showToast("로그아웃했습니다.");
+          return;
+        }
 
-        <div class="tl-row hold" role="listitem">
-          <div class="when">보류</div>
-          <h4>브리 레흐 시간 제한 삭제 <span class="tl-badge hold">보류</span></h4>
-          <p>마비노기 커넥트 3.17 방송에서 삭제 보류 공식 확정. 추후 재검토 여부 미정</p>
-          <span class="tl-id">#181</span>
-        </div>
+        if (!event.target.closest(".profile-menu-wrap")) {
+          const menu = $("profile-menu");
+          const toggle = $("profile-toggle");
+          if (menu && toggle) {
+            menu.hidden = true;
+            toggle.setAttribute("aria-expanded", "false");
+          }
+        }
 
-      </div>
+        const voteButton = event.target.closest("[data-vote-key][data-choice]");
+        if (voteButton) {
+          const flowCard = voteButton.closest("[data-flow-card]");
+          const flow = flowCard?.dataset.flowCard;
+          const pollTitle =
+            flowCard?.querySelector(".poll-subject span")?.textContent?.trim() ||
+            flowCard?.querySelector("h3")?.textContent?.trim() ||
+            flowCard?.querySelector("h4")?.textContent?.trim() ||
+            "안건";
+          state.votes[voteButton.dataset.voteKey] = voteButton.dataset.choice;
+          if (voteButton.dataset.voteKey === state.currentPollKey) {
+            state.currentPollKey = null;
+          }
+          if (flow === "request" && voteButton.dataset.voteKey === state.currentRequestKey) {
+            state.currentRequestKey = null;
+          }
+          const action = voteButton.dataset.voteAction || "평가";
+          const activity = action === "표시" ? "추적 우선순위" : "만족도 평가";
+          const actionText = action === "표시" ? "표시했습니다" : "평가했습니다";
+          renderParticipation();
+          renderRequestList();
+          pushActivity(activity, `${voteButton.dataset.choice} · ${pollTitle}`);
+          showToast(`${voteButton.dataset.choice}으로 ${actionText}.`);
+          return;
+        }
 
-    </div>
-  </section>
+        const claimButton = event.target.closest("[data-claim-confirm]");
+        if (claimButton) {
+          const card = claimButton.closest(".claim-card");
+          const title = card?.querySelector("h3")?.textContent?.trim() || "이 주장";
+          const ok = window.confirm(`"${title}"\n팩트체크 요청으로 표시할까요?`);
+          if (!ok) return;
+          state.claimConfirms[claimButton.dataset.claimConfirm] = true;
+          if (claimButton.dataset.claimConfirm === state.currentFactKey) {
+            state.currentFactKey = null;
+          }
+          renderFactcheckGrid();
+          renderUserTickets();
+          updateParticipationSummary();
+          pushActivity("팩트체크 요청", title);
+          showToast("팩트체크 요청으로 표시했습니다.");
+          return;
+        }
 
-  <!-- ═════════════ FOOTER ═════════════ -->
-  <footer class="foot night" role="contentinfo">
-    <div class="wrap">
-      <div class="foot-grid">
-        <div>
-          <span class="brand-mark">에린광장 · ErinPlaza</span>
-          <p style="font-size:0.85rem;color:var(--ink-night-3);line-height:1.7;max-width:34ch;">
-            마비노기 유저-운영진 소통 데이터를 AI로 정제합니다.<br>
-            비공식 팬 프로젝트. Nexon과 무관.
-          </p>
-        </div>
-        <div>
-          <h5>데이터 출처</h5>
-          <ul>
-            <li><a href="https://mabinogi.nexon.com/page/event/2021/0318_list/index.asp" target="_blank" rel="noopener">밀레시안 건의 사항 알림판</a></li>
-            <li><a href="https://mabinogi.nexon.com/page/archive/history.asp" target="_blank" rel="noopener">마비노기 아카이빙 센터</a></li>
-            <li><a href="https://mabinogi.nexon.com" target="_blank" rel="noopener">마비노기 공식</a></li>
-          </ul>
-        </div>
-        <div>
-          <h5>프로젝트</h5>
-          <ul>
-            <li><a href="#">소개</a></li>
-            <li><a href="#">API</a></li>
-            <li><a href="#">GitHub</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="foot-copy">
-        알림판 데이터 수집 2026-04-30 · 팩트체크는 AI 보조 검증이며 공식 입장이 아닙니다
-      </p>
-    </div>
-  </footer>
+      });
 
+      $("proposal-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const title = normalize($("proposal-title").value);
+        const body = normalize($("proposal-body").value);
+        if (!title || !body) {
+          showToast("안건 제목과 내용을 입력해주세요.");
+          return;
+        }
+        state.proposals.unshift({
+          title,
+          category: normalize($("proposal-category").value),
+          evidence: normalize($("proposal-evidence").value),
+          body
+        });
+        event.currentTarget.reset();
+        renderUserTickets();
+        updateParticipationSummary();
+        pushActivity("안건 제안", title);
+        showToast("안건을 올렸습니다.");
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        if (!$("auth-modal").hidden) closeAuthModal();
+        const menu = $("profile-menu");
+        const toggle = $("profile-toggle");
+        if (menu && toggle) {
+          menu.hidden = true;
+          toggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    function renderAll() {
+      renderAuth();
+      renderBasics();
+      renderStatusChart();
+      renderSourceList();
+      renderFocusGrid();
+      renderStatusFilters();
+      renderRoadmapBrief();
+      renderRoadmap();
+      renderRequestCategoryChart();
+      renderRequestList();
+      renderFactcheckGrid();
+      renderArchive();
+      renderParticipation();
+    }
+
+    async function boot() {
+      loadAuthUser();
+      renderAuth();
+      arrangePrimaryFlow();
+      initHeroScene();
+      bindEvents();
+      try {
+        const response = await fetch(DATA_URL, { cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        state.data = await response.json();
+        renderAll();
+      } catch (error) {
+        console.error(error);
+        $("top-source").textContent = "업데이트 실패";
+        $("hero-source").textContent = "자료를 불러오지 못했습니다.";
+        ["hero-total", "hero-connect", "hero-stat-total", "hero-stat-connect", "hero-stat-dated", "hero-stat-open", "metric-raw", "metric-numbered", "metric-requests", "metric-dated", "metric-open", "roadmap-rate"].forEach((id) => {
+          $(id).textContent = "-";
+        });
+        $("status-chart").innerHTML = `<div class="empty-card">` + escapeHtml(error.message) + `</div>`;
+        $("archive-list").innerHTML = `<div class="empty-card">` + escapeHtml(error.message) + `</div>`;
+      }
+    }
+
+    boot();
+  </script>
 </body>
 </html>
