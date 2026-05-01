@@ -840,6 +840,34 @@
       align-items: center;
     }
     .choice-row { margin-top: auto; }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding-top: 2px;
+    }
+    .issue-filter {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 18px 0;
+      border-top: 1px solid rgba(220, 230, 240, 0.12);
+      scrollbar-width: none;
+    }
+    .issue-filter::-webkit-scrollbar { display: none; }
+    .issue-filter .filter-button {
+      min-height: 32px;
+      padding: 0 10px;
+      border-color: rgba(220, 230, 240, 0.18);
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(242, 247, 251, 0.72);
+    }
+    .issue-filter .filter-button[aria-pressed="true"] {
+      border-color: rgba(82, 219, 166, 0.62);
+      background: rgba(82, 219, 166, 0.16);
+      color: #f2fff9;
+    }
     .choice-button,
     .inline-button {
       min-height: 38px;
@@ -1714,11 +1742,12 @@
           <aside class="live-panel" aria-label="오늘의 응답">
             <div class="live-head">
               <div>
-                <h2 class="live-title">오늘의 응답</h2>
+                <h2 class="live-title" id="issue-feed-title">오늘의 공개 안건</h2>
                 <span class="live-sub" id="hero-vote-count">카드 준비 중</span>
               </div>
               <span class="tag green">LIVE</span>
             </div>
+            <div class="issue-filter" id="issue-filters" aria-label="안건 유형"></div>
             <div class="live-body">
               <div class="hero-vote" id="hero-vote"></div>
             </div>
@@ -2077,7 +2106,7 @@
             <span class="google-mark" aria-hidden="true">G</span>
             Google로 계속
           </button>
-          <ul class="auth-benefits">
+          <ul class="auth-benefits" id="auth-benefits">
             <li>응답, 안건, 팩트체크 요청을 내 활동에 저장합니다.</li>
             <li>실서비스에서는 Auth.js v5와 서버 세션을 사용합니다.</li>
             <li>현재 목업은 실제 Google 인증 요청을 보내지 않습니다.</li>
@@ -2131,11 +2160,21 @@
     };
 
     const satisfactionLabels = ["만족", "보통", "불만족"];
+    const proposalLabels = ["공감", "보류", "비공감"];
+    const claimLabels = ["검증 요청", "근거 있음", "관심 낮음"];
     const trackingLabels = ["우선 확인", "나중에 보기", "낮은 우선"];
+    const issueFilters = [
+      ["all", "전체"],
+      ["answer", "운영 답변"],
+      ["proposal", "패치 제안"],
+      ["claim", "미확인 주장"],
+      ["promise", "운영 약속"]
+    ];
 
     const state = {
       data: null,
       filter: "all",
+      issueFilter: "all",
       query: "",
       roadmapLimit: 22,
       activePane: "vote",
@@ -2147,6 +2186,7 @@
       currentFactKey: null,
       factExpanded: false,
       authUser: null,
+      pendingAction: null,
       votes: {},
       proposals: [],
       claimConfirms: {},
@@ -2288,9 +2328,19 @@
       const status = normalize(row.status);
       return !isRequest(row) && (!status || status === "-" || status === "미정");
     }
-    function pollMode(row) {
+    function issueTypeForRow(row) {
       if (isRequest(row)) {
+        return rowSource(row) === "추가 건의&문의 답변" ? "answer" : "proposal";
+      }
+      return "promise";
+    }
+    function pollMode(row) {
+      const type = issueTypeForRow(row);
+      if (type === "answer") {
         return { category: "답변 만족도", question: "이 답변이 만족스럽나요?", answerLabel: "운영진 답변", labels: satisfactionLabels, action: "평가" };
+      }
+      if (type === "proposal") {
+        return { category: "패치 제안", question: "이 제안에 공감하나요?", answerLabel: "운영진 답변", labels: proposalLabels, action: "응답" };
       }
       if (isUnscheduledRoadmap(row)) {
         return { category: "확인 우선순위", question: "이 약속을 우선 확인 대상으로 둘까요?", answerLabel: "공식 기록", labels: trackingLabels, action: "우선순위 표시" };
@@ -2309,6 +2359,7 @@
         return {
           key: voteKeyForRow(row),
           row,
+          type: issueTypeForRow(row),
           mode,
           source: rowSource(row),
           titleFull: qa.question,
@@ -2319,6 +2370,22 @@
         seen.add(item.key);
         return true;
       });
+    }
+    function issueCandidates() {
+      const claimItems = claimCandidates().map((item) => ({
+        ...item,
+        type: "claim",
+        mode: { category: "미확인 주장", question: "검증이 필요한 주장인가요?", answerLabel: "근거 후보", labels: claimLabels, action: "표시" },
+        titleFull: item.claim,
+        answerFull: item.row ? item.row.content : item.angle,
+        source: item.origin
+      }));
+      const items = [...pollCandidates(), ...claimItems];
+      return state.issueFilter === "all" ? items : items.filter((item) => item.type === state.issueFilter);
+    }
+    function activeIssueCandidates() {
+      const candidates = issueCandidates();
+      return state.authUser ? candidates.filter((item) => !state.votes[item.key]) : candidates;
     }
     function requestCandidates() {
       const seen = new Set();
@@ -2386,7 +2453,7 @@
     function pollCard(item, compact = false) {
       const row = item.row;
       const mode = item.mode || pollMode(row);
-      const def = statusDefs[classifyStatus(row)] ?? statusDefs.other;
+      const def = row ? statusDefs[classifyStatus(row)] ?? statusDefs.other : statusDefs.open;
       const subject = expandable(item.titleFull, compact ? 160 : 240, "전체 안건 보기");
       const answer = expandable(item.answerFull, compact ? 260 : 520, "전체 문장 보기");
       return `
@@ -2394,8 +2461,7 @@
           <div class="poll-meta">
             <span class="tag cyan">${escapeHtml(mode.category)}</span>
             <span class="tag ${def.color}">${escapeHtml(def.label)}</span>
-            <span>#${escapeHtml(row.no)}</span>
-            <span>${escapeHtml(normalize(row.status) || "-")}</span>
+            ${row ? `<span>#${escapeHtml(row.no)}</span><span>${escapeHtml(normalize(row.status) || "-")}</span>` : `<span>AI 수집 후보</span>`}
           </div>
           <h3 class="poll-question">${escapeHtml(mode.question)}</h3>
           <div class="subject-box">
@@ -2410,6 +2476,10 @@
           </div>
           <div class="choice-row" aria-label="${escapeHtml(mode.question)}">
             ${choiceButtons(item.key, mode.labels, mode.action)}
+          </div>
+          <div class="card-actions">
+            <button class="inline-button" type="button" data-next="poll">다음 안건</button>
+            <a class="inline-button" href="#archive">증거 보기</a>
           </div>
         </article>
       `;
@@ -2537,6 +2607,21 @@
         state.authUser = null;
       }
     }
+    function loadEngagement() {
+      try {
+        state.votes = JSON.parse(localStorage.getItem("erinplaza.votes") || "{}");
+        state.claimConfirms = JSON.parse(localStorage.getItem("erinplaza.claimConfirms") || "{}");
+      } catch {
+        state.votes = {};
+        state.claimConfirms = {};
+      }
+    }
+    function saveEngagement() {
+      try {
+        localStorage.setItem("erinplaza.votes", JSON.stringify(state.votes));
+        localStorage.setItem("erinplaza.claimConfirms", JSON.stringify(state.claimConfirms));
+      } catch {}
+    }
     function saveAuth(user) {
       state.authUser = user;
       try {
@@ -2546,10 +2631,24 @@
       renderAuth();
     }
     function setAuthStep(step) {
+      const pending = state.pendingAction;
       $("auth-step-start").hidden = step !== "start";
       $("auth-step-profile").hidden = step !== "profile";
-      $("auth-title").textContent = step === "profile" ? "회원가입 완료" : "에린광장 로그인";
-      $("auth-copy").textContent = step === "profile" ? "광장 프로필을 설정합니다." : "Google 계정으로 내 응답과 제안을 저장합니다.";
+      $("auth-title").textContent = step === "profile" ? "회원가입 완료" : pending ? "응답을 저장할까요?" : "에린광장 로그인";
+      $("auth-copy").textContent = step === "profile"
+        ? "광장 프로필을 설정합니다."
+        : pending
+          ? `Google 로그인 후 '${pending.choice || pending.label}' 선택을 바로 반영합니다.`
+          : "Google 계정으로 내 응답과 제안을 저장합니다.";
+      $("auth-benefits").innerHTML = pending ? `
+        <li>지금 보던 안건으로 돌아와 선택을 저장합니다.</li>
+        <li>로그인 후에는 아직 응답하지 않은 안건만 보여줍니다.</li>
+        <li>현재 목업은 실제 Google 인증 요청을 보내지 않습니다.</li>
+      ` : `
+        <li>응답, 안건, 팩트체크 요청을 내 활동에 저장합니다.</li>
+        <li>실서비스에서는 Auth.js v5와 서버 세션을 사용합니다.</li>
+        <li>현재 목업은 실제 Google 인증 요청을 보내지 않습니다.</li>
+      `;
     }
     function openAuth(step = "start") {
       setAuthStep(step);
@@ -2558,6 +2657,7 @@
       requestAnimationFrame(() => (step === "profile" ? $("auth-nickname") : $("google-auth-start"))?.focus());
     }
     function closeAuth() {
+      state.pendingAction = null;
       $("auth-modal").hidden = true;
       document.body.style.overflow = "";
     }
@@ -2567,6 +2667,51 @@
       toast.classList.add("show");
       clearTimeout(showToast.timer);
       showToast.timer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+    function activityTitleFor(action, choice) {
+      if (choice === "검증 요청") return "팩트체크 요청";
+      if (action.includes("우선순위")) return "확인 우선순위";
+      if (action === "응답") return "제안 공감도";
+      return "만족도 평가";
+    }
+    function applyVoteAction({ key, choice, action, title }) {
+      state.votes[key] = choice;
+      if (key.startsWith("claim-") && choice === "검증 요청") state.claimConfirms[key] = true;
+      if (key === state.currentPollKey) state.currentPollKey = null;
+      if (key === state.currentRequestKey) state.currentRequestKey = null;
+      saveEngagement();
+      renderHeroVote();
+      renderVotePane();
+      renderRequests();
+      renderFacts();
+      updateParticipation();
+      pushActivity(activityTitleFor(action, choice), `${choice} · ${title}`);
+      showToast(`${choice} 선택을 저장했습니다.`);
+    }
+    function applyClaimAction({ key, title }) {
+      state.claimConfirms[key] = true;
+      state.votes[key] = state.votes[key] || "검증 요청";
+      if (key === state.currentFactKey) state.currentFactKey = null;
+      saveEngagement();
+      renderFacts();
+      renderHeroVote();
+      renderVotePane();
+      updateParticipation();
+      pushActivity("팩트체크 요청", title);
+      showToast("팩트체크 요청으로 표시했습니다.");
+    }
+    function applyPendingAction() {
+      const pending = state.pendingAction;
+      state.pendingAction = null;
+      if (!pending) return false;
+      if (pending.kind === "claim") applyClaimAction(pending);
+      else applyVoteAction(pending);
+      return true;
+    }
+    function cardTitle(card) {
+      return card?.querySelector(".subject-box span")?.textContent?.trim()
+        || card?.querySelector("h3")?.textContent?.trim()
+        || "안건";
     }
     function pushActivity(title, detail) {
       state.activities.unshift({ title, detail });
@@ -2616,19 +2761,29 @@
         <div class="mini-stat"><span>${escapeHtml(name)}</span><strong>${fmt.format(count)}</strong></div>
       `).join("");
     }
+    function renderIssueFilters() {
+      $("issue-filters").innerHTML = issueFilters.map(([key, label]) => `
+        <button class="filter-button" type="button" data-issue-filter="${key}" aria-pressed="${state.issueFilter === key}">
+          ${escapeHtml(label)}
+        </button>
+      `).join("");
+    }
     function renderHeroVote() {
-      const candidates = pollCandidates();
-      const remaining = candidates.filter((item) => !state.votes[item.key]);
-      const item = pickRandom(remaining, state.currentPollKey, "currentPollKey");
-      $("hero-vote-count").textContent = item ? `${fmt.format(remaining.length)}건 남음` : "모든 카드 응답 완료";
-      $("hero-vote").innerHTML = item ? pollCard(item, true) : `<div class="poll-card"><h3 class="poll-question">응답할 카드가 없습니다</h3><p>모든 후보에 응답했습니다.</p></div>`;
+      const candidates = issueCandidates();
+      const pool = activeIssueCandidates();
+      const item = pickRandom(pool, state.currentPollKey, "currentPollKey");
+      $("issue-feed-title").textContent = state.authUser ? "내 미응답 안건" : "오늘의 공개 안건";
+      $("hero-vote-count").textContent = state.authUser
+        ? item ? `미응답 ${fmt.format(pool.length)}건` : "모든 안건 응답 완료"
+        : item ? `공개 안건 ${fmt.format(candidates.length)}건` : "표시할 공개 안건 없음";
+      $("hero-vote").innerHTML = item ? pollCard(item, true) : `<div class="poll-card"><h3 class="poll-question">응답할 카드가 없습니다</h3><p>${state.authUser ? "모든 후보에 응답했습니다." : "이 유형의 공개 안건이 없습니다."}</p></div>`;
     }
     function renderVotePane() {
-      const candidates = pollCandidates();
-      const remaining = candidates.filter((item) => !state.votes[item.key]);
-      const item = pickRandom(remaining, state.currentPollKey, "currentPollKey");
-      $("vote-left").textContent = item ? `${fmt.format(remaining.length)}건` : "완료";
-      $("vote-caption").textContent = `${fmt.format(Object.keys(state.votes).length)}건 응답`;
+      const candidates = issueCandidates();
+      const pool = activeIssueCandidates();
+      const item = pickRandom(pool, state.currentPollKey, "currentPollKey");
+      $("vote-left").textContent = item ? `${fmt.format(pool.length)}건` : "완료";
+      $("vote-caption").textContent = state.authUser ? `${fmt.format(Object.keys(state.votes).length)}건 응답` : `${fmt.format(candidates.length)}건 공개 안건`;
       $("vote-stage").innerHTML = item ? pollCard(item) : `<div class="ticket"><strong>응답할 카드가 없습니다</strong><span>모든 후보에 응답했습니다.</span></div>`;
     }
     function renderFocus() {
@@ -2738,6 +2893,7 @@
       renderAuth();
       renderBasics();
       renderMiniStatus();
+      renderIssueFilters();
       renderHeroVote();
       renderVotePane();
       renderFocus();
@@ -2778,6 +2934,8 @@
         const logout = event.target.closest("#logout-button");
         if (logout) {
           saveAuth(null);
+          renderHeroVote();
+          renderVotePane();
           showToast("로그아웃했습니다.");
           return;
         }
@@ -2791,35 +2949,39 @@
         }
         const voteButton = event.target.closest("[data-vote-key][data-choice]");
         if (voteButton) {
-          state.votes[voteButton.dataset.voteKey] = voteButton.dataset.choice;
-          if (voteButton.dataset.voteKey === state.currentPollKey) state.currentPollKey = null;
-          if (voteButton.dataset.voteKey === state.currentRequestKey) state.currentRequestKey = null;
           const card = voteButton.closest(".poll-card, .item-card");
-          const title = card?.querySelector(".subject-box span, h3")?.textContent?.trim() || "안건";
+          const title = cardTitle(card);
           const action = voteButton.dataset.action || "평가";
-          renderHeroVote();
-          renderVotePane();
-          renderRequests();
-          updateParticipation();
-          pushActivity(action.includes("우선순위") ? "확인 우선순위" : "만족도 평가", `${voteButton.dataset.choice} · ${title}`);
-          showToast(`${voteButton.dataset.choice}으로 ${action}했습니다.`);
+          const payload = { kind: "vote", key: voteButton.dataset.voteKey, choice: voteButton.dataset.choice, action, title };
+          if (!state.authUser) {
+            state.pendingAction = payload;
+            openAuth("start");
+            return;
+          }
+          applyVoteAction(payload);
           return;
         }
         const claimButton = event.target.closest("[data-claim-confirm]");
         if (claimButton) {
           const title = claimButton.closest(".item-card")?.querySelector("h3")?.textContent?.trim() || "이 주장";
+          const payload = { kind: "claim", key: claimButton.dataset.claimConfirm, choice: "팩트체크 요청", label: "팩트체크 요청", title };
+          if (!state.authUser) {
+            state.pendingAction = payload;
+            openAuth("start");
+            return;
+          }
           if (!window.confirm(`"${title}"\n팩트체크 요청으로 표시할까요?`)) return;
-          state.claimConfirms[claimButton.dataset.claimConfirm] = true;
-          if (claimButton.dataset.claimConfirm === state.currentFactKey) state.currentFactKey = null;
-          renderFacts();
-          updateParticipation();
-          pushActivity("팩트체크 요청", title);
-          showToast("팩트체크 요청으로 표시했습니다.");
+          applyClaimAction(payload);
           return;
         }
         const next = event.target.closest("[data-next]");
         if (next) {
           const flow = next.dataset.next;
+          if (flow === "poll") {
+            advanceRandom(activeIssueCandidates(), state.currentPollKey, "currentPollKey");
+            renderHeroVote();
+            renderVotePane();
+          }
           if (flow === "focus") {
             const items = focusIds.map(findConnectById).filter(Boolean).map((row) => ({ key: `focus-${row.no}`, row }));
             advanceRandom(items, state.currentFocusKey, "currentFocusKey");
@@ -2837,6 +2999,15 @@
             advanceRandom(remaining.length ? remaining : items, state.currentFactKey, "currentFactKey");
             renderFacts();
           }
+          return;
+        }
+        const issueFilter = event.target.closest("[data-issue-filter]");
+        if (issueFilter) {
+          state.issueFilter = issueFilter.dataset.issueFilter;
+          state.currentPollKey = null;
+          renderIssueFilters();
+          renderHeroVote();
+          renderVotePane();
           return;
         }
         const toggle = event.target.closest("[data-toggle]");
@@ -2871,9 +3042,14 @@
         if (!nickname) return showToast("광장 닉네임을 입력해주세요.");
         if (!$("auth-rules").checked) return showToast("운영 원칙에 동의해주세요.");
         saveAuth({ nickname, world: normalize($("auth-world").value), email: normalize($("auth-google-email").textContent) });
-        closeAuth();
         pushActivity("로그인", `${nickname} · Google`);
-        showToast("Google 계정으로 로그인했습니다.");
+        const appliedPending = applyPendingAction();
+        closeAuth();
+        if (!appliedPending) {
+          renderHeroVote();
+          renderVotePane();
+          showToast("Google 계정으로 로그인했습니다.");
+        }
       });
       $("proposal-form").addEventListener("submit", (event) => {
         event.preventDefault();
@@ -3000,6 +3176,7 @@
 
     async function boot() {
       loadAuth();
+      loadEngagement();
       renderAuth();
       bindEvents();
       initHeroCanvas();
