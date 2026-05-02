@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>에린광장 투표 결과 레일</title>
+  <style>
+    :root {
+      --bg: #eef2ef;
+      --paper: #fbfcfa;
+      --surface: #ffffff;
+      --ink: #101820;
+      --ink-2: #3f505d;
+      --ink-3: #71808a;
+      --line: #d4ddd6;
+      --line-strong: #aab8b0;
+      --nav: #101a22;
+      --green: #176f5d;
+      --green-2: #e0f2ea;
+      --blue: #2e5eaa;
+      --blue-2: #e6edfb;
+      --amber: #aa6b12;
+      --amber-2: #fff0d4;
+      --red: #aa463e;
+      --red-2: #fde6e2;
+      --radius: 8px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Pretendard Variable", "Noto Sans KR", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100svh;
+      background:
+        linear-gradient(90deg, rgba(16, 26, 34, .035) 1px, transparent 1px) 0 0 / 72px 72px,
+        linear-gradient(180deg, #edf3ef, #f8faf7);
+      color: var(--ink);
+      font-family: var(--sans);
+      letter-spacing: 0;
+      word-break: keep-all;
+    }
+
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, summary:focus-visible {
+      outline: 3px solid rgba(46, 94, 170, .34);
+      outline-offset: 2px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      min-height: 62px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 10px max(16px, calc((100vw - 1480px) / 2 + 24px));
+      border-bottom: 1px solid rgba(213, 221, 215, .16);
+      background: rgba(16, 26, 34, .96);
+      color: white;
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 950;
+    }
+    .brand i {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      font-style: normal;
+    }
+    .brand small {
+      display: block;
+      margin-top: 1px;
+      color: rgba(255,255,255,.58);
+      font-size: .72rem;
+      font-weight: 800;
+    }
+    .mode-pill {
+      justify-self: center;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.06);
+      padding: 0 11px;
+      color: rgba(255,255,255,.82);
+      font-family: var(--mono);
+      font-size: .72rem;
+      font-weight: 900;
+    }
+    .login {
+      justify-self: end;
+      min-height: 38px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.08);
+      color: white;
+      padding: 0 11px;
+      font-weight: 950;
+    }
+
+    .page {
+      width: min(1480px, calc(100% - 28px));
+      min-height: calc(100svh - 62px);
+      display: grid;
+      grid-template-columns: minmax(260px, .28fr) minmax(360px, .38fr) minmax(0, .68fr);
+      gap: 16px;
+      align-items: stretch;
+      margin: 0 auto;
+      padding: 18px 0 28px;
+    }
+
+    .identity, .result-rail, .active-panel, .rail-empty, .result-card, .side-note {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .identity {
+      display: grid;
+      align-content: space-between;
+      gap: 22px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,0)),
+        var(--nav);
+      color: white;
+      padding: 22px;
+    }
+    .kicker {
+      margin: 0;
+      color: #61d3ad;
+      font-family: var(--mono);
+      font-size: .74rem;
+      font-weight: 950;
+    }
+    h1 {
+      margin: 10px 0 0;
+      font-size: 3.5rem;
+      line-height: .94;
+    }
+    .identity p:not(.kicker) {
+      margin: 16px 0 0;
+      color: rgba(255,255,255,.72);
+      line-height: 1.62;
+      font-weight: 820;
+    }
+    .metrics {
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.07);
+    }
+    .metrics article {
+      min-height: 76px;
+      display: grid;
+      align-content: center;
+      gap: 3px;
+      border-left: 1px solid rgba(255,255,255,.13);
+      padding: 12px;
+    }
+    .metrics article:nth-child(odd) { border-left: 0; }
+    .metrics strong {
+      color: white;
+      font-family: var(--mono);
+      font-size: 1.45rem;
+    }
+    .metrics span {
+      color: rgba(255,255,255,.58);
+      font-size: .75rem;
+      font-weight: 850;
+    }
+
+    .result-rail {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      overflow: hidden;
+      background: #f8faf8;
+    }
+    .rail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+      padding: 16px;
+    }
+    .rail-head h2 {
+      margin: 4px 0 0;
+      font-size: 1.45rem;
+      line-height: 1.2;
+    }
+    .session-count {
+      min-height: 36px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      padding: 0 10px;
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: .76rem;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+    .rail-list {
+      min-height: 0;
+      overflow: auto;
+      display: grid;
+      align-content: start;
+      gap: 10px;
+      padding: 12px;
+    }
+    .rail-empty {
+      padding: 16px;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+    .rail-empty strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .result-card {
+      display: grid;
+      gap: 10px;
+      padding: 12px;
+      box-shadow: 0 16px 40px rgba(16, 26, 34, .08);
+    }
+    .result-card.is-new {
+      animation: land .28s ease-out;
+    }
+    @keyframes land {
+      from { transform: translateX(20px) scale(.985); opacity: .25; }
+      to { transform: translateX(0) scale(1); opacity: 1; }
+    }
+    .result-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .tag {
+      min-height: 24px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 6px;
+      background: var(--green-2);
+      color: #0c4d3e;
+      padding: 0 8px;
+      font-size: .7rem;
+      font-weight: 950;
+    }
+    .tag.blue { background: var(--blue-2); color: #254e91; }
+    .tag.amber { background: var(--amber-2); color: #7d4e0c; }
+    .tag.red { background: var(--red-2); color: #8d332d; }
+    .result-card h3 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.38;
+    }
+    .mini-subject {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: .82rem;
+      line-height: 1.48;
+    }
+    .result-bars {
+      display: grid;
+      gap: 7px;
+    }
+    .result-row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) 42px;
+      gap: 8px;
+      align-items: center;
+      color: var(--ink-2);
+      font-size: .8rem;
+      font-weight: 900;
+    }
+    .bar {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e5ece8;
+    }
+    .bar b {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--green);
+    }
+    .bar b.blue { background: var(--blue); }
+    .bar b.amber { background: #d29425; }
+    .bar b.red { background: var(--red); }
+
+    .active-panel {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(16, 26, 34, .1);
+    }
+    .active-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+      padding: 18px;
+    }
+    .active-head h2 {
+      margin: 5px 0 0;
+      font-size: 2.1rem;
+      line-height: 1.16;
+    }
+    .queue-count {
+      min-height: 40px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      padding: 0 11px;
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: .78rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .type-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      border-bottom: 1px solid var(--line);
+      background: white;
+      padding: 12px 18px;
+    }
+    .type-tabs button {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      color: var(--ink-2);
+      padding: 0 9px;
+      font-size: .82rem;
+      font-weight: 950;
+    }
+    .type-tabs button[aria-pressed="true"] {
+      border-color: rgba(23, 111, 93, .28);
+      background: var(--green-2);
+      color: #0c4d3e;
+    }
+
+    .card-zone {
+      min-height: 0;
+      overflow: auto;
+      padding: 18px;
+    }
+    .issue-card {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+    .meta-line small {
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-size: .72rem;
+      font-weight: 900;
+    }
+    .question {
+      margin: 0;
+      font-size: 2.35rem;
+      line-height: 1.12;
+    }
+    .content-box {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #f3f7f4;
+      padding: 14px;
+    }
+    .content-box.answer {
+      border-color: rgba(46, 94, 170, .22);
+      background: var(--blue-2);
+    }
+    .content-box strong {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-size: .72rem;
+      font-weight: 950;
+    }
+    .content-box p {
+      margin: 0;
+      color: var(--ink-2);
+      line-height: 1.7;
+    }
+    details.content-box summary {
+      cursor: pointer;
+      color: var(--ink-2);
+      line-height: 1.7;
+    }
+    details.content-box summary::after {
+      content: " 전체 보기";
+      color: var(--green);
+      font-weight: 950;
+    }
+    details.content-box[open] summary { margin-bottom: 8px; }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+      gap: 8px;
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+      padding: 14px 18px;
+    }
+    .vote-button, .skip-button {
+      min-height: 48px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      color: var(--ink-2);
+      padding: 0 13px;
+      font-weight: 950;
+    }
+    .vote-button.primary {
+      border-color: transparent;
+      background: var(--green);
+      color: white;
+    }
+    .skip-button {
+      min-width: 96px;
+      background: var(--nav);
+      color: white;
+      border-color: transparent;
+    }
+    .side-note {
+      margin-top: 10px;
+      padding: 12px;
+      color: var(--ink-2);
+      font-size: .86rem;
+      line-height: 1.55;
+    }
+    .side-note strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 1180px) {
+      .page {
+        grid-template-columns: minmax(240px, .36fr) minmax(0, 1fr);
+      }
+      .result-rail {
+        grid-column: 1;
+        grid-row: 2;
+        min-height: 420px;
+      }
+      .active-panel {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        grid-template-columns: 1fr auto;
+        padding: 9px 10px;
+      }
+      .mode-pill {
+        grid-column: 1 / -1;
+        justify-self: start;
+      }
+      .page {
+        width: min(100% - 20px, 1480px);
+        grid-template-columns: 1fr;
+        padding-top: 10px;
+      }
+      .identity, .result-rail, .active-panel {
+        grid-column: auto;
+        grid-row: auto;
+      }
+      .active-panel { order: 0; }
+      .result-rail { order: 1; max-height: none; }
+      .identity { order: 2; padding: 18px; }
+      h1 { font-size: 2.7rem; }
+      .active-head { display: grid; }
+      .active-head h2, .question { font-size: 1.55rem; }
+      .type-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px; }
+      .card-zone { padding: 14px; }
+      .actions { grid-template-columns: 1fr; padding: 12px; }
+      .rail-list { max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><i>에</i><span>에린광장<small>투표 결과 레일</small></span></div>
+    <div class="mode-pill">VOTE · MOVE LEFT · NEXT ISSUE</div>
+    <button class="login" type="button">Google 로그인</button>
+  </header>
+
+  <main class="page">
+    <aside class="identity">
+      <div>
+        <p class="kicker">오늘의 공론장</p>
+        <h1>투표하면<br />왼쪽에<br />남습니다</h1>
+        <p>오른쪽은 항상 지금 투표 가능한 안건입니다. 투표한 카드는 왼쪽 결과 레일로 이동하고, 다음 안건이 바로 들어옵니다.</p>
+      </div>
+      <div class="metrics" id="metrics"></div>
+    </aside>
+
+    <section class="result-rail" aria-label="최근 투표 결과">
+      <div class="rail-head">
+        <div>
+          <p class="kicker">최근 결과</p>
+          <h2>내가 방금 만든 여론 스냅샷</h2>
+        </div>
+        <div class="session-count" id="session-count">0표</div>
+      </div>
+      <div class="rail-list" id="rail-list">
+        <div class="rail-empty">
+          <strong>아직 투표한 안건이 없습니다.</strong>
+          오른쪽 카드에서 반응을 누르면 이곳에 작은 결과 카드가 쌓입니다.
+        </div>
+      </div>
+    </section>
+
+    <section class="active-panel" aria-label="현재 투표 가능한 안건">
+      <div class="active-head">
+        <div>
+          <p class="kicker">현재 안건</p>
+          <h2 id="panel-title">투표 가능한 안건을 불러오는 중</h2>
+        </div>
+        <div class="queue-count" id="queue-count">0 / 0</div>
+      </div>
+      <div class="type-tabs" role="group" aria-label="안건 유형">
+        <button type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button type="button" data-filter="answer" aria-pressed="false">운영 답변</button>
+        <button type="button" data-filter="proposal" aria-pressed="false">패치 제안</button>
+        <button type="button" data-filter="promise" aria-pressed="false">운영 약속</button>
+      </div>
+      <div class="card-zone">
+        <article class="issue-card">
+          <div class="meta-line">
+            <span class="tag blue" id="issue-type">-</span>
+            <span class="tag" id="issue-source">-</span>
+            <small id="issue-status">-</small>
+          </div>
+          <h3 class="question" id="issue-question">-</h3>
+          <details class="content-box" id="subject-box">
+            <summary id="issue-subject-summary">-</summary>
+            <p id="issue-subject-full">-</p>
+          </details>
+          <details class="content-box answer" id="answer-box">
+            <summary id="issue-answer-summary">-</summary>
+            <p id="issue-answer-full">-</p>
+          </details>
+          <div class="side-note">
+            <strong>흐름 검증 포인트</strong>
+            투표하면 이 카드가 왼쪽 결과 레일로 축소 이동한 것처럼 기록되고, 오른쪽에는 새 안건만 남습니다.
+          </div>
+        </article>
+      </div>
+      <div class="actions" id="actions"></div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+    const fmt = new Intl.NumberFormat("ko-KR");
+    const state = {
+      issues: [],
+      filtered: [],
+      filter: "all",
+      seen: new Set(),
+      current: null,
+      results: [],
+      skipped: 0,
+    };
+
+    function normalize(value) {
+      return String(value ?? "").replace(/\s+/g, " ").trim();
+    }
+
+    function truncate(value, length = 170) {
+      const text = normalize(value);
+      return text.length <= length ? text : `${text.slice(0, length - 1)}…`;
+    }
+
+    function sourceOf(row) {
+      return normalize(row.sourceTab || row._tab || "마비노기 커넥트 약속 이행 현황");
+    }
+
+    function splitAnswer(row) {
+      const raw = String(row.content ?? "");
+      const parts = raw.split(/\n?답변\s*[:\t]?\s*/);
+      return {
+        subject: normalize(row.schedule || parts[0] || row.content),
+        answer: normalize(parts.length > 1 ? parts.slice(1).join(" ") : row.status || row.content),
+      };
+    }
+
+    function statusKind(row) {
+      const status = normalize(row.status);
+      const content = normalize(row.content);
+      if (/보류|유지 결정|진행하지 않기로 결정/.test(status) || /보류/.test(content)) return "held";
+      if (!status || status === "-" || status === "미정") return "open";
+      if (/\d{1,2}월\s*\d{1,2}일/.test(status)) return "dated";
+      if (/상시|검토|논의|진행|예정|준비|상반기|하반기|겨울|내년|월 중|방송|설문|테스트 서버|정식 서버/.test(status)) return "planned";
+      return "other";
+    }
+
+    function issueMode(row) {
+      const source = sourceOf(row);
+      if (source === "추가 건의&문의 답변") {
+        return { type: "answer", typeLabel: "운영 답변", question: "이 답변이 충분했나요?", answerLabel: "운영진 답변", labels: ["충분", "애매함", "부족"] };
+      }
+      if (source.includes("개선 희망안") || source === "간담회 현장 요청 리스트") {
+        return { type: "proposal", typeLabel: "패치 제안", question: "이 안건을 보고서 후보로 올릴까요?", answerLabel: "운영진 답변", labels: ["올리기", "다듬기", "낮은 관심"] };
+      }
+      if (statusKind(row) === "open") {
+        return { type: "promise", typeLabel: "운영 약속", question: "이 약속을 우선 확인할까요?", answerLabel: "공식 기록", labels: ["우선 확인", "지켜보기", "낮은 우선"] };
+      }
+      return { type: "promise", typeLabel: "운영 약속", question: "이 진행 상태가 만족스럽나요?", answerLabel: "로드맵 상태", labels: ["만족", "보통", "불만족"] };
+    }
+
+    function issueFromRow(row, sourceTab) {
+      const merged = { ...row, sourceTab };
+      const qa = splitAnswer(merged);
+      const mode = issueMode(merged);
+      return {
+        id: `${sourceOf(merged)}-${normalize(merged.no) || qa.subject.slice(0, 20)}`,
+        source: sourceOf(merged),
+        status: normalize(merged.status) || "미정",
+        subject: qa.subject,
+        answer: qa.answer || "답변 데이터가 없습니다.",
+        ...mode,
+      };
+    }
+
+    function currentPool() {
+      return state.issues.filter((issue) => state.filter === "all" || issue.type === state.filter);
+    }
+
+    function pickNext() {
+      const pool = currentPool();
+      state.filtered = pool;
+      if (!pool.length) {
+        state.current = null;
+        renderActive();
+        return;
+      }
+      const unvisited = pool.filter((issue) => !state.seen.has(issue.id));
+      const source = unvisited.length ? unvisited : pool;
+      const next = source[Math.floor(Math.random() * source.length)];
+      state.current = next;
+      state.seen.add(next.id);
+      renderActive();
+    }
+
+    function deterministicBars(issue, choice) {
+      const seed = Array.from(issue.id).reduce((acc, char) => acc + char.charCodeAt(0), 0);
+      const values = issue.labels.map((_, index) => 22 + ((seed + index * 17) % 38));
+      const choiceIndex = issue.labels.indexOf(choice);
+      if (choiceIndex >= 0) values[choiceIndex] += 14;
+      const total = values.reduce((a, b) => a + b, 0);
+      return issue.labels.map((label, index) => ({ label, value: Math.round((values[index] / total) * 100) }));
+    }
+
+    function reportPercent(issue) {
+      const seed = Array.from(issue.id).reduce((acc, char) => acc + char.charCodeAt(0), 0);
+      return 38 + (seed % 47);
+    }
+
+    function renderDetails(boxSelector, summarySelector, fullSelector, text, limit) {
+      const box = $(boxSelector);
+      const clean = normalize(text);
+      $(summarySelector).textContent = clean.length <= limit ? clean : truncate(clean, limit);
+      $(fullSelector).textContent = clean;
+      box.open = false;
+    }
+
+    function renderActive() {
+      const issue = state.current;
+      $("#session-count").textContent = `${fmt.format(state.results.length)}표`;
+      $("#queue-count").textContent = `${Math.min(state.seen.size, state.filtered.length)} / ${state.filtered.length}`;
+      if (!issue) {
+        $("#panel-title").textContent = "표시할 안건이 없습니다";
+        $("#issue-type").textContent = "-";
+        $("#issue-source").textContent = "-";
+        $("#issue-status").textContent = "-";
+        $("#issue-question").textContent = "다른 유형을 선택해보세요.";
+        $("#issue-subject-summary").textContent = "-";
+        $("#issue-subject-full").textContent = "-";
+        $("#issue-answer-summary").textContent = "-";
+        $("#issue-answer-full").textContent = "-";
+        $("#actions").innerHTML = `<button class="skip-button" type="button" data-action="reset">전체로 보기</button>`;
+        return;
+      }
+      $("#panel-title").textContent = issue.question;
+      $("#issue-type").textContent = issue.typeLabel;
+      $("#issue-source").textContent = issue.source;
+      $("#issue-status").textContent = `${issue.status} · 후보 ${reportPercent(issue)}%`;
+      $("#issue-question").textContent = issue.question;
+      renderDetails("#subject-box", "#issue-subject-summary", "#issue-subject-full", issue.subject, 220);
+      renderDetails("#answer-box", "#issue-answer-summary", "#issue-answer-full", issue.answer, 320);
+      $("#actions").innerHTML = [
+        ...issue.labels.map((label, index) => `<button class="vote-button ${index === 0 ? "primary" : ""}" type="button" data-vote="${label}">${label}</button>`),
+        `<button class="skip-button" type="button" data-action="skip">스킵</button>`,
+      ].join("");
+    }
+
+    function renderRail() {
+      const rail = $("#rail-list");
+      $("#session-count").textContent = `${fmt.format(state.results.length)}표`;
+      if (!state.results.length) {
+        rail.innerHTML = `<div class="rail-empty"><strong>아직 투표한 안건이 없습니다.</strong>오른쪽 카드에서 반응을 누르면 이곳에 작은 결과 카드가 쌓입니다.</div>`;
+        return;
+      }
+      rail.innerHTML = state.results.slice(0, 6).map((result, index) => `
+        <article class="result-card ${index === 0 ? "is-new" : ""}">
+          <div class="result-meta">
+            <span class="tag blue">${result.issue.typeLabel}</span>
+            <span class="tag">내 선택: ${result.choice}</span>
+          </div>
+          <h3>${result.issue.question}</h3>
+          <p class="mini-subject">${truncate(result.issue.subject, 96)}</p>
+          <div class="result-bars">
+            ${result.bars.map((bar, barIndex) => `
+              <div class="result-row">
+                <span>${bar.label}</span>
+                <div class="bar"><b class="${barIndex === 1 ? "blue" : barIndex === 2 ? "amber" : ""}" style="width:${bar.value}%"></b></div>
+                <strong>${bar.value}%</strong>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function vote(choice) {
+      const issue = state.current;
+      if (!issue) return;
+      state.results.unshift({
+        issue,
+        choice,
+        bars: deterministicBars(issue, choice),
+      });
+      renderRail();
+      pickNext();
+    }
+
+    async function boot() {
+      const response = await fetch("../data/community-board.json");
+      const data = await response.json();
+      const tabs = data.tabs || {};
+      const rows = [
+        ...(tabs["추가 건의&문의 답변"] || []).map((row) => issueFromRow(row, "추가 건의&문의 답변")),
+        ...(tabs["간담회 현장 요청 리스트"] || []).map((row) => issueFromRow(row, "간담회 현장 요청 리스트")),
+        ...(tabs["2025년 밀레시안 개선 희망안"] || []).map((row) => issueFromRow(row, "2025년 밀레시안 개선 희망안")),
+        ...(tabs["마비노기 커넥트 약속 이행 현황"] || []).map((row) => issueFromRow(row, "마비노기 커넥트 약속 이행 현황")),
+      ].filter((issue) => normalize(issue.subject));
+      state.issues = rows;
+      const connect = tabs["마비노기 커넥트 약속 이행 현황"] || [];
+      const dated = connect.filter((row) => statusKind(row) === "dated").length;
+      const rate = connect.length ? Math.round((dated / connect.length) * 100) : 0;
+      $("#metrics").innerHTML = [
+        ["수집 행", data.total],
+        ["안건 후보", rows.length],
+        ["로드맵", connect.length],
+        ["일정 확정 %", rate],
+      ].map(([label, value]) => `<article><strong>${fmt.format(value)}</strong><span>${label}</span></article>`).join("");
+      renderRail();
+      pickNext();
+    }
+
+    document.addEventListener("click", (event) => {
+      const voteButton = event.target.closest("[data-vote]");
+      const action = event.target.closest("[data-action]");
+      const filter = event.target.closest("[data-filter]");
+      if (voteButton) vote(voteButton.dataset.vote);
+      if (action?.dataset.action === "skip") {
+        state.skipped += 1;
+        pickNext();
+      }
+      if (action?.dataset.action === "reset") {
+        state.filter = "all";
+        state.seen.clear();
+        $$("[data-filter]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === "all")));
+        pickNext();
+      }
+      if (filter) {
+        state.filter = filter.dataset.filter;
+        state.seen.clear();
+        $$("[data-filter]").forEach((button) => button.setAttribute("aria-pressed", String(button === filter)));
+        pickNext();
+      }
+    });
+
+    boot().catch((error) => {
+      console.error(error);
+      $("#panel-title").textContent = "데이터를 불러오지 못했습니다";
+    });
+  </script>
+</body>
+</html>
