@@ -5,6 +5,10 @@ mockup-full.png
 __pycache__/
 *.pyc
 .ruff_cache/
+.data/
+.next/
+out/
+*.tsbuildinfo
 *.env
 .env.*
 !**/.env.example
