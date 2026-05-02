@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>에린광장 디자인 게이트 01</title>
+  <style>
+    :root {
+      --bg: #eef2ef;
+      --paper: #fbfcfa;
+      --surface: #ffffff;
+      --ink: #101820;
+      --ink-2: #40505d;
+      --ink-3: #74808a;
+      --line: #d5ddd7;
+      --line-strong: #aebbb3;
+      --green: #176f5d;
+      --green-2: #e0f2ea;
+      --blue: #2e5eaa;
+      --blue-2: #e5edfb;
+      --amber: #aa6b12;
+      --amber-2: #fff0d4;
+      --red: #aa463e;
+      --red-2: #fde5e1;
+      --nav: #101a22;
+      --radius: 8px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Pretendard Variable", "Noto Sans KR", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        linear-gradient(90deg, rgba(16, 26, 34, .035) 1px, transparent 1px) 0 0 / 72px 72px,
+        linear-gradient(180deg, #edf3ef, #f8faf7);
+      color: var(--ink);
+      font-family: var(--sans);
+      letter-spacing: 0;
+      word-break: keep-all;
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 3px solid rgba(46, 94, 170, .32);
+      outline-offset: 2px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 16px;
+      align-items: center;
+      min-height: 60px;
+      padding: 10px max(18px, calc((100vw - 1560px) / 2 + 24px));
+      border-bottom: 1px solid rgba(213, 221, 215, .18);
+      background: rgba(16, 26, 34, .96);
+      color: white;
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 950;
+    }
+    .mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      color: white;
+    }
+    .brand small {
+      display: block;
+      margin-top: 1px;
+      color: rgba(255,255,255,.58);
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    .gate-nav {
+      justify-self: center;
+      display: flex;
+      gap: 5px;
+      padding: 4px;
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.06);
+    }
+    .gate-nav a {
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      color: rgba(255,255,255,.72);
+      text-decoration: none;
+      padding: 0 10px;
+      font-size: .82rem;
+      font-weight: 900;
+    }
+    .topbar .state {
+      justify-self: end;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.07);
+      padding: 8px 10px;
+      color: rgba(255,255,255,.82);
+      font-family: var(--mono);
+      font-size: .72rem;
+      font-weight: 900;
+    }
+
+    .page {
+      width: min(1560px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 26px 0 56px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(280px, .45fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+    .brief, .scoreboard, .gate-card, .variant-card, .device, .notes-panel, .decision-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .brief {
+      display: grid;
+      align-content: space-between;
+      min-height: 360px;
+      padding: 22px;
+      background: var(--nav);
+      color: white;
+    }
+    .kicker {
+      margin: 0 0 8px;
+      color: #61d3ad;
+      font-family: var(--mono);
+      font-size: .75rem;
+      font-weight: 950;
+    }
+    h1 {
+      margin: 0;
+      font-size: 3.3rem;
+      line-height: .98;
+      letter-spacing: 0;
+    }
+    .brief p:not(.kicker) {
+      margin: 16px 0 0;
+      color: rgba(255,255,255,.72);
+      line-height: 1.65;
+      font-weight: 800;
+    }
+    .brief strong { color: white; }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      overflow: hidden;
+    }
+    .scoreboard article {
+      min-height: 96px;
+      display: grid;
+      align-content: center;
+      gap: 5px;
+      border-left: 1px solid var(--line);
+      padding: 16px;
+    }
+    .scoreboard article:first-child { border-left: 0; }
+    .scoreboard strong {
+      font-family: var(--mono);
+      font-size: 1.9rem;
+    }
+    .scoreboard span {
+      color: var(--ink-3);
+      font-size: .78rem;
+      font-weight: 900;
+    }
+
+    .gate-card {
+      display: grid;
+      gap: 16px;
+      padding: 22px;
+    }
+    .gate-card h2, .decision-panel h2, .notes-panel h2 {
+      margin: 0;
+      font-size: 1.42rem;
+      line-height: 1.25;
+    }
+    .gate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .gate-grid article {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      padding: 14px;
+    }
+    .gate-grid span {
+      color: var(--green);
+      font-family: var(--mono);
+      font-size: .72rem;
+      font-weight: 950;
+    }
+    .gate-grid strong {
+      display: block;
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+    .gate-grid p {
+      margin: 8px 0 0;
+      color: var(--ink-2);
+      font-size: .9rem;
+      line-height: 1.58;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin: 30px 0 14px;
+    }
+    .section-head h2 {
+      margin: 3px 0 0;
+      font-size: 2rem;
+      line-height: 1.15;
+    }
+    .segmented {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+    }
+    .segmented button {
+      min-height: 38px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 0 12px;
+      font-weight: 950;
+    }
+    .segmented button[aria-pressed="true"] {
+      background: var(--nav);
+      color: white;
+    }
+
+    .variant-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(310px, .32fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .variant-card {
+      overflow: hidden;
+      background: #f7faf8;
+    }
+    .variant-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: end;
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+      background: white;
+    }
+    .variant-intro h3 {
+      margin: 4px 0 0;
+      font-size: 1.65rem;
+      line-height: 1.24;
+    }
+    .variant-intro p {
+      margin: 8px 0 0;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+    .verdict {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius);
+      background: var(--green-2);
+      color: #0c4d3e;
+      padding: 0 10px;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .preview-shell {
+      padding: 16px;
+      background:
+        linear-gradient(90deg, rgba(16, 26, 34, .04) 1px, transparent 1px) 0 0 / 56px 56px,
+        #edf2ef;
+    }
+    .browser-frame {
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: white;
+      box-shadow: 0 24px 64px rgba(16, 26, 34, .12);
+    }
+    .browser-bar {
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border-bottom: 1px solid var(--line);
+      background: #111b23;
+      padding: 0 12px;
+    }
+    .browser-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.32);
+    }
+    .browser-title {
+      margin-left: 8px;
+      color: rgba(255,255,255,.62);
+      font-family: var(--mono);
+      font-size: .7rem;
+      font-weight: 900;
+    }
+    .mock-screen { min-height: 620px; background: #f6f8f5; }
+    .mock-top {
+      min-height: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #101a22;
+      color: white;
+      padding: 8px 16px;
+    }
+    .mock-logo { display: flex; align-items: center; gap: 8px; font-weight: 950; }
+    .mock-logo i {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      font-style: normal;
+      font-size: .72rem;
+    }
+    .mock-nav { display: flex; gap: 4px; }
+    .mock-nav span {
+      border-radius: 5px;
+      background: rgba(255,255,255,.08);
+      color: rgba(255,255,255,.72);
+      padding: 6px 8px;
+      font-size: .68rem;
+      font-weight: 900;
+    }
+    .mock-login {
+      border-radius: 6px;
+      background: rgba(255,255,255,.11);
+      padding: 7px 9px;
+      font-size: .7rem;
+      font-weight: 950;
+    }
+
+    .tag {
+      width: fit-content;
+      min-height: 24px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 6px;
+      background: var(--green-2);
+      color: #0c4d3e;
+      padding: 0 7px;
+      font-size: .68rem;
+      font-weight: 950;
+    }
+    .tag.blue { background: var(--blue-2); color: #254e91; }
+    .tag.amber { background: var(--amber-2); color: #7e4d0a; }
+    .tag.red { background: var(--red-2); color: #8f332c; }
+
+    .a-layout {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr) 240px;
+      min-height: 572px;
+    }
+    .a-left {
+      display: grid;
+      align-content: space-between;
+      background: #111d26;
+      color: white;
+      padding: 18px;
+    }
+    .a-left h4 {
+      margin: 14px 0 0;
+      font-size: 2.4rem;
+      line-height: .95;
+    }
+    .a-left p {
+      margin: 14px 0 0;
+      color: rgba(255,255,255,.68);
+      line-height: 1.6;
+      font-size: .9rem;
+      font-weight: 760;
+    }
+    .mini-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 8px;
+      background: rgba(255,255,255,.07);
+    }
+    .mini-metrics span {
+      display: grid;
+      gap: 3px;
+      border-left: 1px solid rgba(255,255,255,.12);
+      padding: 10px;
+      color: rgba(255,255,255,.56);
+      font-size: .68rem;
+      font-weight: 850;
+    }
+    .mini-metrics span:nth-child(odd) { border-left: 0; }
+    .mini-metrics strong { color: white; font-family: var(--mono); font-size: 1.1rem; }
+
+    .issue-work {
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr);
+      padding: 16px;
+    }
+    .work-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+    .work-head h4 {
+      margin: 3px 0 0;
+      font-size: 1.6rem;
+      line-height: 1.2;
+    }
+    .primary-button, .ghost-button {
+      min-height: 34px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: var(--nav);
+      color: white;
+      padding: 0 10px;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+    .ghost-button {
+      border-color: var(--line);
+      background: white;
+      color: var(--ink-2);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .tabs span {
+      display: grid;
+      place-items: center;
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: white;
+      font-size: .69rem;
+      font-weight: 950;
+    }
+    .tabs span:first-child { background: var(--green-2); border-color: rgba(23,111,93,.24); color: #0c4d3e; }
+    .issue-card {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      padding: 14px;
+    }
+    .issue-card h5 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.34;
+    }
+    .source-box, .answer-box {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #f3f7f4;
+      padding: 10px;
+      color: var(--ink-2);
+      font-size: .82rem;
+      line-height: 1.55;
+    }
+    .answer-box { background: var(--blue-2); }
+    .choice-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .choice-row span {
+      min-height: 33px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: white;
+      padding: 0 10px;
+      font-size: .77rem;
+      font-weight: 950;
+    }
+
+    .a-right {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      border-left: 1px solid var(--line);
+      background: #f8faf8;
+      padding: 14px;
+    }
+    .rail-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      padding: 12px;
+    }
+    .rail-card h5 {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 9px;
+      font-size: .82rem;
+    }
+    .bar {
+      height: 7px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e8eeeb;
+      margin: 6px 0;
+    }
+    .bar b { display: block; height: 100%; background: var(--green); border-radius: inherit; }
+    .claim-mini {
+      display: grid;
+      gap: 6px;
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+      color: var(--ink-2);
+      font-size: .78rem;
+      line-height: 1.42;
+    }
+
+    .b-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 0;
+      min-height: 572px;
+    }
+    .feed-main { padding: 16px; }
+    .feed-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .feed-hero h4 {
+      margin: 5px 0 0;
+      font-size: 1.75rem;
+      line-height: 1.18;
+    }
+    .feed-hero p {
+      margin: 8px 0 0;
+      color: var(--ink-2);
+      line-height: 1.55;
+      font-size: .88rem;
+    }
+    .feed-score {
+      display: grid;
+      align-content: center;
+      border-radius: var(--radius);
+      background: #111d26;
+      color: white;
+      padding: 13px;
+    }
+    .feed-score strong { font-family: var(--mono); font-size: 2rem; }
+    .feed-score span { color: rgba(255,255,255,.62); font-size: .72rem; font-weight: 900; }
+    .feed-list { display: grid; gap: 8px; }
+    .feed-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      padding: 10px;
+    }
+    .vote-stack {
+      min-width: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: var(--green-2);
+      color: #0c4d3e;
+      padding: 7px;
+      font-family: var(--mono);
+      font-weight: 950;
+    }
+    .feed-row strong {
+      display: block;
+      line-height: 1.35;
+      font-size: .92rem;
+    }
+    .feed-row small {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink-3);
+      line-height: 1.35;
+    }
+    .feed-side {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      border-left: 1px solid var(--line);
+      background: #f8faf8;
+      padding: 14px;
+    }
+
+    .c-layout {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      min-height: 572px;
+    }
+    .archive-nav {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      border-right: 1px solid var(--line);
+      background: #111d26;
+      color: white;
+      padding: 16px;
+    }
+    .archive-nav h4 {
+      margin: 5px 0 0;
+      font-size: 1.9rem;
+      line-height: 1.1;
+    }
+    .archive-nav p {
+      margin: 0;
+      color: rgba(255,255,255,.68);
+      line-height: 1.55;
+      font-size: .86rem;
+    }
+    .archive-filter {
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .archive-filter span {
+      min-height: 34px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 7px;
+      background: rgba(255,255,255,.06);
+      padding: 0 9px;
+      color: rgba(255,255,255,.8);
+      font-size: .76rem;
+      font-weight: 900;
+    }
+    .archive-body {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      padding: 16px;
+    }
+    .archive-lead {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+    .archive-lead h4 {
+      margin: 4px 0 0;
+      font-size: 1.55rem;
+      line-height: 1.22;
+    }
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .archive-card-mini {
+      display: grid;
+      gap: 9px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      padding: 12px;
+    }
+    .archive-card-mini h5 {
+      margin: 0;
+      line-height: 1.35;
+      font-size: .96rem;
+    }
+    .archive-card-mini p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: .8rem;
+      line-height: 1.52;
+    }
+    .proof-line {
+      border-radius: 7px;
+      background: #f2f6f4;
+      padding: 9px;
+      color: var(--ink-2);
+      font-size: .76rem;
+      line-height: 1.45;
+    }
+
+    .notes-panel {
+      display: grid;
+      gap: 14px;
+      padding: 16px;
+    }
+    .notes-panel article {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+    .notes-panel article:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .notes-panel h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+    .notes-panel ul {
+      margin: 9px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+    }
+    .notes-panel li {
+      color: var(--ink-2);
+      line-height: 1.48;
+      font-size: .88rem;
+    }
+    .notes-panel li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      display: inline-block;
+      border-radius: 50%;
+      background: var(--green);
+      margin: 0 8px 2px 0;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .flow-grid article {
+      position: relative;
+      min-height: 150px;
+      display: grid;
+      align-content: start;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      padding: 13px;
+    }
+    .flow-grid article::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -16px;
+      width: 20px;
+      height: 1px;
+      background: var(--line-strong);
+    }
+    .flow-grid article:last-child::after { display: none; }
+    .flow-grid span {
+      color: var(--green);
+      font-family: var(--mono);
+      font-size: .72rem;
+      font-weight: 950;
+    }
+    .flow-grid strong { line-height: 1.36; }
+    .flow-grid p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: .84rem;
+      line-height: 1.5;
+    }
+
+    .decision-panel {
+      margin-top: 18px;
+      padding: 20px;
+    }
+    .decision-list {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .decision-list article {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      padding: 13px;
+    }
+    .decision-list span {
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-size: .7rem;
+      font-weight: 950;
+    }
+    .decision-list strong {
+      display: block;
+      margin-top: 7px;
+      line-height: 1.35;
+    }
+    .decision-list p {
+      margin: 7px 0 0;
+      color: var(--ink-2);
+      font-size: .84rem;
+      line-height: 1.5;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 1180px) {
+      .hero, .variant-stage { grid-template-columns: 1fr; }
+      .a-layout, .b-layout, .c-layout { grid-template-columns: 1fr; }
+      .a-right, .feed-side { border-left: 0; border-top: 1px solid var(--line); }
+      .archive-nav { border-right: 0; }
+      .flow-grid, .decision-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow-grid article::after { display: none; }
+    }
+
+    @media (max-width: 760px) {
+      .topbar { grid-template-columns: 1fr auto; padding: 9px 10px; }
+      .gate-nav { grid-column: 1 / -1; justify-self: start; max-width: 100%; overflow-x: auto; }
+      .topbar .state { font-size: .64rem; }
+      .page { width: min(100% - 20px, 1560px); padding-top: 14px; }
+      .hero, .scoreboard, .gate-grid, .flow-grid, .decision-list, .archive-grid { grid-template-columns: 1fr; }
+      .scoreboard article { border-left: 0; border-top: 1px solid var(--line); }
+      .scoreboard article:first-child { border-top: 0; }
+      h1 { font-size: 2.6rem; }
+      .section-head { display: grid; align-items: start; }
+      .variant-intro { grid-template-columns: 1fr; }
+      .preview-shell { padding: 8px; }
+      .mock-top { align-items: start; }
+      .mock-nav { display: none; }
+      .a-left h4 { font-size: 2rem; }
+      .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .feed-hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark">에</span><span>에린광장<small>디자인 게이트 01</small></span></div>
+    <nav class="gate-nav" aria-label="디자인 검토">
+      <a href="#diagnosis">진단</a>
+      <a href="#variants">방향</a>
+      <a href="#flow">플로우</a>
+      <a href="#decision">결정</a>
+    </nav>
+    <div class="state" id="load-state">DATA LOADING</div>
+  </header>
+
+  <main class="page">
+    <section class="hero" id="diagnosis">
+      <div class="brief">
+        <div>
+          <p class="kicker">WHY IT STILL FEELS ROUGH</p>
+          <h1>먼저 화면의 역할을 좁혀야 합니다.</h1>
+          <p>에린광장은 <strong>뉴스 사이트도, 대시보드도, 투표앱도</strong> 아닙니다. 첫 화면은 “지금 이 안건에 내가 어떤 반응을 남길 것인가”를 즉시 결정시키는 작업대여야 합니다.</p>
+        </div>
+        <div class="mini-metrics" id="mini-metrics" aria-label="수집 데이터 요약"></div>
+      </div>
+
+      <div class="gate-card">
+        <div>
+          <p class="kicker">디자인 실패 지점</p>
+          <h2>조잡함은 색이나 카드 문제가 아니라, 사용자가 해야 할 일이 한 번에 결정되지 않는 데서 옵니다.</h2>
+        </div>
+        <div class="gate-grid">
+          <article>
+            <span>01 / PRIMARY TASK</span>
+            <strong>첫 방문자의 첫 행동이 흐립니다.</strong>
+            <p>“안건을 평가한다”, “증거를 확인한다”, “목록을 검색한다”가 같은 무게로 경쟁합니다.</p>
+          </article>
+          <article>
+            <span>02 / DATA SHAPE</span>
+            <strong>637행 데이터가 UI 구조를 압도합니다.</strong>
+            <p>목록은 보조여야 하는데, 지금은 데이터베이스 뷰처럼 보입니다.</p>
+          </article>
+          <article>
+            <span>03 / TRUST LANGUAGE</span>
+            <strong>팩트/주장/답변/약속의 관계가 섞입니다.</strong>
+            <p>팩트체크 큐와 판정 보관소는 같은 섹션이 아니라 서로 다른 상태여야 합니다.</p>
+          </article>
+        </div>
+        <div class="scoreboard" id="scoreboard" aria-label="실제 수집 데이터 카운트"></div>
+      </div>
+    </section>
+
+    <section id="variants">
+      <div class="section-head">
+        <div>
+          <p class="kicker">VARIANT REVIEW</p>
+          <h2>첫 화면 방향 3안</h2>
+        </div>
+        <div class="segmented" role="group" aria-label="디자인 방향 선택">
+          <button type="button" data-variant="a" aria-pressed="true">A. 오늘 한 장</button>
+          <button type="button" data-variant="b" aria-pressed="false">B. 광장 피드</button>
+          <button type="button" data-variant="c" aria-pressed="false">C. 증거 보관소</button>
+        </div>
+      </div>
+
+      <div class="variant-stage">
+        <section class="variant-card" data-panel="a">
+          <div class="variant-intro">
+            <div>
+              <p class="kicker">RECOMMENDED / PARTICIPATION FIRST</p>
+              <h3>A. 오늘 한 장</h3>
+              <p>홈은 랜덤 안건 1개를 중심으로 두고, 목록·보관소·지표는 주변 정보로 밀어냅니다. 실제 서비스 목적이 “유저 반응 수집”이라면 이 방향이 가장 강합니다.</p>
+            </div>
+            <span class="verdict">추천: MVP 기본 방향</span>
+          </div>
+          <div class="preview-shell">
+            <div class="browser-frame">
+              <div class="browser-bar"><i class="browser-dot"></i><i class="browser-dot"></i><i class="browser-dot"></i><span class="browser-title">erinplaza.com / today</span></div>
+              <div class="mock-screen">
+                <div class="mock-top">
+                  <div class="mock-logo"><i>에</i>에린광장</div>
+                  <div class="mock-nav"><span>오늘</span><span>보관소</span><span>이행</span><span>지표</span></div>
+                  <div class="mock-login">Google 로그인</div>
+                </div>
+                <div class="a-layout">
+                  <aside class="a-left">
+                    <div>
+                      <p class="kicker">오늘의 공론장</p>
+                      <h4>한 번에<br />한 안건</h4>
+                      <p>목록을 읽는 사이트가 아니라, 안건을 하나씩 넘기며 반응을 남기는 곳.</p>
+                    </div>
+                    <div class="mini-metrics" data-mini-copy></div>
+                  </aside>
+                  <section class="issue-work">
+                    <div class="work-head">
+                      <div><span class="tag blue" id="a-kind">운영 답변</span><h4 id="a-question">이 답변이 만족스럽나요?</h4></div>
+                      <button class="primary-button" type="button">랜덤 다음</button>
+                    </div>
+                    <div class="tabs"><span>전체</span><span>운영 답변</span><span>패치 제안</span><span>미확인 주장</span><span>운영 약속</span></div>
+                    <article class="issue-card">
+                      <span class="tag" id="a-source">출처</span>
+                      <h5 id="a-title">데이터 로딩 중</h5>
+                      <div class="source-box"><strong>안건</strong><br /><span id="a-subject">-</span></div>
+                      <div class="answer-box"><strong>운영진 답변</strong><br /><span id="a-answer">-</span></div>
+                      <div class="choice-row"><span>만족</span><span>보통</span><span>불만족</span><span>증거 보기</span></div>
+                    </article>
+                  </section>
+                  <aside class="a-right">
+                    <div class="rail-card"><h5>이행률 <strong id="a-rate">-</strong></h5><div class="bar"><b id="a-rate-bar" style="width:0%"></b></div><small>일정 확정 항목 기준</small></div>
+                    <div class="rail-card"><h5>확인 대기 <strong>4</strong></h5><div class="claim-mini">브리 레흐 시간 제한 삭제 보류는 완료 처리로 닫을 수 없다</div><div class="claim-mini">수리비 개선은 던전 보상 조정만으로 끝난 사안이 아니다</div></div>
+                  </aside>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="variant-card hidden" data-panel="b">
+          <div class="variant-intro">
+            <div>
+              <p class="kicker">COMMUNITY BOARD / SOCIAL PROOF</p>
+              <h3>B. 광장 피드</h3>
+              <p>홈을 피드형 공론장으로 만들고, 인기 안건·검색·제안을 전면에 둡니다. 다만 현재 데이터가 대부분 공식 답변/로드맵이라 “커뮤니티가 살아있다”는 신호가 아직 약합니다.</p>
+            </div>
+            <span class="verdict">장점: 탐색과 공유가 강함</span>
+          </div>
+          <div class="preview-shell">
+            <div class="browser-frame">
+              <div class="browser-bar"><i class="browser-dot"></i><i class="browser-dot"></i><i class="browser-dot"></i><span class="browser-title">erinplaza.com / square</span></div>
+              <div class="mock-screen">
+                <div class="mock-top">
+                  <div class="mock-logo"><i>에</i>에린광장</div>
+                  <div class="mock-nav"><span>피드</span><span>제안</span><span>투표</span><span>보관소</span></div>
+                  <div class="mock-login">안건 올리기</div>
+                </div>
+                <div class="b-layout">
+                  <section class="feed-main">
+                    <div class="feed-hero">
+                      <div><span class="tag">오늘 가장 많이 본 안건</span><h4 id="b-title">데이터 로딩 중</h4><p id="b-answer">-</p></div>
+                      <div class="feed-score"><strong id="b-total">-</strong><span>검색 가능한 수집 행</span></div>
+                    </div>
+                    <div class="feed-list" id="feed-list"></div>
+                  </section>
+                  <aside class="feed-side">
+                    <div class="rail-card"><h5>빠른 투표 <strong>1건</strong></h5><div class="source-box" id="b-quick">-</div><div class="choice-row"><span>공감</span><span>보류</span><span>비공감</span></div></div>
+                    <div class="rail-card"><h5>월간 보고 후보 <strong>Top 10</strong></h5><div class="claim-mini">가중 결과와 미인증 결과를 나란히 표시</div><div class="claim-mini">차이가 큰 안건은 자동 검토 큐</div></div>
+                  </aside>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="variant-card hidden" data-panel="c">
+          <div class="variant-intro">
+            <div>
+              <p class="kicker">EVIDENCE FIRST / ARCHIVE PRODUCT</p>
+              <h3>C. 증거 보관소</h3>
+              <p>에린광장을 “커뮤니티 위키”가 아니라 판정 가능한 기록 저장소로 포지셔닝합니다. 신뢰감은 좋지만, 참여 진입이 늦어져 초기 활성화에는 불리합니다.</p>
+            </div>
+            <span class="verdict">장점: 신뢰와 차별성</span>
+          </div>
+          <div class="preview-shell">
+            <div class="browser-frame">
+              <div class="browser-bar"><i class="browser-dot"></i><i class="browser-dot"></i><i class="browser-dot"></i><span class="browser-title">erinplaza.com / archive</span></div>
+              <div class="mock-screen">
+                <div class="mock-top">
+                  <div class="mock-logo"><i>에</i>에린광장</div>
+                  <div class="mock-nav"><span>판정</span><span>미확인</span><span>출처</span><span>이의제기</span></div>
+                  <div class="mock-login">검토 요청</div>
+                </div>
+                <div class="c-layout">
+                  <aside class="archive-nav">
+                    <div><p class="kicker">판정 보관소</p><h4>N급 사실과<br />미확인 주장을<br />분리</h4></div>
+                    <p>AI가 자동 수집한 주장은 큐로, 출처가 명확한 판정은 보관소로 이동합니다.</p>
+                    <div class="archive-filter"><span>1급 사실 <strong>2</strong></span><span>2급 사실 <strong>1</strong></span><span>확인 대기 <strong>5</strong></span></div>
+                  </aside>
+                  <section class="archive-body">
+                    <div class="archive-lead"><div><span class="tag">공식 답변 기반</span><h4>명백한 증거가 있는 항목만 보관</h4></div><button class="ghost-button" type="button">이의 제기</button></div>
+                    <div class="archive-grid" id="archive-grid"></div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="notes-panel">
+          <h2>이 화면에서 추궁할 질문</h2>
+          <article>
+            <h3>A. 오늘 한 장</h3>
+            <ul>
+              <li>첫 화면의 단 하나의 행동은 “반응 남기기”가 맞는가?</li>
+              <li>목록은 홈 아래 보조 탐색으로 내려도 되는가?</li>
+              <li>운영 답변 만족도와 패치 제안 공감 투표를 같은 카드 안에서 처리해도 되는가?</li>
+            </ul>
+          </article>
+          <article>
+            <h3>B. 광장 피드</h3>
+            <ul>
+              <li>현재 수집 데이터만으로 피드형 커뮤니티처럼 보이게 해도 어색하지 않은가?</li>
+              <li>안건 중복 노출 문제가 다시 생기지 않는가?</li>
+              <li>“인기” 지표가 실제 투표 데이터 없이 목업처럼 보이지 않는가?</li>
+            </ul>
+          </article>
+          <article>
+            <h3>C. 증거 보관소</h3>
+            <ul>
+              <li>팩트 아카이브가 사이트의 첫 인상이어도 되는가?</li>
+              <li>초기 유저가 참여하기 전에 너무 무겁게 느끼지 않는가?</li>
+              <li>AI 자동 수집 주장을 어디까지 노출해야 하는가?</li>
+            </ul>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <section id="flow">
+      <div class="section-head">
+        <div>
+          <p class="kicker">FLOW GATE</p>
+          <h2>권장 UX 흐름</h2>
+        </div>
+      </div>
+      <div class="flow-grid">
+        <article><span>01</span><strong>오늘의 안건 1개</strong><p>비로그인도 랜덤 안건을 볼 수 있습니다.</p></article>
+        <article><span>02</span><strong>반응 시 로그인</strong><p>반응을 저장하려는 순간 Google 로그인을 띄웁니다.</p></article>
+        <article><span>03</span><strong>미응답만 이어보기</strong><p>로그인 후에는 이미 응답한 안건을 기본 큐에서 제외합니다.</p></article>
+        <article><span>04</span><strong>증거는 모달/패널</strong><p>출처와 원문은 필요할 때 펼쳐보는 구조로 둡니다.</p></article>
+        <article><span>05</span><strong>보관소는 확정 기록</strong><p>명백한 증거가 있을 때만 N급 사실로 이동합니다.</p></article>
+      </div>
+    </section>
+
+    <section class="decision-panel" id="decision">
+      <p class="kicker">NEXT DECISIONS</p>
+      <h2>다음 작업 전 결정해야 할 5가지</h2>
+      <div class="decision-list">
+        <article><span>Q1</span><strong>홈의 정체성</strong><p>A처럼 한 장 평가 작업대로 고정할지, B/C처럼 탐색·보관 중심으로 갈지.</p></article>
+        <article><span>Q2</span><strong>첫 CTA</strong><p>“반응 남기기”, “증거 보기”, “안건 올리기” 중 무엇을 가장 크게 둘지.</p></article>
+        <article><span>Q3</span><strong>목록 밀도</strong><p>목록은 10-18건 preview인지, 처음부터 검색 결과형인지.</p></article>
+        <article><span>Q4</span><strong>팩트 상태명</strong><p>미확인 주장, 확인 대기, N급 사실의 명칭과 이동 조건.</p></article>
+        <article><span>Q5</span><strong>목업 지표 위치</strong><p>운영 신뢰도/유저 만족도는 홈 첫 화면에 둘지, 하단 지표로 둘지.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+    const fmt = new Intl.NumberFormat("ko-KR");
+
+    function normalize(value) {
+      return String(value ?? "").replace(/\s+/g, " ").trim();
+    }
+
+    function truncate(value, length = 120) {
+      const text = normalize(value);
+      return text.length <= length ? text : `${text.slice(0, length - 1)}…`;
+    }
+
+    function splitAnswer(row) {
+      const raw = String(row.content ?? "");
+      const parts = raw.split(/\n?답변\s*[:\t]?\s*/);
+      return {
+        title: normalize(row.schedule || parts[0] || row.content),
+        answer: normalize(parts.length > 1 ? parts.slice(1).join(" ") : row.status || row.content),
+      };
+    }
+
+    function statusKind(row) {
+      const status = normalize(row.status);
+      const content = normalize(row.content);
+      if (/보류|유지 결정|진행하지 않기로 결정/.test(status) || /보류/.test(content)) return "held";
+      if (!status || status === "-" || status === "미정") return "open";
+      if (/\d{1,2}월\s*\d{1,2}일/.test(status)) return "dated";
+      if (/상시|검토|논의|진행|예정|준비|상반기|하반기|겨울|내년|월 중|방송|설문|테스트 서버|정식 서버/.test(status)) return "planned";
+      return "other";
+    }
+
+    function setVariant(key) {
+      $$("[data-variant]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.variant === key)));
+      $$("[data-panel]").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.panel !== key));
+      localStorage.setItem("erinplaza-design-gate-01:variant", key);
+    }
+
+    async function boot() {
+      const response = await fetch("../data/community-board.json");
+      const data = await response.json();
+      const tabs = data.tabs || {};
+      const connect = (tabs["마비노기 커넥트 약속 이행 현황"] || []).filter((row) => normalize(row.no));
+      const requests = [
+        ...(tabs["2025년 밀레시안 개선 희망안"] || []),
+        ...(tabs["간담회 현장 요청 리스트"] || []),
+        ...(tabs["추가 건의&문의 답변"] || []),
+      ].filter((row) => normalize(row.no));
+      const answerRows = (tabs["추가 건의&문의 답변"] || []).filter((row) => normalize(row.no));
+      const answer = splitAnswer(answerRows.find((row) => normalize(row.schedule).includes("수리비")) || answerRows[0]);
+      const proposal = splitAnswer((tabs["간담회 현장 요청 리스트"] || []).find((row) => normalize(row.schedule).includes("세공")) || requests[0]);
+      const dated = connect.filter((row) => statusKind(row) === "dated").length;
+      const planned = connect.filter((row) => statusKind(row) === "planned").length;
+      const open = connect.filter((row) => statusKind(row) === "open").length;
+      const held = connect.filter((row) => statusKind(row) === "held").length;
+      const rate = connect.length ? Math.round((dated / connect.length) * 100) : 0;
+      const counts = [
+        ["수집 행", data.total],
+        ["로드맵", connect.length],
+        ["제안/답변", requests.length],
+        ["일정 확정 %", rate],
+      ];
+
+      $("#load-state").textContent = "REAL DATA CONNECTED";
+      $("#mini-metrics").innerHTML = counts.map(([label, value]) => `<span><strong>${fmt.format(value)}</strong>${label}</span>`).join("");
+      $$("[data-mini-copy]").forEach((node) => { node.innerHTML = $("#mini-metrics").innerHTML; });
+      $("#scoreboard").innerHTML = [
+        ["전체 수집", data.total],
+        ["약속 이행 현황", connect.length],
+        ["제안·답변 후보", requests.length],
+        ["일정 확정", `${rate}%`],
+      ].map(([label, value]) => `<article><strong>${typeof value === "number" ? fmt.format(value) : value}</strong><span>${label}</span></article>`).join("");
+
+      $("#a-source").textContent = "추가 건의&문의 답변";
+      $("#a-title").textContent = "이 답변이 만족스럽나요?";
+      $("#a-subject").textContent = truncate(answer.title, 170);
+      $("#a-answer").textContent = truncate(answer.answer, 260);
+      $("#a-rate").textContent = `${rate}%`;
+      $("#a-rate-bar").style.width = `${rate}%`;
+
+      $("#b-title").textContent = truncate(proposal.title, 82);
+      $("#b-answer").textContent = truncate(proposal.answer, 190);
+      $("#b-total").textContent = fmt.format(data.total);
+      $("#b-quick").textContent = truncate(answer.title, 140);
+      const feedRows = [...connect.slice(0, 2), ...requests.slice(0, 4)].slice(0, 6);
+      $("#feed-list").innerHTML = feedRows.map((row, index) => {
+        const qa = splitAnswer(row);
+        return `<article class="feed-row"><span class="vote-stack">${64 - index * 7}</span><div><strong>${truncate(qa.title, 86)}</strong><small>${truncate(qa.answer, 92)}</small></div><span class="tag ${index % 3 === 0 ? "blue" : index % 3 === 1 ? "amber" : ""}">${normalize(row.status) || "미정"}</span></article>`;
+      }).join("");
+
+      const archiveTerms = ["라이트닝 로드", "정령이 깃든 캠프파이어", "에르그 부여/이전", "수리비"];
+      const allRows = Object.values(tabs).flat();
+      $("#archive-grid").innerHTML = archiveTerms.map((term, index) => {
+        const row = allRows.find((item) => normalize(item.content).includes(term) || normalize(item.schedule).includes(term)) || allRows[index];
+        const qa = splitAnswer(row);
+        return `<article class="archive-card-mini"><div><span class="tag ${index < 2 ? "" : "amber"}">${index < 2 ? "1급 사실" : "확인 필요"}</span></div><h5>${truncate(qa.title, 76)}</h5><p>${truncate(qa.answer, 128)}</p><div class="proof-line">출처: ${normalize(row._tab || row.sourceTab || "수집 데이터")} #${normalize(row.no) || "-"}</div></article>`;
+      }).join("");
+    }
+
+    $$("[data-variant]").forEach((button) => {
+      button.addEventListener("click", () => setVariant(button.dataset.variant));
+    });
+    setVariant(localStorage.getItem("erinplaza-design-gate-01:variant") || "a");
+    boot().catch((error) => {
+      $("#load-state").textContent = "DATA LOAD FAILED";
+      console.error(error);
+    });
+  </script>
+</body>
+</html>
