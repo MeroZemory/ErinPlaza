@@ -868,6 +868,178 @@
       background: rgba(82, 219, 166, 0.16);
       color: #f2fff9;
     }
+    .explore-layout {
+      display: grid;
+      grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .explore-side {
+      position: sticky;
+      top: 88px;
+      display: grid;
+      gap: 14px;
+    }
+    .explore-main {
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+    }
+    .proposal-panel {
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+    }
+    .proposal-panel[hidden] { display: none; }
+    .explore-toolbar {
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+    }
+    .explore-count { justify-content: space-between; }
+    .issue-list {
+      display: grid;
+      gap: 10px;
+    }
+    .issue-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      border: 1px solid rgba(183, 199, 211, 0.72);
+      border-radius: var(--radius);
+      background: white;
+      padding: 14px 15px;
+      text-align: left;
+      box-shadow: 0 10px 28px rgba(13, 23, 32, 0.06);
+    }
+    .issue-row:hover,
+    .issue-row:focus-visible {
+      border-color: rgba(20, 120, 95, 0.52);
+      outline: none;
+      box-shadow: 0 18px 42px rgba(13, 23, 32, 0.10);
+    }
+    .issue-row-main {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+    }
+    .issue-row-title {
+      margin: 0;
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.42;
+      font-weight: 950;
+    }
+    .issue-row-copy {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .issue-row-action {
+      min-width: 74px;
+      justify-self: end;
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 950;
+      text-align: right;
+    }
+    .detail-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 290;
+      display: grid;
+      place-items: stretch end;
+    }
+    .detail-modal[hidden] { display: none; }
+    .detail-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(13, 23, 32, 0.54);
+      backdrop-filter: blur(5px);
+    }
+    .detail-panel {
+      position: relative;
+      z-index: 1;
+      width: min(760px, 100%);
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr);
+      border-left: 1px solid rgba(220, 230, 240, 0.18);
+      background: var(--surface);
+      box-shadow: -24px 0 80px rgba(13, 23, 32, 0.24);
+    }
+    .detail-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+    .detail-head h2 {
+      margin: 4px 0 0;
+      color: var(--ink);
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      line-height: 1.25;
+      font-weight: 950;
+    }
+    .detail-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--line);
+      background: white;
+      scrollbar-width: none;
+    }
+    .detail-tabs::-webkit-scrollbar { display: none; }
+    .detail-tab {
+      min-height: 34px;
+      flex: 0 0 auto;
+      border: 1px solid var(--line-2);
+      border-radius: var(--radius);
+      background: white;
+      color: var(--ink-2);
+      padding: 0 11px;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+    .detail-tab[aria-selected="true"] {
+      border-color: rgba(20, 120, 95, 0.55);
+      background: var(--green-2);
+      color: #0d4f40;
+    }
+    .detail-body {
+      overflow: auto;
+      padding: 20px;
+    }
+    .detail-stack {
+      display: grid;
+      gap: 14px;
+    }
+    .detail-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      padding: 14px;
+    }
+    .detail-card h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 950;
+    }
+    .detail-card p {
+      margin: 0;
+      color: var(--ink-2);
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
     .choice-button,
     .inline-button {
       min-height: 38px;
@@ -1636,6 +1808,9 @@
       .hero-metrics { display: none; }
       .section { padding: 42px 0; scroll-margin-top: 136px; }
       .section-head { grid-template-columns: 1fr; }
+      .explore-layout { grid-template-columns: 1fr; }
+      .explore-side { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .explore-toolbar { grid-template-columns: 1fr; }
       .metric-grid,
       .feed-grid,
       .request-grid,
@@ -1657,6 +1832,7 @@
       .breakdown-item { grid-template-columns: 1fr 80px; }
       .criteria-bar { grid-column: 1 / -1; }
       .pane-head { align-items: flex-start; }
+      .detail-panel { width: 100%; }
     }
 
     @media (max-width: 540px) {
@@ -1685,6 +1861,11 @@
       .item-card.primary {
         min-height: 0;
       }
+      .explore-side { grid-template-columns: 1fr; }
+      .issue-row { grid-template-columns: 1fr; }
+      .issue-row-action { justify-self: start; text-align: left; }
+      .detail-body,
+      .detail-head { padding: 16px; }
       .breakdown-item { grid-template-columns: 1fr; }
       .ready-state { justify-self: stretch; text-align: left; }
     }
@@ -1708,12 +1889,10 @@
           <span>에린광장<small>검증 · 응답 · 이행현황</small></span>
         </a>
         <nav class="topnav" aria-label="주요 화면">
-          <a href="#square">광장</a>
-          <a href="#agenda">안건</a>
-          <a href="#requests">제안</a>
-          <a href="#factcheck">팩트체크</a>
-          <a href="#roadmap">로드맵</a>
+          <a href="#top">오늘</a>
+          <a href="#explore">탐색</a>
           <a href="#archive">보관소</a>
+          <a href="#roadmap">이행현황</a>
           <a href="#trust">지표</a>
         </nav>
         <div class="top-actions">
@@ -1733,8 +1912,8 @@
             <p class="hero-statement">안건은 흘러가지 않고, 기록으로 남습니다.</p>
             <p class="lede">마비노기 커뮤니티의 주장, 운영 답변, 로드맵 약속을 한 카드씩 확인하고 참여하는 비공식 공론장 목업입니다.</p>
             <div class="hero-actions">
-              <a class="button primary" href="#square">오늘 응답</a>
-              <a class="button ghost" href="#factcheck">팩트체크</a>
+              <a class="button primary" href="#top">오늘 응답</a>
+              <a class="button ghost" href="#explore">안건 탐색</a>
               <a class="button ghost" href="#archive">판정 보관소</a>
             </div>
           </div>
@@ -1761,71 +1940,50 @@
         </div>
       </section>
 
-      <section class="section" id="overview">
+      <section class="section" id="explore">
         <div class="wrap">
           <div class="section-head">
             <div>
-              <p class="section-kicker">DASHBOARD</p>
-              <h2>수집 현황</h2>
+              <p class="section-kicker">EXPLORE</p>
+              <h2>안건 탐색</h2>
             </div>
-          </div>
-          <div class="metric-grid" aria-label="핵심 지표">
-            <article class="metric-card"><span class="label">전체 수집</span><div class="metric" id="metric-total">-</div><div class="hint">공식 알림판 원본 행</div></article>
-            <article class="metric-card"><span class="label">번호 안건</span><div class="metric" id="metric-numbered">-</div><div class="hint">표시 가능한 항목</div></article>
-            <article class="metric-card"><span class="label">패치 제안</span><div class="metric" id="metric-requests">-</div><div class="hint">요청·답변 묶음</div></article>
-            <article class="metric-card"><span class="label">일정 확정</span><div class="metric" id="metric-dated">-</div><div class="hint">날짜가 있는 약속</div></article>
-            <article class="metric-card"><span class="label">일정 미정</span><div class="metric" id="metric-open">-</div><div class="hint">확인 대기 항목</div></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section alt" id="square">
-        <div class="wrap">
-          <div class="section-head">
-            <div>
-              <p class="section-kicker">SQUARE</p>
-              <h2>광장 참여</h2>
-            </div>
+            <button class="button primary" type="button" id="proposal-toggle" aria-expanded="false">안건 올리기</button>
           </div>
 
-          <div class="workspace-grid">
-            <aside class="rail surface-card" aria-label="참여 메뉴">
-              <button class="rail-tab" type="button" data-pane-tab="vote" aria-selected="true">
-                <span><strong>응답</strong><span>한 카드씩</span></span><em id="vote-count">0</em>
-              </button>
-              <button class="rail-tab" type="button" data-pane-tab="proposal" aria-selected="false">
-                <span><strong>안건</strong><span>직접 등록</span></span><em id="proposal-count">0</em>
-              </button>
-              <button class="rail-tab" type="button" data-pane-tab="claim" aria-selected="false">
-                <span><strong>주장</strong><span>AI 수집 후보</span></span><em id="claim-count">0</em>
-              </button>
-              <div class="rail-summary">
-                <strong id="activity-total">0</strong>
-                <span>내 참여</span>
-              </div>
-              <div class="activity-feed">
+          <div class="explore-layout">
+            <aside class="explore-side">
+              <section class="mini-card">
+                <h3>수집 현황</h3>
+                <div class="mini-stat"><span>전체 수집</span><strong id="metric-total">-</strong></div>
+                <div class="mini-stat"><span>번호 안건</span><strong id="metric-numbered">-</strong></div>
+                <div class="mini-stat"><span>패치 제안</span><strong id="metric-requests">-</strong></div>
+                <div class="mini-stat"><span>일정 확정</span><strong id="metric-dated">-</strong></div>
+                <div class="mini-stat"><span>확인 대기</span><strong id="metric-open">-</strong></div>
+              </section>
+              <section class="mini-card">
                 <h3>내 활동</h3>
-                <div class="activity-list" id="activity-feed"></div>
-              </div>
+                <div class="mini-stat"><span>응답</span><strong id="vote-count">0</strong></div>
+                <div class="mini-stat"><span>제안</span><strong id="proposal-count">0</strong></div>
+                <div class="mini-stat"><span>팩트체크 요청</span><strong id="claim-count">0</strong></div>
+                <div class="mini-stat"><span>합계</span><strong id="activity-total">0</strong></div>
+                <div class="activity-list compact" id="activity-feed"></div>
+              </section>
+              <section class="mini-card">
+                <h3>로드맵 상태</h3>
+                <div id="status-mini"></div>
+              </section>
+              <section class="mini-card">
+                <h3>자료 묶음</h3>
+                <div id="source-mini"></div>
+              </section>
             </aside>
 
-            <div class="stage surface-card">
-              <section class="pane" data-pane="vote">
+            <div class="explore-main">
+              <div class="proposal-panel surface-card" id="proposal-panel" hidden>
                 <div class="pane-head">
                   <div>
-                    <h3>응답 대기</h3>
-                    <p id="vote-caption">아직 데이터가 없습니다.</p>
-                  </div>
-                  <span class="tag green" id="vote-left">0건</span>
-                </div>
-                <div id="vote-stage"></div>
-              </section>
-
-              <section class="pane" data-pane="proposal" hidden>
-                <div class="pane-head">
-                  <div>
-                    <h3>안건 등록</h3>
-                    <p>중복 후보는 운영자 병합 큐로 들어갑니다.</p>
+                    <h3>안건 올리기</h3>
+                    <p>제안은 탐색 목록과 중복 병합 후보로 들어갑니다.</p>
                   </div>
                   <span class="tag cyan">작성</span>
                 </div>
@@ -1853,102 +2011,21 @@
                     <textarea id="proposal-body" placeholder="문제, 원하는 변경, 기대 효과를 적어주세요." required></textarea>
                   </label>
                   <div class="form-actions">
-                    <button class="button primary" type="submit">안건 올리기</button>
+                    <button class="button primary" type="submit">등록</button>
                   </div>
                 </form>
                 <div class="ticket-list" id="proposal-list"></div>
-              </section>
-
-              <section class="pane" data-pane="claim" hidden>
-                <div class="pane-head">
-                  <div>
-                    <h3>확인되지 않은 주장</h3>
-                    <p>중복 제거 후 공식 기록 후보와 연결됩니다.</p>
-                  </div>
-                  <span class="tag amber">AI 수집</span>
-                </div>
-                <div id="claim-ticket-list" class="ticket-list"></div>
-              </section>
-            </div>
-
-            <aside class="side-stack" aria-label="광장 상태">
-              <section class="mini-card">
-                <h3>로드맵 상태</h3>
-                <div id="status-mini"></div>
-              </section>
-              <section class="mini-card">
-                <h3>자료 묶음</h3>
-                <div id="source-mini"></div>
-              </section>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="agenda">
-        <div class="wrap">
-          <div class="section-head">
-            <div>
-              <p class="section-kicker">AGENDA</p>
-              <h2>핵심 안건</h2>
-            </div>
-          </div>
-          <div class="flow-toolbar">
-            <div class="flow-meta"><span class="tag green">랜덤 피드</span><span id="focus-count" class="flow-count">-</span></div>
-            <div class="flow-actions">
-              <button class="button" type="button" data-next="focus">다음</button>
-              <button class="button" type="button" data-toggle="focus" id="focus-toggle">더보기</button>
-            </div>
-          </div>
-          <div class="feed-grid single" id="focus-grid"></div>
-        </div>
-      </section>
-
-      <section class="section alt" id="requests">
-        <div class="wrap">
-          <div class="section-head">
-            <div>
-              <p class="section-kicker">REQUESTS</p>
-              <h2>패치 제안 후보</h2>
-            </div>
-          </div>
-          <div class="request-layout">
-            <aside class="panel light">
-              <div class="panel-head">
-                <div><h3 class="panel-title">상위 묶음</h3><span class="panel-sub" id="request-total-label">-</span></div>
               </div>
-              <div class="chart-list" id="request-category-chart"></div>
-            </aside>
-            <div>
-              <div class="flow-toolbar">
-                <div class="flow-meta"><span class="tag cyan">한 건씩</span><span id="request-count" class="flow-count">-</span></div>
-                <div class="flow-actions">
-                  <button class="button" type="button" data-next="request">다음</button>
-                  <button class="button" type="button" data-toggle="request" id="request-toggle">더보기</button>
-                </div>
-              </div>
-              <div class="request-grid single" id="request-grid"></div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <section class="section" id="factcheck">
-        <div class="wrap">
-          <div class="section-head">
-            <div>
-              <p class="section-kicker">FACT CHECK</p>
-              <h2>팩트체크 큐</h2>
+              <div class="explore-toolbar surface-card">
+                <label class="screen-reader" for="explore-search">안건 검색</label>
+                <input id="explore-search" class="searchbox" type="search" placeholder="브리 레흐, 수리비, 전투 분석기, 세공..." />
+                <div class="filter-group" id="explore-filters" aria-label="안건 유형 필터"></div>
+              </div>
+              <div class="flow-meta explore-count"><span class="tag green">단일 안건 목록</span><span id="explore-count" class="flow-count">-</span></div>
+              <div class="issue-list" id="explore-list"></div>
             </div>
           </div>
-          <div class="fact-toolbar">
-            <div class="flow-meta"><span class="tag amber">미확인 주장</span><span id="fact-count" class="flow-count">-</span></div>
-            <div class="flow-actions">
-              <button class="button" type="button" data-next="fact">다음</button>
-              <button class="button primary" type="button" data-toggle="fact" id="fact-toggle">더보기</button>
-            </div>
-          </div>
-          <div class="fact-grid single" id="fact-grid"></div>
         </div>
       </section>
 
@@ -2088,6 +2165,21 @@
     </footer>
   </div>
 
+  <div class="detail-modal" id="issue-detail" hidden>
+    <div class="detail-backdrop" data-detail-close></div>
+    <section class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <div class="detail-head">
+        <div>
+          <p class="section-kicker" id="detail-kicker">ISSUE</p>
+          <h2 id="detail-title">안건 상세</h2>
+        </div>
+        <button class="icon-button" type="button" aria-label="닫기" data-detail-close>×</button>
+      </div>
+      <div class="detail-tabs" id="detail-tabs" aria-label="안건 상세 탭"></div>
+      <div class="detail-body" id="detail-body"></div>
+    </section>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="auth-modal" id="auth-modal" hidden>
@@ -2170,11 +2262,24 @@
       ["claim", "미확인 주장"],
       ["promise", "운영 약속"]
     ];
+    const detailTabs = [
+      ["source", "원문"],
+      ["answer", "답변"],
+      ["evidence", "증거"],
+      ["verdict", "판정"],
+      ["roadmap", "이행"],
+      ["reaction", "반응"]
+    ];
 
     const state = {
       data: null,
       filter: "all",
       issueFilter: "all",
+      exploreFilter: "all",
+      exploreQuery: "",
+      detailKey: null,
+      detailTab: "source",
+      proposalOpen: false,
       query: "",
       roadmapLimit: 22,
       activePane: "vote",
@@ -2371,7 +2476,7 @@
         return true;
       });
     }
-    function issueCandidates() {
+    function allIssueCandidates() {
       const claimItems = claimCandidates().map((item) => ({
         ...item,
         type: "claim",
@@ -2380,12 +2485,25 @@
         answerFull: item.row ? item.row.content : item.angle,
         source: item.origin
       }));
-      const items = [...pollCandidates(), ...claimItems];
-      return state.issueFilter === "all" ? items : items.filter((item) => item.type === state.issueFilter);
+      return [...pollCandidates(), ...claimItems];
+    }
+    function issueCandidates(filter = state.issueFilter) {
+      const items = allIssueCandidates();
+      return filter === "all" ? items : items.filter((item) => item.type === filter);
     }
     function activeIssueCandidates() {
       const candidates = issueCandidates();
       return state.authUser ? candidates.filter((item) => !state.votes[item.key]) : candidates;
+    }
+    function exploreCandidates() {
+      const query = normalize(state.exploreQuery).toLowerCase();
+      return issueCandidates(state.exploreFilter).filter((item) => {
+        if (!query) return true;
+        return normalize(`${item.titleFull} ${item.answerFull} ${item.source}`).toLowerCase().includes(query);
+      });
+    }
+    function findIssueByKey(key) {
+      return allIssueCandidates().find((item) => item.key === key);
     }
     function requestCandidates() {
       const seen = new Set();
@@ -2479,7 +2597,7 @@
           </div>
           <div class="card-actions">
             <button class="inline-button" type="button" data-next="poll">다음 안건</button>
-            <a class="inline-button" href="#archive">증거 보기</a>
+            <button class="inline-button" type="button" data-open-issue="${escapeHtml(item.key)}" data-tab="evidence">증거 보기</button>
           </div>
         </article>
       `;
@@ -2576,6 +2694,78 @@
           </div>
         </article>
       `;
+    }
+    function issueRowCard(item) {
+      const row = item.row;
+      const def = row ? statusDefs[classifyStatus(row)] ?? statusDefs.other : statusDefs.open;
+      const selected = state.votes[item.key];
+      return `
+        <button class="issue-row" type="button" data-open-issue="${escapeHtml(item.key)}">
+          <span class="issue-row-main">
+            <span class="poll-meta">
+              <span class="tag cyan">${escapeHtml(item.mode.category)}</span>
+              <span class="tag ${def.color}">${escapeHtml(def.label)}</span>
+              ${row ? `<span>#${escapeHtml(row.no)}</span>` : `<span>AI 수집 후보</span>`}
+              ${selected ? `<span>내 응답: ${escapeHtml(selected)}</span>` : ""}
+            </span>
+            <strong class="issue-row-title">${escapeHtml(truncate(item.titleFull, 120))}</strong>
+            <span class="issue-row-copy">${escapeHtml(truncate(item.answerFull, 130))}</span>
+          </span>
+          <span class="issue-row-action">상세 보기</span>
+        </button>
+      `;
+    }
+    function archiveForIssue(item) {
+      if (!item.row) return null;
+      return archiveItems
+        .map((archive) => ({ ...archive, row: findEvidenceById(archive.id, archive.sourceTab) }))
+        .find((archive) => archive.row && item.row && archive.id === normalize(item.row.no) && rowSource(archive.row) === rowSource(item.row));
+    }
+    function renderDetailBody(item) {
+      const row = item.row;
+      const archive = archiveForIssue(item);
+      const status = row ? normalize(row.status) || "-" : "수집 대기";
+      const source = row ? rowSource(row) : item.source;
+      const tab = state.detailTab;
+      if (tab === "answer") {
+        return `<div class="detail-stack"><section class="detail-card"><h3>${escapeHtml(item.mode.answerLabel)}</h3><p>${escapeHtml(item.answerFull || "답변 데이터가 없습니다.")}</p></section></div>`;
+      }
+      if (tab === "evidence") {
+        return `<div class="detail-stack"><section class="detail-card"><h3>근거 후보</h3><p>${escapeHtml(row ? row.content : item.answerFull)}</p></section><section class="detail-card"><h3>출처</h3><p>${escapeHtml(source)}${row ? ` · #${escapeHtml(row.no)} · ${escapeHtml(row.broadcast_date || "-")}` : ""}</p></section></div>`;
+      }
+      if (tab === "verdict") {
+        return archive
+          ? `<div class="detail-stack"><section class="detail-card"><h3>${escapeHtml(archive.grade)} · ${escapeHtml(archive.verdict)}</h3><p>${escapeHtml(archive.record)}</p></section></div>`
+          : `<div class="detail-stack"><section class="detail-card"><h3>판정 대기</h3><p>아직 보관소에 확정 판정으로 연결된 기록이 없습니다.</p></section></div>`;
+      }
+      if (tab === "roadmap") {
+        return `<div class="detail-stack"><section class="detail-card"><h3>현재 상태</h3><p>${escapeHtml(status)}</p></section><section class="detail-card"><h3>이행 메모</h3><p>${escapeHtml(row ? row.schedule || row.content : "주장 후보는 근거 연결 후 이행 상태를 계산합니다.")}</p></section></div>`;
+      }
+      if (tab === "reaction") {
+        return `<div class="detail-stack"><section class="detail-card"><h3>${escapeHtml(item.mode.question)}</h3><div class="choice-row">${choiceButtons(item.key, item.mode.labels, item.mode.action)}</div></section></div>`;
+      }
+      return `<div class="detail-stack"><section class="detail-card"><h3>안건</h3><p>${escapeHtml(item.titleFull)}</p></section><section class="detail-card"><h3>출처</h3><p>${escapeHtml(source)}${row ? ` · #${escapeHtml(row.no)} · 상태 ${escapeHtml(status)}` : ""}</p></section></div>`;
+    }
+    function openIssueDetail(key, tab = "source") {
+      const item = findIssueByKey(key);
+      if (!item) return;
+      state.detailKey = key;
+      state.detailTab = tab;
+      $("detail-kicker").textContent = item.mode.category.toUpperCase();
+      $("detail-title").textContent = truncate(item.titleFull, 86);
+      $("detail-tabs").innerHTML = detailTabs.map(([tabKey, label]) => `
+        <button class="detail-tab" type="button" data-detail-tab="${tabKey}" aria-selected="${state.detailTab === tabKey}">
+          ${escapeHtml(label)}
+        </button>
+      `).join("");
+      $("detail-body").innerHTML = renderDetailBody(item);
+      $("issue-detail").hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+    function closeIssueDetail() {
+      state.detailKey = null;
+      $("issue-detail").hidden = true;
+      document.body.style.overflow = "";
     }
 
     function renderAuth() {
@@ -2682,8 +2872,8 @@
       saveEngagement();
       renderHeroVote();
       renderVotePane();
-      renderRequests();
-      renderFacts();
+      renderExplore();
+      if (state.detailKey === key) openIssueDetail(key, state.detailTab);
       updateParticipation();
       pushActivity(activityTitleFor(action, choice), `${choice} · ${title}`);
       showToast(`${choice} 선택을 저장했습니다.`);
@@ -2693,9 +2883,10 @@
       state.votes[key] = state.votes[key] || "검증 요청";
       if (key === state.currentFactKey) state.currentFactKey = null;
       saveEngagement();
-      renderFacts();
       renderHeroVote();
       renderVotePane();
+      renderExplore();
+      if (state.detailKey === key) openIssueDetail(key, state.detailTab);
       updateParticipation();
       pushActivity("팩트체크 요청", title);
       showToast("팩트체크 요청으로 표시했습니다.");
@@ -2782,9 +2973,22 @@
       const candidates = issueCandidates();
       const pool = activeIssueCandidates();
       const item = pickRandom(pool, state.currentPollKey, "currentPollKey");
-      $("vote-left").textContent = item ? `${fmt.format(pool.length)}건` : "완료";
-      $("vote-caption").textContent = state.authUser ? `${fmt.format(Object.keys(state.votes).length)}건 응답` : `${fmt.format(candidates.length)}건 공개 안건`;
-      $("vote-stage").innerHTML = item ? pollCard(item) : `<div class="ticket"><strong>응답할 카드가 없습니다</strong><span>모든 후보에 응답했습니다.</span></div>`;
+      if ($("vote-left")) $("vote-left").textContent = item ? `${fmt.format(pool.length)}건` : "완료";
+      if ($("vote-caption")) $("vote-caption").textContent = state.authUser ? `${fmt.format(Object.keys(state.votes).length)}건 응답` : `${fmt.format(candidates.length)}건 공개 안건`;
+      if ($("vote-stage")) $("vote-stage").innerHTML = item ? pollCard(item) : `<div class="ticket"><strong>응답할 카드가 없습니다</strong><span>모든 후보에 응답했습니다.</span></div>`;
+    }
+    function renderExplore() {
+      const items = exploreCandidates();
+      $("explore-filters").innerHTML = issueFilters.map(([key, label]) => `
+        <button class="filter-button" type="button" data-explore-filter="${key}" aria-pressed="${state.exploreFilter === key}">
+          ${escapeHtml(label)}
+        </button>
+      `).join("");
+      $("explore-count").textContent = `${fmt.format(items.length)}건`;
+      $("explore-list").innerHTML = items.length ? items.slice(0, 80).map(issueRowCard).join("") : `<div class="ticket"><strong>검색 결과가 없습니다</strong><span>다른 키워드나 유형을 선택하세요.</span></div>`;
+      $("proposal-panel").hidden = !state.proposalOpen;
+      $("proposal-toggle").setAttribute("aria-expanded", String(state.proposalOpen));
+      $("proposal-toggle").textContent = state.proposalOpen ? "작성 닫기" : "안건 올리기";
     }
     function renderFocus() {
       const rows = focusIds.map(findConnectById).filter(Boolean);
@@ -2896,9 +3100,7 @@
       renderIssueFilters();
       renderHeroVote();
       renderVotePane();
-      renderFocus();
-      renderRequests();
-      renderFacts();
+      renderExplore();
       renderArchive();
       renderStatusFilters();
       renderStatusChart();
@@ -2923,6 +3125,24 @@
         if (loginOpen) return openAuth("start");
         const authClose = event.target.closest("[data-auth-close]");
         if (authClose) return closeAuth();
+        const detailClose = event.target.closest("[data-detail-close]");
+        if (detailClose) return closeIssueDetail();
+        const detailTab = event.target.closest("[data-detail-tab]");
+        if (detailTab && state.detailKey) {
+          openIssueDetail(state.detailKey, detailTab.dataset.detailTab);
+          return;
+        }
+        const openIssue = event.target.closest("[data-open-issue]");
+        if (openIssue) {
+          openIssueDetail(openIssue.dataset.openIssue, openIssue.dataset.tab || "source");
+          return;
+        }
+        const proposalToggle = event.target.closest("#proposal-toggle");
+        if (proposalToggle) {
+          state.proposalOpen = !state.proposalOpen;
+          renderExplore();
+          return;
+        }
         const profileToggle = event.target.closest("#profile-toggle");
         if (profileToggle) {
           const menu = $("profile-menu");
@@ -3010,6 +3230,12 @@
           renderVotePane();
           return;
         }
+        const exploreFilter = event.target.closest("[data-explore-filter]");
+        if (exploreFilter) {
+          state.exploreFilter = exploreFilter.dataset.exploreFilter;
+          renderExplore();
+          return;
+        }
         const toggle = event.target.closest("[data-toggle]");
         if (toggle) {
           const flow = toggle.dataset.toggle;
@@ -3030,6 +3256,10 @@
 
       document.querySelectorAll("[data-pane-tab]").forEach((button) => {
         button.addEventListener("click", () => setPane(button.dataset.paneTab));
+      });
+      $("explore-search").addEventListener("input", (event) => {
+        state.exploreQuery = event.target.value;
+        renderExplore();
       });
       $("google-auth-start").addEventListener("click", () => {
         $("auth-google-email").textContent = "millesian.google@example.com";
@@ -3064,6 +3294,7 @@
         });
         event.currentTarget.reset();
         renderProposalList();
+        renderExplore();
         updateParticipation();
         pushActivity("안건 등록", title);
         showToast("안건을 올렸습니다.");
