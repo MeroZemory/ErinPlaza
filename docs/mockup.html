@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="에린광장. 마비노기 커뮤니티 안건을 검증, 응답, 로드맵 이행 현황으로 정리하는 비공식 공론장 목업." />
-  <title>에린광장 - 마비노기 공론장 목업</title>
+  <meta name="description" content="에린광장. 마비노기 커뮤니티 안건을 검증, 응답, 로드맵 이행 현황으로 정리하는 비공식 공론장." />
+  <title>에린광장 - 마비노기 공론장</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1720'/%3E%3Cpath d='M16 16h32v8H25v6h20v8H25v10h24v8H16V16z' fill='%2348c79a'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -309,7 +309,7 @@
     }
     .hero-layout {
       display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(420px, 0.82fr);
+      grid-template-columns: minmax(0, 0.86fr) minmax(520px, 1fr);
       gap: clamp(28px, 5vw, 66px);
       align-items: center;
     }
@@ -361,6 +361,31 @@
       color: rgba(242, 247, 251, 0.75);
       font-size: clamp(1rem, 1.25vw, 1.18rem);
       line-height: 1.62;
+    }
+    .hero-brief {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 18px;
+      max-width: 620px;
+    }
+    .hero-brief span {
+      min-height: 54px;
+      display: grid;
+      align-content: center;
+      gap: 2px;
+      border: 1px solid rgba(220, 230, 240, 0.14);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.045);
+      color: rgba(242, 247, 251, 0.78);
+      padding: 9px 10px;
+      font-size: 0.8rem;
+      font-weight: 820;
+    }
+    .hero-brief strong {
+      color: white;
+      font-size: 0.92rem;
+      font-weight: 950;
     }
     .hero-actions {
       display: flex;
@@ -901,26 +926,33 @@
     .explore-count { justify-content: space-between; }
     .issue-list {
       display: grid;
-      gap: 10px;
+      gap: 0;
+      border: 1px solid rgba(183, 199, 211, 0.72);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 18px 44px rgba(13, 23, 32, 0.08);
     }
     .issue-row {
       width: 100%;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 14px;
+      grid-template-columns: minmax(178px, 0.24fr) minmax(0, 1fr) minmax(94px, 0.14fr);
+      gap: 12px;
       align-items: center;
-      border: 1px solid rgba(183, 199, 211, 0.72);
-      border-radius: var(--radius);
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
       background: white;
-      padding: 14px 15px;
+      padding: 11px 15px;
       text-align: left;
-      box-shadow: 0 10px 28px rgba(13, 23, 32, 0.06);
+      box-shadow: none;
     }
+    .issue-row:last-child { border-bottom: 0; }
     .issue-row:hover,
     .issue-row:focus-visible {
       border-color: rgba(20, 120, 95, 0.52);
       outline: none;
-      box-shadow: 0 18px 42px rgba(13, 23, 32, 0.10);
+      background: #f8fbfa;
     }
     .issue-row-main {
       display: grid;
@@ -933,12 +965,40 @@
       font-size: 1rem;
       line-height: 1.42;
       font-weight: 950;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .issue-row-copy {
       margin: 0;
       color: var(--ink-2);
       font-size: 0.88rem;
       line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .issue-row-meta {
+      display: grid;
+      gap: 5px;
+      align-content: center;
+      min-width: 0;
+    }
+    .issue-row .poll-meta { gap: 4px; }
+    .issue-row .tag {
+      min-height: 22px;
+      border-radius: 6px;
+      padding: 0 6px;
+      font-size: 0.7rem;
+    }
+    .issue-row-status {
+      display: grid;
+      gap: 4px;
+      color: var(--ink-3);
+      font-size: 0.78rem;
+      font-weight: 850;
     }
     .issue-row-action {
       min-width: 74px;
@@ -1017,6 +1077,33 @@
     .detail-body {
       overflow: auto;
       padding: 20px;
+    }
+    .detail-summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .detail-summary-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      padding: 11px;
+    }
+    .detail-summary-item span {
+      display: block;
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 900;
+    }
+    .detail-summary-item strong {
+      display: block;
+      margin-top: 5px;
+      color: var(--ink);
+      font-size: 0.94rem;
+      line-height: 1.35;
+      font-weight: 950;
     }
     .detail-stack {
       display: grid;
@@ -1805,6 +1892,7 @@
       .top-actions { grid-column: 2; grid-row: 1; }
       .hero { min-height: auto; padding: 36px 0 28px; }
       h1 { font-size: clamp(3.6rem, 17vw, 5.7rem); }
+      .hero-brief { grid-template-columns: 1fr; }
       .hero-metrics { display: none; }
       .section { padding: 42px 0; scroll-margin-top: 136px; }
       .section-head { grid-template-columns: 1fr; }
@@ -1823,6 +1911,7 @@
       }
       .toolbar { grid-template-columns: 1fr; }
       .filter-group { flex-wrap: wrap; overflow: visible; }
+      .issue-filter { flex-wrap: wrap; overflow: visible; }
       .filter-button {
         background: white;
         color: var(--ink-2);
@@ -1833,6 +1922,7 @@
       .criteria-bar { grid-column: 1 / -1; }
       .pane-head { align-items: flex-start; }
       .detail-panel { width: 100%; }
+      .detail-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 540px) {
@@ -1862,8 +1952,34 @@
         min-height: 0;
       }
       .explore-side { grid-template-columns: 1fr; }
-      .issue-row { grid-template-columns: 1fr; }
-      .issue-row-action { justify-self: start; text-align: left; }
+      .issue-row {
+        grid-template-columns: 1fr;
+        gap: 7px;
+        padding: 11px 14px;
+      }
+      .issue-row-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .issue-row-status {
+        display: flex;
+        flex: 0 0 auto;
+      }
+      .issue-row-status span + span { display: none; }
+      .issue-row-main { gap: 5px; }
+      .issue-row-title {
+        font-size: 0.98rem;
+        line-height: 1.36;
+      }
+      .issue-row-copy {
+        font-size: 0.82rem;
+        line-height: 1.42;
+        -webkit-line-clamp: 1;
+      }
+      .issue-row-action { display: none; }
+      .detail-summary { grid-template-columns: 1fr; }
       .detail-body,
       .detail-head { padding: 16px; }
       .breakdown-item { grid-template-columns: 1fr; }
@@ -1910,7 +2026,12 @@
             <p class="eyebrow">MABINOGI COMMUNITY LEDGER</p>
             <h1>에린광장</h1>
             <p class="hero-statement">안건은 흘러가지 않고, 기록으로 남습니다.</p>
-            <p class="lede">마비노기 커뮤니티의 주장, 운영 답변, 로드맵 약속을 한 카드씩 확인하고 참여하는 비공식 공론장 목업입니다.</p>
+            <p class="lede">오늘 볼 안건을 한 장씩 확인하고, 답변 만족도와 검증 필요성을 바로 남기세요.</p>
+            <div class="hero-brief" aria-label="오늘의 흐름">
+              <span><strong>1. 안건 확인</strong>원문과 답변을 분리해서 보기</span>
+              <span><strong>2. 반응 저장</strong>로그인 후 미응답만 이어보기</span>
+              <span><strong>3. 증거 연결</strong>판정과 이행 상태까지 확인</span>
+            </div>
             <div class="hero-actions">
               <a class="button primary" href="#top">오늘 응답</a>
               <a class="button ghost" href="#explore">안건 탐색</a>
@@ -2097,7 +2218,7 @@
             <article class="trust-card">
               <div class="trust-headline">
                 <div>
-                  <span class="label">월간 지표 목업</span>
+                  <span class="label">월간 지표</span>
                   <div class="trust-score">6.1 <small>/ 10</small></div>
                 </div>
                 <span class="tag amber">설계안</span>
@@ -2108,7 +2229,7 @@
                 <div class="score-tile"><span>패치 기대감</span><strong>6.8</strong><em>+0.5</em></div>
                 <div class="score-tile"><span>소통 명확도</span><strong>5.4</strong><em>+0.3</em></div>
               </div>
-              <svg class="trend-chart" viewBox="0 0 720 300" role="img" aria-label="운영 신뢰도, 유저 만족도, 패치 기대감, 소통 명확도 월별 추세 목업">
+              <svg class="trend-chart" viewBox="0 0 720 300" role="img" aria-label="운영 신뢰도, 유저 만족도, 패치 기대감, 소통 명확도 월별 추세">
                 <line x1="42" y1="42" x2="690" y2="42" stroke="#d7e1e8" stroke-dasharray="4 8" />
                 <line x1="42" y1="106" x2="690" y2="106" stroke="#d7e1e8" stroke-dasharray="4 8" />
                 <line x1="42" y1="170" x2="690" y2="170" stroke="#d7e1e8" stroke-dasharray="4 8" />
@@ -2147,7 +2268,7 @@
       <div class="wrap foot-grid">
         <div>
           <h2>에린광장</h2>
-          <p>마비노기 유저를 위한 비공식 공론장 목업입니다.</p>
+          <p>마비노기 유저를 위한 비공식 공론장입니다.</p>
           <p>넥슨 또는 마비노기 운영팀의 공식 서비스가 아닙니다.</p>
         </div>
         <div>
@@ -2201,14 +2322,14 @@
           <ul class="auth-benefits" id="auth-benefits">
             <li>응답, 안건, 팩트체크 요청을 내 활동에 저장합니다.</li>
             <li>실서비스에서는 Auth.js v5와 서버 세션을 사용합니다.</li>
-            <li>현재 목업은 실제 Google 인증 요청을 보내지 않습니다.</li>
+            <li>데모 환경에서는 실제 Google 인증 요청을 보내지 않습니다.</li>
           </ul>
         </div>
 
         <form class="auth-step" id="auth-step-profile" hidden>
           <div class="linked-account">
             <strong>Google 계정 확인됨</strong>
-            <span id="auth-google-email">millesian.google@example.com</span>
+            <span id="auth-google-email">Google 계정 연결됨</span>
           </div>
           <label class="field">
             <span>광장 닉네임</span>
@@ -2699,19 +2820,25 @@
       const row = item.row;
       const def = row ? statusDefs[classifyStatus(row)] ?? statusDefs.other : statusDefs.open;
       const selected = state.votes[item.key];
+      const fallback = row ? normalize(row.schedule || row.content || row.status) : "";
+      const snippet = normalize(item.answerFull) && normalize(item.answerFull) !== "-" ? item.answerFull : fallback;
       return `
         <button class="issue-row" type="button" data-open-issue="${escapeHtml(item.key)}">
-          <span class="issue-row-main">
+          <span class="issue-row-meta">
             <span class="poll-meta">
               <span class="tag cyan">${escapeHtml(item.mode.category)}</span>
               <span class="tag ${def.color}">${escapeHtml(def.label)}</span>
-              ${row ? `<span>#${escapeHtml(row.no)}</span>` : `<span>AI 수집 후보</span>`}
-              ${selected ? `<span>내 응답: ${escapeHtml(selected)}</span>` : ""}
             </span>
-            <strong class="issue-row-title">${escapeHtml(truncate(item.titleFull, 120))}</strong>
-            <span class="issue-row-copy">${escapeHtml(truncate(item.answerFull, 130))}</span>
+            <span class="issue-row-status">
+              <span>${row ? `#${escapeHtml(row.no)}` : "AI 수집 후보"}</span>
+              <span>${escapeHtml(row ? rowSource(row) : item.source)}</span>
+            </span>
           </span>
-          <span class="issue-row-action">상세 보기</span>
+          <span class="issue-row-main">
+            <strong class="issue-row-title">${escapeHtml(truncate(item.titleFull, 120))}</strong>
+            <span class="issue-row-copy">${escapeHtml(truncate(snippet, 130))}</span>
+          </span>
+          <span class="issue-row-action">${selected ? `내 응답 ${escapeHtml(selected)}` : "상세 보기"}</span>
         </button>
       `;
     }
@@ -2727,24 +2854,33 @@
       const status = row ? normalize(row.status) || "-" : "수집 대기";
       const source = row ? rowSource(row) : item.source;
       const tab = state.detailTab;
+      const selected = state.votes[item.key] || "미응답";
+      const summary = `
+        <div class="detail-summary" aria-label="안건 요약">
+          <div class="detail-summary-item"><span>유형</span><strong>${escapeHtml(item.mode.category)}</strong></div>
+          <div class="detail-summary-item"><span>상태</span><strong>${escapeHtml(status)}</strong></div>
+          <div class="detail-summary-item"><span>출처</span><strong>${escapeHtml(source)}</strong></div>
+          <div class="detail-summary-item"><span>내 반응</span><strong>${escapeHtml(selected)}</strong></div>
+        </div>
+      `;
       if (tab === "answer") {
-        return `<div class="detail-stack"><section class="detail-card"><h3>${escapeHtml(item.mode.answerLabel)}</h3><p>${escapeHtml(item.answerFull || "답변 데이터가 없습니다.")}</p></section></div>`;
+        return `${summary}<div class="detail-stack"><section class="detail-card"><h3>${escapeHtml(item.mode.answerLabel)}</h3><p>${escapeHtml(item.answerFull || "답변 데이터가 없습니다.")}</p></section></div>`;
       }
       if (tab === "evidence") {
-        return `<div class="detail-stack"><section class="detail-card"><h3>근거 후보</h3><p>${escapeHtml(row ? row.content : item.answerFull)}</p></section><section class="detail-card"><h3>출처</h3><p>${escapeHtml(source)}${row ? ` · #${escapeHtml(row.no)} · ${escapeHtml(row.broadcast_date || "-")}` : ""}</p></section></div>`;
+        return `${summary}<div class="detail-stack"><section class="detail-card"><h3>근거 후보</h3><p>${escapeHtml(row ? row.content : item.answerFull)}</p></section><section class="detail-card"><h3>출처</h3><p>${escapeHtml(source)}${row ? ` · #${escapeHtml(row.no)} · ${escapeHtml(row.broadcast_date || "-")}` : ""}</p></section></div>`;
       }
       if (tab === "verdict") {
-        return archive
+        return summary + (archive
           ? `<div class="detail-stack"><section class="detail-card"><h3>${escapeHtml(archive.grade)} · ${escapeHtml(archive.verdict)}</h3><p>${escapeHtml(archive.record)}</p></section></div>`
-          : `<div class="detail-stack"><section class="detail-card"><h3>판정 대기</h3><p>아직 보관소에 확정 판정으로 연결된 기록이 없습니다.</p></section></div>`;
+          : `<div class="detail-stack"><section class="detail-card"><h3>판정 대기</h3><p>아직 보관소에 확정 판정으로 연결된 기록이 없습니다.</p></section></div>`);
       }
       if (tab === "roadmap") {
-        return `<div class="detail-stack"><section class="detail-card"><h3>현재 상태</h3><p>${escapeHtml(status)}</p></section><section class="detail-card"><h3>이행 메모</h3><p>${escapeHtml(row ? row.schedule || row.content : "주장 후보는 근거 연결 후 이행 상태를 계산합니다.")}</p></section></div>`;
+        return `${summary}<div class="detail-stack"><section class="detail-card"><h3>현재 상태</h3><p>${escapeHtml(status)}</p></section><section class="detail-card"><h3>이행 메모</h3><p>${escapeHtml(row ? row.schedule || row.content : "주장 후보는 근거 연결 후 이행 상태를 계산합니다.")}</p></section></div>`;
       }
       if (tab === "reaction") {
-        return `<div class="detail-stack"><section class="detail-card"><h3>${escapeHtml(item.mode.question)}</h3><div class="choice-row">${choiceButtons(item.key, item.mode.labels, item.mode.action)}</div></section></div>`;
+        return `${summary}<div class="detail-stack"><section class="detail-card"><h3>${escapeHtml(item.mode.question)}</h3><div class="choice-row">${choiceButtons(item.key, item.mode.labels, item.mode.action)}</div></section></div>`;
       }
-      return `<div class="detail-stack"><section class="detail-card"><h3>안건</h3><p>${escapeHtml(item.titleFull)}</p></section><section class="detail-card"><h3>출처</h3><p>${escapeHtml(source)}${row ? ` · #${escapeHtml(row.no)} · 상태 ${escapeHtml(status)}` : ""}</p></section></div>`;
+      return `${summary}<div class="detail-stack"><section class="detail-card"><h3>안건</h3><p>${escapeHtml(item.titleFull)}</p></section><section class="detail-card"><h3>출처</h3><p>${escapeHtml(source)}${row ? ` · #${escapeHtml(row.no)} · 상태 ${escapeHtml(status)}` : ""}</p></section></div>`;
     }
     function openIssueDetail(key, tab = "source") {
       const item = findIssueByKey(key);
@@ -2833,11 +2969,11 @@
       $("auth-benefits").innerHTML = pending ? `
         <li>지금 보던 안건으로 돌아와 선택을 저장합니다.</li>
         <li>로그인 후에는 아직 응답하지 않은 안건만 보여줍니다.</li>
-        <li>현재 목업은 실제 Google 인증 요청을 보내지 않습니다.</li>
+        <li>데모 환경에서는 실제 Google 인증 요청을 보내지 않습니다.</li>
       ` : `
         <li>응답, 안건, 팩트체크 요청을 내 활동에 저장합니다.</li>
         <li>실서비스에서는 Auth.js v5와 서버 세션을 사용합니다.</li>
-        <li>현재 목업은 실제 Google 인증 요청을 보내지 않습니다.</li>
+        <li>데모 환경에서는 실제 Google 인증 요청을 보내지 않습니다.</li>
       `;
     }
     function openAuth(step = "start") {
@@ -3262,7 +3398,7 @@
         renderExplore();
       });
       $("google-auth-start").addEventListener("click", () => {
-        $("auth-google-email").textContent = "millesian.google@example.com";
+        $("auth-google-email").textContent = "Google 계정 연결됨";
         setAuthStep("profile");
         requestAnimationFrame(() => $("auth-nickname").focus());
       });
