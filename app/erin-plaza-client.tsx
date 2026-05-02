@@ -321,7 +321,7 @@ export default function ErinPlazaClient({
   const [filter, setFilter] = useState<IssueType | "all">("all");
   const [exploreFilter, setExploreFilter] = useState<IssueType | "all">("all");
   const [query, setQuery] = useState("");
-  const [exploreLimit, setExploreLimit] = useState(18);
+  const [exploreKey, setExploreKey] = useState<string | null>(null);
   const [currentKey, setCurrentKey] = useState<string | null>(null);
   const [selectedIssueKey, setSelectedIssueKey] = useState<string | null>(null);
   const [detailTab, setDetailTab] = useState<DetailTab>("source");
@@ -364,15 +364,21 @@ export default function ErinPlazaClient({
       return `${issue.titleFull} ${issue.answerFull} ${issue.source}`.toLowerCase().includes(needle);
     });
   }, [exploreFilter, issues, query]);
-  const visibleExploreIssues = exploreIssues.slice(0, exploreLimit);
+  const exploreIssue = exploreIssues.find((issue) => issue.key === exploreKey) ?? exploreIssues[0] ?? null;
 
   useEffect(() => {
     if (!currentKey && visibleIssues.length) setCurrentKey(nextIssue(visibleIssues, null));
   }, [currentKey, visibleIssues]);
 
   useEffect(() => {
-    setExploreLimit(18);
-  }, [exploreFilter, query]);
+    if (!exploreIssues.length) {
+      if (exploreKey) setExploreKey(null);
+      return;
+    }
+    if (!exploreKey || !exploreIssues.some((issue) => issue.key === exploreKey)) {
+      setExploreKey(nextIssue(exploreIssues, null));
+    }
+  }, [exploreIssues, exploreKey]);
 
   useEffect(() => {
     setProfile(initialProfile);
@@ -547,7 +553,7 @@ export default function ErinPlazaClient({
                 <h2>{profile ? "내가 아직 보지 않은 안건" : "오늘의 공개 안건"}</h2>
               </div>
               <button className="button secondary" type="button" onClick={() => currentIssue && setCurrentKey(nextIssue(visibleIssues, currentIssue.key))}>
-                랜덤 다음
+                스킵
               </button>
             </div>
             <div className="issue-filter" aria-label="안건 유형">
@@ -635,46 +641,38 @@ export default function ErinPlazaClient({
             </div>
           </div>
           <div className="issue-count">
-            <span>검색 결과</span>
+            <span>큐 후보</span>
             <strong>{fmt.format(exploreIssues.length)} / {fmt.format(numberedCount)}</strong>
           </div>
           {localProposals.length ? (
-            <div className="local-proposals" aria-label="내가 올린 목업 안건">
-              {localProposals.slice(0, 3).map((proposal) => (
-                <article key={proposal.id}>
-                  <span>{proposal.category}</span>
-                  <strong>{proposal.title}</strong>
-                  <p>{proposal.body}</p>
-                </article>
-              ))}
+            <div className="proposal-note" aria-label="내가 올린 목업 안건">
+              <strong>내가 올린 안건 {fmt.format(localProposals.length)}건</strong>
+              <span>탐색 화면에는 한 번에 하나의 안건만 표시됩니다.</span>
             </div>
           ) : null}
-          <div className="issue-list">
-            {visibleExploreIssues.map((issue) => (
-              <button key={issue.key} className="issue-row" type="button" onClick={() => {
-                setSelectedIssueKey(issue.key);
-                setDetailTab("source");
-              }}>
-                <span className="row-meta">
-                  <span className={`tag ${statusDefs[classifyStatus(issue.row)].color}`}>{issue.category}</span>
-                  <small>{issue.row ? `${issue.source} #${issue.row.no}` : "AI 수집 후보"}</small>
-                </span>
-                <span className="row-main">
-                  <strong>{truncate(issue.titleFull, 130)}</strong>
-                  <small>{truncate(issue.answerFull, 150)}</small>
-                </span>
-                <span className="row-action">{votes[issue.key] ? votes[issue.key] : "열기"}</span>
-              </button>
-            ))}
+          <div className="single-issue-shell">
+            <div className="single-issue-card">
+              {exploreIssue ? (
+                <PollCard
+                  issue={exploreIssue}
+                  votes={votes}
+                  onVote={requestVote}
+                  onNext={() => setExploreKey(nextIssue(exploreIssues, exploreIssue.key))}
+                  onEvidence={() => {
+                    setSelectedIssueKey(exploreIssue.key);
+                    setDetailTab("source");
+                  }}
+                />
+              ) : (
+                <EmptyCard signedIn={Boolean(profile)} />
+              )}
+            </div>
+            <aside className="single-issue-rule">
+              <span>현재 규칙</span>
+              <strong>한 번에 한 안건</strong>
+              <p>검색과 필터는 큐를 좁히는 용도입니다. 화면에는 하나의 안건만 표시하고, 투표하거나 스킵하면 다음 후보로 넘어갑니다.</p>
+            </aside>
           </div>
-          {visibleExploreIssues.length < exploreIssues.length ? (
-            <div className="load-more-row">
-              <button className="button secondary" type="button" onClick={() => setExploreLimit((value) => value + 18)}>
-                더 보기
-                <span>{fmt.format(visibleExploreIssues.length)} / {fmt.format(exploreIssues.length)}</span>
-              </button>
-            </div>
-          ) : null}
         </section>
 
         <section className="section archive" id="archive">
@@ -995,7 +993,7 @@ function PollCard({
       </div>
       <div className="card-actions">
         <button type="button" onClick={onNext}>
-          다음 안건
+          스킵
         </button>
         <button type="button" onClick={onEvidence}>
           증거 보기
