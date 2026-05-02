@@ -2492,14 +2492,10 @@
 
     const satisfactionLabels = ["만족", "보통", "불만족"];
     const proposalLabels = ["올리기", "다듬기", "낮은 관심"];
-    const claimLabels = ["우선 확인", "지켜보기", "낮은 관심"];
-    const trackingLabels = ["우선 확인", "나중에 보기", "낮은 우선"];
     const issueFilters = [
       ["all", "전체"],
       ["answer", "운영 답변"],
-      ["proposal", "패치 제안"],
-      ["claim", "확인 필요"],
-      ["promise", "운영 약속"]
+      ["proposal", "패치 제안"]
     ];
     const detailTabs = [
       ["source", "원문"],
@@ -2651,8 +2647,7 @@
       if (isRequest(row)) {
         return hasOfficialAnswer(row) ? "answer" : "proposal";
       }
-      if (needsReviewRow(row)) return "claim";
-      return "promise";
+      return null;
     }
     function pollMode(row) {
       const type = issueTypeForRow(row);
@@ -2662,10 +2657,7 @@
       if (type === "proposal") {
         return { category: "패치 제안", question: "이 제안을 보고서 후보로 올릴까요?", answerLabel: "제안 내용", labels: proposalLabels, action: "응답" };
       }
-      if (type === "claim" || isUnscheduledRoadmap(row)) {
-        return { category: "확인 필요", question: "이 기록을 우선 확인할까요?", answerLabel: "수집 기록", labels: claimLabels, action: "우선순위 표시" };
-      }
-      return { category: "운영 약속", question: "이 기록을 계속 추적할까요?", answerLabel: "수집 기록", labels: trackingLabels, action: "추적" };
+      return { category: "패치 제안", question: "이 제안을 보고서 후보로 올릴까요?", answerLabel: "제안 내용", labels: proposalLabels, action: "응답" };
     }
     function hashText(value) {
       let hash = 0;
@@ -2678,20 +2670,22 @@
       return `vote-${rowSource(row)}-${rowNumber(row) || hashText(normalize(row.content || row.schedule))}`;
     }
     function pollCandidates() {
-      const rows = [...connectRows(), ...requestRows()].filter((row) => normalize(row.no) && normalize(row.content || row.schedule));
+      const rows = requestRows().filter((row) => normalize(row.no) && normalize(row.content || row.schedule));
       const seen = new Set();
-      return rows.map((row) => {
+      return rows.flatMap((row) => {
+        const type = issueTypeForRow(row);
+        if (!type) return [];
         const qa = splitOfficialAnswer(row);
         const mode = pollMode(row);
-        return {
+        return [{
           key: voteKeyForRow(row),
           row,
-          type: issueTypeForRow(row),
+          type,
           mode,
           source: rowSource(row),
           titleFull: qa.question,
           answerFull: qa.answer
-        };
+        }];
       }).filter((item) => {
         if (seen.has(item.key)) return false;
         seen.add(item.key);
@@ -2872,7 +2866,7 @@
       return `
         <article class="item-card ${primary ? "primary" : ""}">
           <div class="card-meta">
-            <span class="tag amber">확인 필요</span>
+            <span class="tag amber">후속 점검</span>
             <span class="tag ${def.color}">${row ? "수집 기록" : "수집 대기"}</span>
           </div>
           <h3>${escapeHtml(item.claim)}</h3>
@@ -2887,7 +2881,7 @@
           </div>
           <div class="inline-actions">
             <button class="choice-button" type="button" data-claim-confirm="${escapeHtml(item.key)}" aria-pressed="${confirmed}">
-              ${confirmed ? "요청됨" : "우선 확인"}
+              ${confirmed ? "표시됨" : "자세히 보기"}
             </button>
           </div>
         </article>

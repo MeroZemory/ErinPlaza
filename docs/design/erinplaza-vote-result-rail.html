@@ -481,7 +481,6 @@
         <button type="button" data-filter="all" aria-pressed="true">전체</button>
         <button type="button" data-filter="answer" aria-pressed="false">운영 답변</button>
         <button type="button" data-filter="proposal" aria-pressed="false">패치 제안</button>
-        <button type="button" data-filter="promise" aria-pressed="false">운영 약속</button>
       </div>
       <div class="card-zone">
         <article class="issue-card">
@@ -560,16 +559,14 @@
       if (source.includes("개선 희망안") || source === "간담회 현장 요청 리스트") {
         return { type: "proposal", typeLabel: "패치 제안", question: "이 제안을 보고서 후보로 올릴까요?", answerLabel: "제안 내용", labels: ["올리기", "다듬기", "낮은 관심"] };
       }
-      if (statusKind(row) === "open") {
-        return { type: "promise", typeLabel: "운영 약속", question: "이 약속을 우선 확인할까요?", answerLabel: "공식 기록", labels: ["우선 확인", "지켜보기", "낮은 우선"] };
-      }
-      return { type: "promise", typeLabel: "운영 약속", question: "이 진행 상태가 만족스럽나요?", answerLabel: "로드맵 상태", labels: ["만족", "보통", "불만족"] };
+      return null;
     }
 
     function issueFromRow(row, sourceTab) {
       const merged = { ...row, sourceTab };
       const qa = splitAnswer(merged);
       const mode = issueMode(merged);
+      if (!mode) return null;
       return {
         id: `${sourceOf(merged)}-${normalize(merged.no) || qa.subject.slice(0, 20)}`,
         source: sourceOf(merged),
@@ -699,8 +696,7 @@
         ...(tabs["추가 건의&문의 답변"] || []).map((row) => issueFromRow(row, "추가 건의&문의 답변")),
         ...(tabs["간담회 현장 요청 리스트"] || []).map((row) => issueFromRow(row, "간담회 현장 요청 리스트")),
         ...(tabs["2025년 밀레시안 개선 희망안"] || []).map((row) => issueFromRow(row, "2025년 밀레시안 개선 희망안")),
-        ...(tabs["마비노기 커넥트 약속 이행 현황"] || []).map((row) => issueFromRow(row, "마비노기 커넥트 약속 이행 현황")),
-      ].filter((issue) => normalize(issue.subject));
+      ].filter((issue) => issue && normalize(issue.subject));
       state.issues = rows;
       renderRail();
       pickNext();

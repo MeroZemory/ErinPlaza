@@ -6,7 +6,7 @@ import { completeProfile, signInWithGoogle, signOutUser } from "./actions";
 import type { PublicProfile } from "../lib/auth-store";
 import type { CommunityData, CommunityRow } from "../lib/community-data";
 
-type IssueType = "answer" | "proposal" | "review" | "promise";
+type IssueType = "answer" | "proposal";
 type DetailTab = "source" | "answer" | "evidence" | "result";
 
 type Issue = {
@@ -63,13 +63,9 @@ const issueFilters: Array<[IssueType | "all", string]> = [
   ["all", "전체"],
   ["answer", "운영 답변"],
   ["proposal", "패치 제안"],
-  ["review", "확인 필요"],
-  ["promise", "운영 약속"],
 ];
 const satisfactionLabels = ["만족", "보통", "불만족"];
 const proposalLabels = ["올리기", "다듬기", "낮은 관심"];
-const reviewLabels = ["우선 확인", "지켜보기", "낮은 관심"];
-const trackingLabels = ["우선 확인", "나중에 보기", "낮은 우선"];
 const fmt = new Intl.NumberFormat("ko-KR");
 const PENDING_VOTE_KEY = "erinplaza.pendingVote";
 const LOCAL_PROPOSALS_KEY = "erinplaza.localProposals";
@@ -191,25 +187,17 @@ function needsReview(row: CommunityRow) {
   return kind === "open" || kind === "held" || /추적중|확인 필요|검토|논의|보류|재언급/.test(`${status} ${content}`);
 }
 
-function issueTypeForRow(row: CommunityRow): IssueType {
-  if (isRequest(row)) return hasOfficialAnswer(row) ? "answer" : "proposal";
-  if (needsReview(row)) return "review";
-  return "promise";
+function issueTypeForRow(row: CommunityRow): IssueType | null {
+  if (!isRequest(row)) return null;
+  return hasOfficialAnswer(row) ? "answer" : "proposal";
 }
 
 function pollMode(row: CommunityRow) {
   const type = issueTypeForRow(row);
-  const status = normalize(row.status);
   if (type === "answer") {
     return { category: "답변 만족도", question: "이 답변이 만족스럽나요?", answerLabel: "운영진 답변", labels: satisfactionLabels };
   }
-  if (type === "proposal") {
-    return { category: "패치 제안", question: "이 제안을 보고서 후보로 올릴까요?", answerLabel: "제안 내용", labels: proposalLabels };
-  }
-  if (type === "review" || !status || status === "-" || status === "미정") {
-    return { category: "확인 필요", question: "이 기록을 우선 확인할까요?", answerLabel: "수집 기록", labels: reviewLabels };
-  }
-  return { category: "운영 약속", question: "이 기록을 계속 추적할까요?", answerLabel: "수집 기록", labels: trackingLabels };
+  return { category: "패치 제안", question: "이 제안을 보고서 후보로 올릴까요?", answerLabel: "제안 내용", labels: proposalLabels };
 }
 
 function voteKeyForRow(row: CommunityRow) {
@@ -217,20 +205,22 @@ function voteKeyForRow(row: CommunityRow) {
 }
 
 function buildIssues(data: CommunityData): Issue[] {
-  const rows = allContentRows(data);
+  const rows = requestRows(data).filter((row) => normalize(row.no) && normalize(row.content || row.schedule));
   const seen = new Set<string>();
-  const issues = rows.map((row) => {
+  const issues = rows.flatMap((row) => {
+    const type = issueTypeForRow(row);
+    if (!type) return [];
     const qa = splitOfficialAnswer(row);
     const mode = pollMode(row);
-    return {
+    return [{
       key: voteKeyForRow(row),
       row,
-      type: issueTypeForRow(row),
+      type,
       source: rowSource(row),
       titleFull: qa.question,
       answerFull: qa.answer,
       ...mode,
-    };
+    }];
   });
 
   return issues.filter((issue) => {
@@ -269,9 +259,9 @@ function archiveRecordFor(row: CommunityRow): ArchiveRecord {
       row,
     };
   }
-  if (type === "review") {
+  if (needsReview(row)) {
     return {
-      grade: "확인 필요",
+      grade: "후속 점검",
       verdict: status || statusDefs[classifyStatus(row)].label,
       tone: "wait",
       title: qa.question,
@@ -298,8 +288,8 @@ function buildArchiveRecords(data: CommunityData): ArchiveRecord[] {
   const selected = uniqueRows([
     ...rows.filter((row) => issueTypeForRow(row) === "answer").slice(0, 3),
     ...rows.filter((row) => classifyStatus(row) === "dated").slice(0, 3),
-    ...rows.filter((row) => issueTypeForRow(row) === "promise").slice(0, 2),
-    ...rows.filter((row) => issueTypeForRow(row) === "review").slice(0, 2),
+    ...rows.filter((row) => !isRequest(row) && !needsReview(row)).slice(0, 2),
+    ...rows.filter((row) => needsReview(row)).slice(0, 2),
   ]);
   return selected.slice(0, 10).map(archiveRecordFor);
 }
@@ -422,7 +412,7 @@ export default function ErinPlazaClient({
   const counts = useMemo(() => statusCounts(connect), [connect]);
   const archiveRecords = useMemo(() => buildArchiveRecords(data), [data]);
   const completionRate = statusPercent(counts.dated, connect.length);
-  const reviewIssues = useMemo(() => issues.filter((issue) => issue.type === "review"), [issues]);
+  const followUpRows = useMemo(() => allContentRows(data).filter((row) => needsReview(row)), [data]);
   const openRoadmap = useMemo(() => connect.filter((row) => classifyStatus(row) === "open").slice(0, 5), [connect]);
   const exploreIssues = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -683,18 +673,15 @@ export default function ErinPlazaClient({
             </section>
             <section className="rail-block">
               <div className="rail-head">
-                <span>확인 필요</span>
-                <strong>{reviewIssues.length}</strong>
+                <span>후속 점검</span>
+                <strong>{followUpRows.length}</strong>
               </div>
               <div className="compact-list">
-                {reviewIssues.slice(0, 4).map((issue) => (
-                  <button key={issue.key} type="button" onClick={() => {
-                    setSelectedIssueKey(issue.key);
-                    setDetailTab("evidence");
-                  }}>
-                    <span>{issue.source}</span>
-                    <strong>{truncate(issue.titleFull, 64)}</strong>
-                  </button>
+                {followUpRows.slice(0, 4).map((row) => (
+                  <article key={`${rowSource(row)}-${rowLabel(row)}-${normalize(row.content).slice(0, 18)}`}>
+                    <span>{rowSource(row)} {rowLabel(row)}</span>
+                    <strong>{truncate(row.content || row.schedule, 64)}</strong>
+                  </article>
                 ))}
               </div>
             </section>
@@ -760,14 +747,14 @@ export default function ErinPlazaClient({
             </div>
             <aside className="claim-board">
               <div className="rail-head">
-                <span>확인 필요</span>
-                <strong>{reviewIssues.length}</strong>
+                <span>후속 점검</span>
+                <strong>{followUpRows.length}</strong>
               </div>
-              {reviewIssues.slice(0, 6).map((issue) => (
-                <article key={issue.key}>
-                  <span>{issue.source}</span>
-                  <strong>{truncate(issue.titleFull, 92)}</strong>
-                  <p>{truncate(issue.answerFull, 140)}</p>
+              {followUpRows.slice(0, 6).map((row) => (
+                <article key={`${rowSource(row)}-${rowLabel(row)}-${normalize(row.content).slice(0, 18)}`}>
+                  <span>{rowSource(row)} {rowLabel(row)}</span>
+                  <strong>{truncate(row.schedule || row.content, 92)}</strong>
+                  <p>{truncate(row.content, 140)}</p>
                 </article>
               ))}
             </aside>
@@ -788,18 +775,12 @@ export default function ErinPlazaClient({
               <StatusBars counts={counts} total={connect.length} />
             </div>
             <div className="roadmap-open">
-              <h3>확인 우선 후보</h3>
+              <h3>일정 미정 기록</h3>
               {openRoadmap.map((row) => (
-                <button key={`${row.no}-${row.content}`} type="button" onClick={() => {
-                  const issue = issues.find((item) => item.row === row);
-                  if (issue) {
-                    setSelectedIssueKey(issue.key);
-                    setDetailTab("source");
-                  }
-                }}>
-                  <span>#{row.no}</span>
+                <article key={`${row.no}-${row.content}`}>
+                  <span>{rowLabel(row)}</span>
                   <strong>{truncate(row.content, 92)}</strong>
-                </button>
+                </article>
               ))}
             </div>
           </div>

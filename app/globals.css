@@ -415,7 +415,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .status-bar b { display: block; height: 100%; border-radius: inherit; background: var(--green); }
 .compact-list { display: grid; gap: 8px; }
-.compact-list button, .roadmap-open button {
+.compact-list button, .compact-list article, .roadmap-open button, .roadmap-open article {
   width: 100%;
   display: grid;
   gap: 4px;
@@ -531,7 +531,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .roadmap-score .status-bar i { background: rgba(255, 255, 255, .12); }
 .roadmap-open h3 { margin: 0 0 12px; }
 .roadmap-open { display: grid; gap: 9px; }
-.roadmap-open button { background: rgba(255, 255, 255, .06); border-color: rgba(214, 223, 218, .14); color: white; }
+.roadmap-open button, .roadmap-open article { background: rgba(255, 255, 255, .06); border-color: rgba(214, 223, 218, .14); color: white; }
 .roadmap-open span { color: rgba(245, 248, 246, .56); }
 
 .index-chart { min-height: 320px; padding: 18px; }
