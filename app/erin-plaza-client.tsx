@@ -28,6 +28,25 @@ type PendingVote = {
   title: string;
 };
 
+type LocalProposal = {
+  id: string;
+  title: string;
+  category: string;
+  body: string;
+  createdAt: string;
+};
+
+type ArchiveRecord = {
+  grade: string;
+  verdict: string;
+  tone: "true" | "partial" | "wait";
+  title: string;
+  record: string;
+  evidence: string;
+  source: string;
+  row?: CommunityRow;
+};
+
 const requestTabs = ["2025년 밀레시안 개선 희망안", "간담회 현장 요청 리스트", "추가 건의&문의 답변"];
 const issueFilters: Array<[IssueType | "all", string]> = [
   ["all", "전체"],
@@ -42,6 +61,7 @@ const claimLabels = ["검증 요청", "근거 있음", "관심 낮음"];
 const trackingLabels = ["우선 확인", "나중에 보기", "낮은 우선"];
 const fmt = new Intl.NumberFormat("ko-KR");
 const PENDING_VOTE_KEY = "erinplaza.pendingVote";
+const LOCAL_PROPOSALS_KEY = "erinplaza.localProposals";
 
 const statusDefs = {
   dated: { label: "일정 확정", color: "green" },
@@ -81,6 +101,33 @@ const factClaims = [
     term: "세공 개편",
     origin: "커뮤니티 주장",
     angle: "공식 문장이 일정 확정인지, 방향 안내인지 확인해야 합니다.",
+  },
+];
+
+const archiveSeeds = [
+  {
+    term: "라이트닝 로드",
+    grade: "1급 사실",
+    verdict: "공식 답변 확인",
+    tone: "true" as const,
+    title: "라이트닝 로드 벽 판정 오류는 공식 답변에서 수정 반영으로 기록됐다",
+    record: "공식 답변은 벽과 겹칠 때 범위 판정 오류가 있었고 8월 12일 변경점으로 수정 반영했다고 남아 있습니다.",
+  },
+  {
+    term: "정령이 깃든 캠프파이어",
+    grade: "1급 사실",
+    verdict: "공식 답변 확인",
+    tone: "true" as const,
+    title: "모닥불 정령 독점과 획득 상태 문제는 공식 답변에서 개선 적용으로 기록됐다",
+    record: "공식 답변은 독점 구조와 획득 가능 상태를 알 수 없던 문제를 인식했고 8월 5일 변경점으로 개선을 적용했다고 남아 있습니다.",
+  },
+  {
+    term: "에르그 부여/이전",
+    grade: "2급 사실",
+    verdict: "수정 약속 확인",
+    tone: "partial" as const,
+    title: "에르그 부여/이전 시 전용화 일시 해제 유지 수정은 공식 답변에 남아 있다",
+    record: "공식 답변은 전용화 일시 해제 상태가 유지되도록 수정하겠다고 답변했습니다. 실제 적용 여부는 후속 패치 근거가 더 필요합니다.",
   },
 ];
 
@@ -212,6 +259,24 @@ function buildIssues(data: CommunityData): Issue[] {
   });
 }
 
+function buildArchiveRecords(data: CommunityData): ArchiveRecord[] {
+  const rows = Object.values(data.tabs).flat();
+  return archiveSeeds.map((seed) => {
+    const row = rows.find((item) => normalize(item.content).includes(seed.term) || normalize(item.schedule).includes(seed.term));
+    return {
+      ...seed,
+      row,
+      evidence: row ? normalize(row.content) : "현재 수집 데이터에서 대응 행을 찾지 못했습니다.",
+      source: row ? `${rowSource(row)}${normalize(row.no) ? ` #${row.no}` : ""}` : "수집 대기",
+    };
+  });
+}
+
+function statusPercent(value: number, total: number) {
+  if (!total) return 0;
+  return Math.round((value / total) * 100);
+}
+
 function nextIssue(items: Issue[], currentKey: string | null) {
   const pool = items.filter((item) => item.key !== currentKey);
   const source = pool.length ? pool : items;
@@ -220,6 +285,7 @@ function nextIssue(items: Issue[], currentKey: string | null) {
 
 function useStoredVotes() {
   const [votes, setVotes] = useState<Record<string, string>>({});
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     try {
@@ -227,11 +293,13 @@ function useStoredVotes() {
     } catch {
       setVotes({});
     }
+    setReady(true);
   }, []);
 
   useEffect(() => {
+    if (!ready) return;
     localStorage.setItem("erinplaza.votes", JSON.stringify(votes));
-  }, [votes]);
+  }, [ready, votes]);
 
   return [votes, setVotes] as const;
 }
@@ -253,6 +321,7 @@ export default function ErinPlazaClient({
   const [filter, setFilter] = useState<IssueType | "all">("all");
   const [exploreFilter, setExploreFilter] = useState<IssueType | "all">("all");
   const [query, setQuery] = useState("");
+  const [exploreLimit, setExploreLimit] = useState(18);
   const [currentKey, setCurrentKey] = useState<string | null>(null);
   const [selectedIssueKey, setSelectedIssueKey] = useState<string | null>(null);
   const [detailTab, setDetailTab] = useState<DetailTab>("source");
@@ -262,6 +331,13 @@ export default function ErinPlazaClient({
   const [world, setWorld] = useState("류트");
   const [rulesAccepted, setRulesAccepted] = useState(false);
   const [authMessage, setAuthMessage] = useState("");
+  const [proposalOpen, setProposalOpen] = useState(false);
+  const [proposalTitle, setProposalTitle] = useState("");
+  const [proposalCategory, setProposalCategory] = useState("시스템");
+  const [proposalBody, setProposalBody] = useState("");
+  const [proposalMessage, setProposalMessage] = useState("");
+  const [localProposals, setLocalProposals] = useState<LocalProposal[]>([]);
+  const [proposalsReady, setProposalsReady] = useState(false);
   const [votes, setVotes] = useStoredVotes();
   const [isPending, startTransition] = useTransition();
 
@@ -275,6 +351,11 @@ export default function ErinPlazaClient({
   const connect = useMemo(() => connectRows(data), [data]);
   const requests = useMemo(() => requestRows(data), [data]);
   const counts = useMemo(() => statusCounts(connect), [connect]);
+  const archiveRecords = useMemo(() => buildArchiveRecords(data), [data]);
+  const numberedCount = useMemo(() => Object.values(data.tabs).flat().filter((row) => normalize(row.no)).length, [data]);
+  const completionRate = statusPercent(counts.dated, connect.length);
+  const claimIssues = useMemo(() => issues.filter((issue) => issue.type === "claim").slice(0, 4), [issues]);
+  const openRoadmap = useMemo(() => connect.filter((row) => classifyStatus(row) === "open").slice(0, 5), [connect]);
   const exploreIssues = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return issues.filter((issue) => {
@@ -283,10 +364,15 @@ export default function ErinPlazaClient({
       return `${issue.titleFull} ${issue.answerFull} ${issue.source}`.toLowerCase().includes(needle);
     });
   }, [exploreFilter, issues, query]);
+  const visibleExploreIssues = exploreIssues.slice(0, exploreLimit);
 
   useEffect(() => {
     if (!currentKey && visibleIssues.length) setCurrentKey(nextIssue(visibleIssues, null));
   }, [currentKey, visibleIssues]);
+
+  useEffect(() => {
+    setExploreLimit(18);
+  }, [exploreFilter, query]);
 
   useEffect(() => {
     setProfile(initialProfile);
@@ -304,6 +390,20 @@ export default function ErinPlazaClient({
       localStorage.removeItem(PENDING_VOTE_KEY);
     }
   }, []);
+
+  useEffect(() => {
+    try {
+      setLocalProposals(JSON.parse(localStorage.getItem(LOCAL_PROPOSALS_KEY) || "[]") as LocalProposal[]);
+    } catch {
+      setLocalProposals([]);
+    }
+    setProposalsReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!proposalsReady) return;
+    localStorage.setItem(LOCAL_PROPOSALS_KEY, JSON.stringify(localProposals));
+  }, [localProposals, proposalsReady]);
 
   useEffect(() => {
     if (!profile || !pendingVote) return;
@@ -327,6 +427,52 @@ export default function ErinPlazaClient({
       return;
     }
     applyVote(issue.key, choice);
+  }
+
+  function clearPendingVote() {
+    localStorage.removeItem(PENDING_VOTE_KEY);
+    setPendingVote(null);
+  }
+
+  function closeAuthDialog() {
+    if (authStep === "start" && pendingVote) clearPendingVote();
+    setAuthStep("closed");
+  }
+
+  function openProposalComposer() {
+    if (!profile) {
+      setAuthStep("start");
+      return;
+    }
+    setProposalMessage("");
+    setProposalOpen(true);
+  }
+
+  function submitProposal() {
+    const title = proposalTitle.trim();
+    const body = proposalBody.trim();
+    if (title.length < 6) {
+      setProposalMessage("제목은 6자 이상 입력하세요.");
+      return;
+    }
+    if (body.length < 20) {
+      setProposalMessage("근거와 기대 효과를 20자 이상 적어주세요.");
+      return;
+    }
+    setLocalProposals((current) => [
+      {
+        id: `proposal-${Date.now()}`,
+        title,
+        category: proposalCategory,
+        body,
+        createdAt: new Date().toISOString(),
+      },
+      ...current,
+    ]);
+    setProposalTitle("");
+    setProposalBody("");
+    setProposalMessage("");
+    setProposalOpen(false);
   }
 
   function handleProfileComplete() {
@@ -381,43 +527,28 @@ export default function ErinPlazaClient({
       </header>
 
       <main>
-        <section className="hero" id="top">
-          <div className="hero-copy">
-            <p className="eyebrow">MABINOGI COMMUNITY LEDGER</p>
+        <section className="workbench" id="top">
+          <div className="identity-panel">
+            <p className="eyebrow">오늘의 공론장</p>
             <h1>에린광장</h1>
-            <p className="hero-statement">안건은 흘러가지 않고, 기록으로 남습니다.</p>
-            <p className="lede">오늘 볼 안건을 한 장씩 확인하고, 답변 만족도와 검증 필요성을 바로 남기세요.</p>
-            <div className="hero-brief" aria-label="오늘의 흐름">
-              <span>
-                <strong>1. 안건 확인</strong>원문과 답변을 분리해서 보기
-              </span>
-              <span>
-                <strong>2. 반응 저장</strong>로그인 후 미응답만 이어보기
-              </span>
-              <span>
-                <strong>3. 결과 공개</strong>전체와 미인증 신호 같이 보기
-              </span>
-            </div>
-            <div className="hero-actions">
-              <a className="button primary" href="#top">
-                오늘 응답
-              </a>
-              <a className="button ghost" href="#explore">
-                안건 탐색
-              </a>
-              <a className="button ghost" href="#archive">
-                판정 보관소
-              </a>
+            <p className="hero-statement">마비노기 안건을 한 장씩 확인하고, 근거와 반응을 같은 자리에서 남깁니다.</p>
+            <div className="status-strip" aria-label="수집 데이터 요약">
+              <Metric value={data.total} label="수집 행" />
+              <Metric value={connect.length} label="로드맵" />
+              <Metric value={requests.length} label="제안 후보" />
+              <Metric value={completionRate} label="일정 확정 %" />
             </div>
           </div>
 
-          <aside className="live-panel" aria-label="오늘의 응답">
-            <div className="live-head">
+          <section className="today-panel" aria-label="오늘의 안건">
+            <div className="panel-titlebar">
               <div>
-                <h2>{profile ? "내 미응답 안건" : "오늘의 공개 안건"}</h2>
-                <span>{profile ? `미응답 ${fmt.format(visibleIssues.length)}건` : `공개 안건 ${fmt.format(issues.length)}건`}</span>
+                <p className="section-kicker">안건 카드</p>
+                <h2>{profile ? "내가 아직 보지 않은 안건" : "오늘의 공개 안건"}</h2>
               </div>
-              <b>LIVE</b>
+              <button className="button secondary" type="button" onClick={() => currentIssue && setCurrentKey(nextIssue(visibleIssues, currentIssue.key))}>
+                랜덤 다음
+              </button>
             </div>
             <div className="issue-filter" aria-label="안건 유형">
               {issueFilters.map(([key, label]) => (
@@ -428,128 +559,210 @@ export default function ErinPlazaClient({
             </div>
             <div className="queue-state" aria-label="응답 상태">
               <span>
-                모드<strong>{profile ? "미응답" : "읽기"}</strong>
+                표시<strong>{currentIssue ? "1건" : "없음"}</strong>
               </span>
               <span>
-                노출<strong>{currentIssue ? "랜덤" : "없음"}</strong>
+                후보<strong>{fmt.format(visibleIssues.length)}</strong>
               </span>
               <span>
                 저장<strong>{profile ? `${fmt.format(Object.keys(votes).length)}건` : "로그인 후"}</strong>
               </span>
             </div>
-            <div className="live-body">{currentIssue ? <PollCard issue={currentIssue} votes={votes} onVote={requestVote} onNext={() => setCurrentKey(nextIssue(visibleIssues, currentIssue.key))} onEvidence={() => {
-              setSelectedIssueKey(currentIssue.key);
-              setDetailTab("evidence");
-            }} /> : <EmptyCard signedIn={Boolean(profile)} />}</div>
-          </aside>
-        </section>
-
-        <section className="metrics" aria-label="수집 데이터 요약">
-          <Metric value={data.total} label="수집 행" />
-          <Metric value={connect.length} label="로드맵 항목" />
-          <Metric value={requests.length} label="제안 후보" />
-          <Metric value={counts.open} label="일정 미정" />
-        </section>
-
-        <section className="section explore" id="explore">
-          <div className="section-head">
-            <div>
-              <p>EXPLORE</p>
-              <h2>안건 탐색</h2>
+            <div className="today-body">
+              {currentIssue ? (
+                <PollCard
+                  issue={currentIssue}
+                  votes={votes}
+                  onVote={requestVote}
+                  onNext={() => setCurrentKey(nextIssue(visibleIssues, currentIssue.key))}
+                  onEvidence={() => {
+                    setSelectedIssueKey(currentIssue.key);
+                    setDetailTab("evidence");
+                  }}
+                />
+              ) : (
+                <EmptyCard signedIn={Boolean(profile)} />
+              )}
             </div>
-            <button className="button primary" type="button" onClick={() => (profile ? setQuery("") : setAuthStep("start"))}>
-              안건 올리기
-            </button>
-          </div>
-          <div className="explore-layout">
-            <aside className="side-rail">
-              <MiniCard title="수집 현황" rows={[["전체 수집", data.total], ["번호 안건", Object.values(data.tabs).flat().filter((row) => normalize(row.no)).length], ["패치 제안", requests.length], ["일정 확정", counts.dated], ["확인 대기", counts.open]]} />
-              <MiniCard title="내 활동" rows={[["응답", Object.keys(votes).length], ["프로필", profile ? 1 : 0], ["팩트체크 요청", Object.values(votes).filter((value) => value === "검증 요청").length]]} />
-            </aside>
-            <div className="issue-pane">
-              <div className="toolbar">
-                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="브리 레흐, 수리비, 전투 분석기, 세공..." />
-                <div className="filter-group">
-                  {issueFilters.map(([key, label]) => (
-                    <button key={key} type="button" aria-pressed={exploreFilter === key} onClick={() => setExploreFilter(key)}>
-                      {label}
-                    </button>
-                  ))}
-                </div>
+          </section>
+
+          <aside className="insight-rail" aria-label="광장 현황">
+            <section className="rail-block">
+              <div className="rail-head">
+                <span>이행률</span>
+                <strong>{completionRate}%</strong>
               </div>
-              <div className="issue-count">
-                <span>단일 안건 목록</span>
-                <strong>{fmt.format(exploreIssues.length)}건</strong>
+              <StatusBars counts={counts} total={connect.length} />
+            </section>
+            <section className="rail-block">
+              <div className="rail-head">
+                <span>확인 대기</span>
+                <strong>{claimIssues.length}</strong>
               </div>
-              <div className="issue-list">
-                {exploreIssues.slice(0, 80).map((issue) => (
-                  <button key={issue.key} className="issue-row" type="button" onClick={() => {
+              <div className="compact-list">
+                {claimIssues.map((issue) => (
+                  <button key={issue.key} type="button" onClick={() => {
                     setSelectedIssueKey(issue.key);
-                    setDetailTab("source");
+                    setDetailTab("evidence");
                   }}>
-                    <span className="row-meta">
-                      <span className={`tag ${statusDefs[classifyStatus(issue.row)].color}`}>{issue.category}</span>
-                      <small>{issue.row ? `#${issue.row.no}` : "AI 수집 후보"}</small>
-                    </span>
-                    <span className="row-main">
-                      <strong>{truncate(issue.titleFull, 120)}</strong>
-                      <small>{truncate(issue.answerFull, 130)}</small>
-                    </span>
-                    <span className="row-action">{votes[issue.key] ? `내 응답 ${votes[issue.key]}` : "상세 보기"}</span>
+                    <span>{issue.source}</span>
+                    <strong>{truncate(issue.titleFull, 64)}</strong>
                   </button>
                 ))}
               </div>
+            </section>
+          </aside>
+        </section>
+
+        <section className="section issue-lab" id="explore">
+          <div className="section-head">
+            <div>
+              <p className="section-kicker">탐색</p>
+              <h2>안건 탐색</h2>
+            </div>
+            <button className="button primary" type="button" onClick={openProposalComposer}>
+              안건 올리기
+            </button>
+          </div>
+          <div className="toolbar">
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="브리 레흐, 수리비, 전투 분석기, 세공..." />
+            <div className="filter-group">
+              {issueFilters.map(([key, label]) => (
+                <button key={key} type="button" aria-pressed={exploreFilter === key} onClick={() => setExploreFilter(key)}>
+                  {label}
+                </button>
+              ))}
             </div>
           </div>
+          <div className="issue-count">
+            <span>검색 결과</span>
+            <strong>{fmt.format(exploreIssues.length)} / {fmt.format(numberedCount)}</strong>
+          </div>
+          {localProposals.length ? (
+            <div className="local-proposals" aria-label="내가 올린 목업 안건">
+              {localProposals.slice(0, 3).map((proposal) => (
+                <article key={proposal.id}>
+                  <span>{proposal.category}</span>
+                  <strong>{proposal.title}</strong>
+                  <p>{proposal.body}</p>
+                </article>
+              ))}
+            </div>
+          ) : null}
+          <div className="issue-list">
+            {visibleExploreIssues.map((issue) => (
+              <button key={issue.key} className="issue-row" type="button" onClick={() => {
+                setSelectedIssueKey(issue.key);
+                setDetailTab("source");
+              }}>
+                <span className="row-meta">
+                  <span className={`tag ${statusDefs[classifyStatus(issue.row)].color}`}>{issue.category}</span>
+                  <small>{issue.row ? `${issue.source} #${issue.row.no}` : "AI 수집 후보"}</small>
+                </span>
+                <span className="row-main">
+                  <strong>{truncate(issue.titleFull, 130)}</strong>
+                  <small>{truncate(issue.answerFull, 150)}</small>
+                </span>
+                <span className="row-action">{votes[issue.key] ? votes[issue.key] : "열기"}</span>
+              </button>
+            ))}
+          </div>
+          {visibleExploreIssues.length < exploreIssues.length ? (
+            <div className="load-more-row">
+              <button className="button secondary" type="button" onClick={() => setExploreLimit((value) => value + 18)}>
+                더 보기
+                <span>{fmt.format(visibleExploreIssues.length)} / {fmt.format(exploreIssues.length)}</span>
+              </button>
+            </div>
+          ) : null}
         </section>
 
         <section className="section archive" id="archive">
           <div className="section-head">
             <div>
-              <p>ARCHIVE</p>
+              <p className="section-kicker">보관</p>
               <h2>판정 보관소</h2>
             </div>
           </div>
-          <div className="archive-grid">
-            {factClaims.map((claim) => (
-              <article className="archive-card" key={claim.claim}>
-                <span>판정 대기</span>
-                <h3>{claim.claim}</h3>
-                <p>{claim.angle}</p>
-              </article>
-            ))}
+          <div className="archive-layout">
+            <div className="archive-list">
+              {archiveRecords.map((record) => (
+                <ArchiveCard key={record.title} record={record} />
+              ))}
+            </div>
+            <aside className="claim-board">
+              <div className="rail-head">
+                <span>미확인 주장</span>
+                <strong>{factClaims.length}</strong>
+              </div>
+              {factClaims.map((claim) => (
+                <article key={claim.claim}>
+                  <span>{claim.origin}</span>
+                  <strong>{claim.claim}</strong>
+                  <p>{claim.angle}</p>
+                </article>
+              ))}
+            </aside>
           </div>
         </section>
 
-        <section className="section dark" id="roadmap">
+        <section className="section roadmap-section" id="roadmap">
           <div className="section-head">
             <div>
-              <p>ROADMAP</p>
+              <p className="section-kicker">이행</p>
               <h2>약속 이행 현황</h2>
             </div>
           </div>
-          <div className="roadmap-grid">
-            {(["dated", "planned", "open", "held"] as const).map((key) => (
-              <article key={key}>
-                <span>{statusDefs[key].label}</span>
-                <strong>{fmt.format(counts[key])}</strong>
-              </article>
-            ))}
+          <div className="roadmap-layout">
+            <div className="roadmap-score">
+              <strong>{completionRate}%</strong>
+              <span>일정 확정</span>
+              <StatusBars counts={counts} total={connect.length} />
+            </div>
+            <div className="roadmap-open">
+              <h3>확인 우선 후보</h3>
+              {openRoadmap.map((row) => (
+                <button key={`${row.no}-${row.content}`} type="button" onClick={() => {
+                  const issue = issues.find((item) => item.row === row);
+                  if (issue) {
+                    setSelectedIssueKey(issue.key);
+                    setDetailTab("source");
+                  }
+                }}>
+                  <span>#{row.no}</span>
+                  <strong>{truncate(row.content, 92)}</strong>
+                </button>
+              ))}
+            </div>
           </div>
         </section>
 
         <section className="section trust" id="trust">
           <div className="section-head">
             <div>
-              <p>INDEX</p>
+              <p className="section-kicker">지표</p>
               <h2>광장 체감 지표</h2>
             </div>
           </div>
-          <div className="score-grid">
-            <Score label="운영 신뢰도" value="5.8" />
-            <Score label="유저 만족도" value="6.2" />
-            <Score label="패치 기대감" value="6.8" />
-            <Score label="소통 명확도" value="5.4" />
+          <div className="trust-layout">
+            <div className="index-chart" aria-label="목업 지표 차트">
+              <div className="chart-head">
+                <span>월간 지표</span>
+                <strong>6.1 / 10</strong>
+              </div>
+              <svg viewBox="0 0 760 280" role="img" aria-label="운영 신뢰도, 유저 만족도, 패치 기대감, 소통 명확도 추세">
+                <polyline className="line green" points="20,190 160,176 300,168 440,150 580,132 740,118" />
+                <polyline className="line blue" points="20,164 160,158 300,146 440,142 580,122 740,104" />
+                <polyline className="line amber" points="20,146 160,138 300,120 440,112 580,96 740,82" />
+                <polyline className="line red" points="20,210 160,202 300,196 440,186 580,176 740,160" />
+              </svg>
+            </div>
+            <div className="score-grid">
+              <Score label="운영 신뢰도" value="5.8" />
+              <Score label="유저 만족도" value="6.2" />
+              <Score label="패치 기대감" value="6.8" />
+              <Score label="소통 명확도" value="5.4" />
+            </div>
           </div>
         </section>
       </main>
@@ -566,16 +779,57 @@ export default function ErinPlazaClient({
         />
       ) : null}
 
+      {proposalOpen ? (
+        <div className="auth-modal" role="dialog" aria-modal="true" aria-labelledby="proposal-title">
+          <button className="modal-backdrop" type="button" aria-label="닫기" onClick={() => setProposalOpen(false)} />
+          <section className="auth-dialog proposal-dialog">
+            <div className="auth-head">
+              <div>
+                <h2 id="proposal-title">안건 올리기</h2>
+                <p>토론할 문제와 근거를 짧게 남깁니다.</p>
+              </div>
+              <button type="button" onClick={() => setProposalOpen(false)}>
+                닫기
+              </button>
+            </div>
+            <div className="auth-body form">
+              <label>
+                <span>제목</span>
+                <input value={proposalTitle} onChange={(event) => setProposalTitle(event.target.value)} placeholder="예: 수리비 구조 개선 우선순위 조정" />
+              </label>
+              <label>
+                <span>분류</span>
+                <select value={proposalCategory} onChange={(event) => setProposalCategory(event.target.value)}>
+                  <option>시스템</option>
+                  <option>경제</option>
+                  <option>콘텐츠</option>
+                  <option>운영</option>
+                  <option>UX</option>
+                </select>
+              </label>
+              <label>
+                <span>근거와 기대 효과</span>
+                <textarea value={proposalBody} onChange={(event) => setProposalBody(event.target.value)} placeholder="왜 필요한지, 어떤 유저에게 영향을 주는지 적어주세요." />
+              </label>
+              {proposalMessage ? <p className="form-error">{proposalMessage}</p> : null}
+              <button className="button primary" type="button" onClick={submitProposal}>
+                등록
+              </button>
+            </div>
+          </section>
+        </div>
+      ) : null}
+
       {authStep !== "closed" ? (
         <div className="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-          <button className="modal-backdrop" type="button" aria-label="닫기" onClick={() => setAuthStep("closed")} />
+          <button className="modal-backdrop" type="button" aria-label="닫기" onClick={closeAuthDialog} />
           <section className="auth-dialog">
             <div className="auth-head">
               <div>
                 <h2 id="auth-title">{authStep === "profile" ? "회원가입 완료" : pendingVote ? "응답을 저장할까요?" : "에린광장 로그인"}</h2>
                 <p>{authStep === "profile" ? "광장에서 사용할 닉네임과 서버를 저장합니다." : "Google 계정으로 내 응답과 제안을 저장합니다."}</p>
               </div>
-              <button type="button" onClick={() => setAuthStep("closed")}>
+              <button type="button" onClick={closeAuthDialog}>
                 닫기
               </button>
             </div>
@@ -647,17 +901,49 @@ function Score({ label, value }: { label: string; value: string }) {
   );
 }
 
-function MiniCard({ title, rows }: { title: string; rows: Array<[string, number]> }) {
+function StatusBars({ counts, total }: { counts: Record<keyof typeof statusDefs, number>; total: number }) {
   return (
-    <section className="mini-card">
-      <h3>{title}</h3>
-      {rows.map(([label, value]) => (
-        <div className="mini-stat" key={label}>
-          <span>{label}</span>
-          <strong>{fmt.format(value)}</strong>
+    <div className="status-bars">
+      {(["dated", "planned", "open", "held"] as const).map((key) => (
+        <div className="status-bar" key={key}>
+          <div>
+            <span>{statusDefs[key].label}</span>
+            <strong>{fmt.format(counts[key])}</strong>
+          </div>
+          <i>
+            <b style={{ width: `${statusPercent(counts[key], total)}%` }} />
+          </i>
         </div>
       ))}
-    </section>
+    </div>
+  );
+}
+
+function ArchiveCard({ record }: { record: ArchiveRecord }) {
+  return (
+    <article className="archive-card">
+      <div className="archive-card-head">
+        <span className="archive-grade">{record.grade}</span>
+        <span className={`verdict-pill ${record.tone}`}>{record.verdict}</span>
+      </div>
+      <h3>{record.title}</h3>
+      <p>{record.record}</p>
+      <div className="evidence-box">
+        <strong>{record.source}</strong>
+        <ExpandableCopy text={record.evidence} limit={180} />
+      </div>
+    </article>
+  );
+}
+
+function ExpandableCopy({ text, limit }: { text: string; limit: number }) {
+  const clean = normalize(text || "데이터가 없습니다.");
+  if (clean.length <= limit) return <span>{clean}</span>;
+  return (
+    <details className="expandable-copy">
+      <summary>{truncate(clean, limit)}</summary>
+      <p>{clean}</p>
+    </details>
   );
 }
 
@@ -694,11 +980,11 @@ function PollCard({
       <h3>{issue.question}</h3>
       <div className="subject-box">
         <strong>안건</strong>
-        <span>{truncate(issue.titleFull, 180)}</span>
+        <ExpandableCopy text={issue.titleFull} limit={220} />
       </div>
       <div className="answer-box">
         <strong>{issue.answerLabel}</strong>
-        <p>{truncate(issue.answerFull, 280)}</p>
+        <ExpandableCopy text={issue.answerFull || "답변 데이터가 없습니다."} limit={320} />
       </div>
       <div className="choice-row">
         {issue.labels.map((label) => (
@@ -744,7 +1030,7 @@ function DetailModal({
         <div className="detail-head">
           <div>
             <span className={`tag ${status.color}`}>{issue.category}</span>
-            <h2 id="detail-title">{truncate(issue.titleFull, 86)}</h2>
+            <h2 id="detail-title">{issue.titleFull}</h2>
           </div>
           <button type="button" onClick={onClose}>
             닫기
