@@ -2146,7 +2146,7 @@
             <p class="lede">오늘 볼 안건을 한 장씩 확인하고, 답변 만족도와 검증 필요성을 바로 남기세요.</p>
             <div class="hero-brief" aria-label="오늘의 흐름">
               <span><strong>1. 안건 확인</strong>원문과 답변을 분리해서 보기</span>
-              <span><strong>2. 반응 저장</strong>로그인 후 미응답만 이어보기</span>
+              <span><strong>2. 반응 저장</strong>로그인 후 이어서 응답하기</span>
               <span><strong>3. 증거 연결</strong>판정과 이행 상태까지 확인</span>
             </div>
             <div class="hero-actions">
@@ -3227,9 +3227,9 @@
       const candidates = issueCandidates();
       const pool = activeIssueCandidates();
       const item = pickRandom(pool, state.currentPollKey, "currentPollKey");
-      $("issue-feed-title").textContent = state.authUser ? "내 미응답 안건" : "오늘의 공개 안건";
+      $("issue-feed-title").textContent = "오늘의 안건";
       $("hero-vote-count").textContent = state.authUser
-        ? item ? `미응답 ${fmt.format(pool.length)}건` : "모든 안건 응답 완료"
+        ? item ? `응답 가능 ${fmt.format(pool.length)}건` : "모든 안건 응답 완료"
         : item ? `공개 안건 ${fmt.format(candidates.length)}건` : "표시할 공개 안건 없음";
       $("queue-state").innerHTML = queueChips(item, candidates, pool);
       $("hero-vote").innerHTML = item ? pollCard(item, true) : `<div class="poll-card"><h3 class="poll-question">응답할 카드가 없습니다</h3><p>${state.authUser ? "모든 후보에 응답했습니다." : "이 유형의 공개 안건이 없습니다."}</p></div>`;

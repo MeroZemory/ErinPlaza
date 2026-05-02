@@ -621,11 +621,8 @@ export default function ErinPlazaClient({
             <div className="panel-titlebar">
               <div>
                 <p className="section-kicker">안건 카드</p>
-                <h2>{profile ? "내가 아직 보지 않은 안건" : "오늘의 공개 안건"}</h2>
+                <h2>오늘의 안건</h2>
               </div>
-              <button className="button secondary" type="button" onClick={() => currentIssue && setCurrentKey(nextIssue(visibleIssues, currentIssue.key))}>
-                스킵
-              </button>
             </div>
             <div className="issue-filter" aria-label="안건 유형">
               {issueFilters.map(([key, label]) => (
