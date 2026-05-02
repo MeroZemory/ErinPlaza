@@ -6,7 +6,7 @@ import { completeProfile, signInWithGoogle, signOutUser } from "./actions";
 import type { PublicProfile } from "../lib/auth-store";
 import type { CommunityData, CommunityRow } from "../lib/community-data";
 
-type IssueType = "answer" | "proposal" | "claim" | "promise";
+type IssueType = "answer" | "proposal" | "review" | "promise";
 type DetailTab = "source" | "answer" | "evidence" | "result";
 
 type Issue = {
@@ -58,17 +58,17 @@ type ArchiveRecord = {
   row?: CommunityRow;
 };
 
-const requestTabs = ["2025년 밀레시안 개선 희망안", "간담회 현장 요청 리스트", "추가 건의&문의 답변"];
+const requestTabs = ["2025년 밀레시안 개선 희망안", "밀레시안 개선 희망안", "간담회 현장 요청 리스트", "추가 건의&문의 답변"];
 const issueFilters: Array<[IssueType | "all", string]> = [
   ["all", "전체"],
   ["answer", "운영 답변"],
   ["proposal", "패치 제안"],
-  ["claim", "미확인 주장"],
+  ["review", "확인 필요"],
   ["promise", "운영 약속"],
 ];
 const satisfactionLabels = ["만족", "보통", "불만족"];
 const proposalLabels = ["올리기", "다듬기", "낮은 관심"];
-const claimLabels = ["검증 요청", "근거 있음", "관심 낮음"];
+const reviewLabels = ["우선 확인", "지켜보기", "낮은 관심"];
 const trackingLabels = ["우선 확인", "나중에 보기", "낮은 우선"];
 const fmt = new Intl.NumberFormat("ko-KR");
 const PENDING_VOTE_KEY = "erinplaza.pendingVote";
@@ -81,66 +81,6 @@ const statusDefs = {
   held: { label: "보류", color: "red" },
   other: { label: "기타", color: "violet" },
 } as const;
-
-const factClaims = [
-  {
-    claim: "브리 레흐 시간 제한 삭제 보류는 완료 처리로 닫을 수 없다",
-    term: "브리 레흐 시간 제한 삭제",
-    origin: "익명 유저 주장",
-    angle: "보류 상태를 완료로 해석할 수 있는지가 쟁점입니다.",
-  },
-  {
-    claim: "서버 통합 매칭은 취소가 아니라 다시 일정이 잡힌 진행 항목이다",
-    term: "서버 통합 매칭",
-    origin: "운영진 입장 요약",
-    angle: "지연과 취소를 구분해야 하는 주장입니다.",
-  },
-  {
-    claim: "전투 분석기는 파티 공개 딜미터기가 아니라 개인 확인 도구에 가깝다",
-    term: "전투 분석기",
-    origin: "익명 유저 주장",
-    angle: "공개 범위와 파티 노출 여부가 논쟁입니다.",
-  },
-  {
-    claim: "수리비 개선은 던전 보상 조정만으로 끝난 사안이 아니다",
-    term: "수리비",
-    origin: "익명 유저 주장",
-    angle: "보상 강화와 수리비 구조 개선을 같은 완료로 볼 수 있는지가 핵심입니다.",
-  },
-  {
-    claim: "세공 개편은 확정 로드맵보다 검토 단계에 가깝다",
-    term: "세공 개편",
-    origin: "커뮤니티 주장",
-    angle: "공식 문장이 일정 확정인지, 방향 안내인지 확인해야 합니다.",
-  },
-];
-
-const archiveSeeds = [
-  {
-    term: "라이트닝 로드",
-    grade: "1급 사실",
-    verdict: "공식 답변 확인",
-    tone: "true" as const,
-    title: "라이트닝 로드 벽 판정 오류는 공식 답변에서 수정 반영으로 기록됐다",
-    record: "공식 답변은 벽과 겹칠 때 범위 판정 오류가 있었고 8월 12일 변경점으로 수정 반영했다고 남아 있습니다.",
-  },
-  {
-    term: "정령이 깃든 캠프파이어",
-    grade: "1급 사실",
-    verdict: "공식 답변 확인",
-    tone: "true" as const,
-    title: "모닥불 정령 독점과 획득 상태 문제는 공식 답변에서 개선 적용으로 기록됐다",
-    record: "공식 답변은 독점 구조와 획득 가능 상태를 알 수 없던 문제를 인식했고 8월 5일 변경점으로 개선을 적용했다고 남아 있습니다.",
-  },
-  {
-    term: "에르그 부여/이전",
-    grade: "2급 사실",
-    verdict: "수정 약속 확인",
-    tone: "partial" as const,
-    title: "에르그 부여/이전 시 전용화 일시 해제 유지 수정은 공식 답변에 남아 있다",
-    record: "공식 답변은 전용화 일시 해제 상태가 유지되도록 수정하겠다고 답변했습니다. 실제 적용 여부는 후속 패치 근거가 더 필요합니다.",
-  },
-];
 
 function normalize(value: unknown) {
   return String(value ?? "").replace(/\s+/g, " ").trim();
@@ -159,12 +99,46 @@ function numberedRows(data: CommunityData, tab: string) {
   return rowsFor(data, tab).filter((row) => normalize(row.no));
 }
 
+function rowIdentity(row: CommunityRow) {
+  return `${normalize(row.no)}|${normalize(row.content || row.schedule)}`;
+}
+
+function rowNumber(row: CommunityRow) {
+  const no = normalize(row.no);
+  return no && no !== "-" ? no : "";
+}
+
+function rowLabel(row: CommunityRow) {
+  const no = rowNumber(row);
+  return no ? `#${no}` : "번호 없음";
+}
+
+function uniqueRows(rows: CommunityRow[]) {
+  const seen = new Set<string>();
+  return rows.filter((row) => {
+    const key = rowIdentity(row);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function allContentRows(data: CommunityData) {
+  return uniqueRows(
+    Object.entries(data.tabs).flatMap(([tab, rows]) =>
+      rows
+        .filter((row) => normalize(row.no) && normalize(row.content || row.schedule))
+        .map((row) => ({ ...row, sourceTab: tab })),
+    ),
+  );
+}
+
 function connectRows(data: CommunityData) {
   return numberedRows(data, "마비노기 커넥트 약속 이행 현황");
 }
 
 function requestRows(data: CommunityData) {
-  return requestTabs.flatMap((tab) => numberedRows(data, tab).map((row) => ({ ...row, sourceTab: tab })));
+  return uniqueRows(requestTabs.flatMap((tab) => numberedRows(data, tab).map((row) => ({ ...row, sourceTab: tab }))));
 }
 
 function rowSource(row: CommunityRow) {
@@ -209,8 +183,17 @@ function hasOfficialAnswer(row: CommunityRow) {
   return normalize(row.status) === "답변" || /\n?답변\s*[:\t]?\s*/.test(String(row.content ?? ""));
 }
 
+function needsReview(row: CommunityRow) {
+  if (isRequest(row)) return false;
+  const status = normalize(row.status);
+  const content = normalize(row.content);
+  const kind = classifyStatus(row);
+  return kind === "open" || kind === "held" || /추적중|확인 필요|검토|논의|보류|재언급/.test(`${status} ${content}`);
+}
+
 function issueTypeForRow(row: CommunityRow): IssueType {
   if (isRequest(row)) return hasOfficialAnswer(row) ? "answer" : "proposal";
+  if (needsReview(row)) return "review";
   return "promise";
 }
 
@@ -223,18 +206,18 @@ function pollMode(row: CommunityRow) {
   if (type === "proposal") {
     return { category: "패치 제안", question: "이 제안을 보고서 후보로 올릴까요?", answerLabel: "제안 내용", labels: proposalLabels };
   }
-  if (!status || status === "-" || status === "미정") {
-    return { category: "확인 우선순위", question: "이 약속을 우선 확인 대상으로 둘까요?", answerLabel: "공식 기록", labels: trackingLabels };
+  if (type === "review" || !status || status === "-" || status === "미정") {
+    return { category: "확인 필요", question: "이 기록을 우선 확인할까요?", answerLabel: "수집 기록", labels: reviewLabels };
   }
-  return { category: "진행 만족도", question: "이 일정과 진행상태가 만족스럽나요?", answerLabel: "로드맵 상태", labels: satisfactionLabels };
+  return { category: "운영 약속", question: "이 기록을 계속 추적할까요?", answerLabel: "수집 기록", labels: trackingLabels };
 }
 
 function voteKeyForRow(row: CommunityRow) {
-  return `vote-${rowSource(row)}-${normalize(row.no) || normalize(row.content).slice(0, 24)}`;
+  return `vote-${rowSource(row)}-${rowNumber(row) || hashText(normalize(row.content || row.schedule))}`;
 }
 
 function buildIssues(data: CommunityData): Issue[] {
-  const rows = [...connectRows(data), ...requestRows(data)].filter((row) => normalize(row.no) && normalize(row.content || row.schedule));
+  const rows = allContentRows(data);
   const seen = new Set<string>();
   const issues = rows.map((row) => {
     const qa = splitOfficialAnswer(row);
@@ -250,41 +233,75 @@ function buildIssues(data: CommunityData): Issue[] {
     };
   });
 
-  const officialRows = [...connectRows(data), ...requestRows(data)];
-  const claims: Issue[] = factClaims.map((claim) => {
-    const row = officialRows.find((item) => normalize(item.content).includes(claim.term) || normalize(item.schedule).includes(claim.term));
-    return {
-      key: `claim-${claim.claim.toLowerCase()}`,
-      type: "claim",
-      category: "미확인 주장",
-      question: "검증이 필요한 주장인가요?",
-      answerLabel: "근거 후보",
-      labels: claimLabels,
-      titleFull: claim.claim,
-      answerFull: row ? normalize(row.content) : claim.angle,
-      source: claim.origin,
-      row,
-    };
-  });
-
-  return [...issues, ...claims].filter((issue) => {
+  return issues.filter((issue) => {
     if (seen.has(issue.key)) return false;
     seen.add(issue.key);
     return true;
   });
 }
 
-function buildArchiveRecords(data: CommunityData): ArchiveRecord[] {
-  const rows = Object.values(data.tabs).flat();
-  return archiveSeeds.map((seed) => {
-    const row = rows.find((item) => normalize(item.content).includes(seed.term) || normalize(item.schedule).includes(seed.term));
+function archiveRecordFor(row: CommunityRow): ArchiveRecord {
+  const qa = splitOfficialAnswer(row);
+  const type = issueTypeForRow(row);
+  const status = normalize(row.status);
+  const source = `${rowSource(row)} ${rowLabel(row)}`;
+  if (type === "answer") {
     return {
-      ...seed,
+      grade: "1급 사실",
+      verdict: "공식 답변 확인",
+      tone: "true",
+      title: qa.question,
+      record: qa.answer || normalize(row.content),
+      evidence: normalize(row.content),
+      source,
       row,
-      evidence: row ? normalize(row.content) : "현재 수집 데이터에서 대응 행을 찾지 못했습니다.",
-      source: row ? `${rowSource(row)}${normalize(row.no) ? ` #${row.no}` : ""}` : "수집 대기",
     };
-  });
+  }
+  if (classifyStatus(row) === "dated") {
+    return {
+      grade: "1급 사실",
+      verdict: status,
+      tone: "true",
+      title: qa.question,
+      record: normalize(row.content),
+      evidence: normalize(row.content),
+      source,
+      row,
+    };
+  }
+  if (type === "review") {
+    return {
+      grade: "확인 필요",
+      verdict: status || statusDefs[classifyStatus(row)].label,
+      tone: "wait",
+      title: qa.question,
+      record: normalize(row.content),
+      evidence: normalize(row.content),
+      source,
+      row,
+    };
+  }
+  return {
+    grade: "2급 기록",
+    verdict: status || statusDefs[classifyStatus(row)].label,
+    tone: "partial",
+    title: qa.question,
+    record: normalize(row.content),
+    evidence: normalize(row.content),
+    source,
+    row,
+  };
+}
+
+function buildArchiveRecords(data: CommunityData): ArchiveRecord[] {
+  const rows = allContentRows(data);
+  const selected = uniqueRows([
+    ...rows.filter((row) => issueTypeForRow(row) === "answer").slice(0, 3),
+    ...rows.filter((row) => classifyStatus(row) === "dated").slice(0, 3),
+    ...rows.filter((row) => issueTypeForRow(row) === "promise").slice(0, 2),
+    ...rows.filter((row) => issueTypeForRow(row) === "review").slice(0, 2),
+  ]);
+  return selected.slice(0, 10).map(archiveRecordFor);
 }
 
 function statusPercent(value: number, total: number) {
@@ -405,7 +422,7 @@ export default function ErinPlazaClient({
   const counts = useMemo(() => statusCounts(connect), [connect]);
   const archiveRecords = useMemo(() => buildArchiveRecords(data), [data]);
   const completionRate = statusPercent(counts.dated, connect.length);
-  const claimIssues = useMemo(() => issues.filter((issue) => issue.type === "claim").slice(0, 4), [issues]);
+  const reviewIssues = useMemo(() => issues.filter((issue) => issue.type === "review"), [issues]);
   const openRoadmap = useMemo(() => connect.filter((row) => classifyStatus(row) === "open").slice(0, 5), [connect]);
   const exploreIssues = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -666,11 +683,11 @@ export default function ErinPlazaClient({
             </section>
             <section className="rail-block">
               <div className="rail-head">
-                <span>확인 대기</span>
-                <strong>{claimIssues.length}</strong>
+                <span>확인 필요</span>
+                <strong>{reviewIssues.length}</strong>
               </div>
               <div className="compact-list">
-                {claimIssues.map((issue) => (
+                {reviewIssues.slice(0, 4).map((issue) => (
                   <button key={issue.key} type="button" onClick={() => {
                     setSelectedIssueKey(issue.key);
                     setDetailTab("evidence");
@@ -695,7 +712,7 @@ export default function ErinPlazaClient({
             </button>
           </div>
           <div className="toolbar">
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="브리 레흐, 수리비, 전투 분석기, 세공..." />
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="브리레흐, 수리비, 전투 분석기, 세공..." />
             <div className="filter-group">
               {issueFilters.map(([key, label]) => (
                 <button key={key} type="button" aria-pressed={exploreFilter === key} onClick={() => setExploreFilter(key)}>
@@ -743,14 +760,14 @@ export default function ErinPlazaClient({
             </div>
             <aside className="claim-board">
               <div className="rail-head">
-                <span>미확인 주장</span>
-                <strong>{factClaims.length}</strong>
+                <span>확인 필요</span>
+                <strong>{reviewIssues.length}</strong>
               </div>
-              {factClaims.map((claim) => (
-                <article key={claim.claim}>
-                  <span>{claim.origin}</span>
-                  <strong>{claim.claim}</strong>
-                  <p>{claim.angle}</p>
+              {reviewIssues.slice(0, 6).map((issue) => (
+                <article key={issue.key}>
+                  <span>{issue.source}</span>
+                  <strong>{truncate(issue.titleFull, 92)}</strong>
+                  <p>{truncate(issue.answerFull, 140)}</p>
                 </article>
               ))}
             </aside>
@@ -1045,7 +1062,7 @@ function PollCard({
       <div className="poll-meta">
         <span className="tag cyan">{issue.category}</span>
         <span className={`tag ${status.color}`}>{status.label}</span>
-        <span>{issue.row ? `#${issue.row.no}` : "AI 수집 후보"}</span>
+        <span>{issue.row ? rowLabel(issue.row) : issue.source}</span>
       </div>
       <h3>{issue.question}</h3>
       <div className="subject-box">
@@ -1127,7 +1144,7 @@ function DetailModal({
           </div>
           {tab === "source" ? <DetailCard title="안건" body={issue.titleFull} /> : null}
           {tab === "answer" ? <DetailCard title={issue.answerLabel} body={issue.answerFull || "답변 데이터가 없습니다."} /> : null}
-          {tab === "evidence" ? <DetailCard title="근거 후보" body={`${issue.answerFull}\n\n출처: ${issue.source}${issue.row ? ` · #${issue.row.no}` : ""}`} /> : null}
+          {tab === "evidence" ? <DetailCard title="수집 근거" body={`${issue.titleFull}\n\n${issue.answerLabel}: ${issue.answerFull}\n\n출처: ${issue.source}${issue.row ? ` · ${rowLabel(issue.row)}` : ""}`} /> : null}
           {tab === "result" ? (
             <div className="result-stack">
               <section className="reaction-card">

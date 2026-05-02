@@ -2479,7 +2479,7 @@
   <script>
     const DATA_URL = "data/community-board.json";
     const fmt = new Intl.NumberFormat("ko-KR");
-    const requestTabs = ["2025년 밀레시안 개선 희망안", "간담회 현장 요청 리스트", "추가 건의&문의 답변"];
+    const requestTabs = ["2025년 밀레시안 개선 희망안", "밀레시안 개선 희망안", "간담회 현장 요청 리스트", "추가 건의&문의 답변"];
     const focusIds = ["181", "33", "45", "170", "171", "177", "179", "125", "34"];
 
     const statusDefs = {
@@ -2491,14 +2491,14 @@
     };
 
     const satisfactionLabels = ["만족", "보통", "불만족"];
-    const proposalLabels = ["공감", "보류", "비공감"];
-    const claimLabels = ["검증 요청", "근거 있음", "관심 낮음"];
+    const proposalLabels = ["올리기", "다듬기", "낮은 관심"];
+    const claimLabels = ["우선 확인", "지켜보기", "낮은 관심"];
     const trackingLabels = ["우선 확인", "나중에 보기", "낮은 우선"];
     const issueFilters = [
       ["all", "전체"],
       ["answer", "운영 답변"],
       ["proposal", "패치 제안"],
-      ["claim", "미확인 주장"],
+      ["claim", "확인 필요"],
       ["promise", "운영 약속"]
     ];
     const detailTabs = [
@@ -2537,50 +2537,7 @@
       activities: []
     };
 
-    const factClaims = [
-      {
-        claim: "브리 레흐 시간 제한 삭제 보류는 완료 처리로 닫을 수 없다",
-        term: "브리 레흐 시간 제한 삭제",
-        origin: "익명 유저 주장",
-        angle: "보류 상태를 완료로 해석할 수 있는지가 쟁점입니다."
-      },
-      {
-        claim: "서버 통합 매칭은 취소가 아니라 다시 일정이 잡힌 진행 항목이다",
-        term: "서버 통합 매칭",
-        origin: "운영진 입장 요약",
-        angle: "지연과 취소를 구분해야 하는 주장입니다."
-      },
-      {
-        claim: "전투 분석기는 파티 공개 딜미터기가 아니라 개인 확인 도구에 가깝다",
-        term: "전투 분석기",
-        origin: "익명 유저 주장",
-        angle: "공개 범위와 파티 노출 여부가 논쟁입니다."
-      },
-      {
-        claim: "수리비 개선은 던전 보상 조정만으로 끝난 사안이 아니다",
-        term: "수리비",
-        origin: "익명 유저 주장",
-        angle: "보상 강화와 수리비 구조 개선을 같은 완료로 볼 수 있는지가 핵심입니다."
-      },
-      {
-        claim: "세공 개편은 확정 로드맵보다 검토 단계에 가깝다",
-        term: "세공 개편",
-        origin: "커뮤니티 주장",
-        angle: "공식 문장이 일정 확정인지, 방향 안내인지 확인해야 합니다."
-      },
-      {
-        claim: "다중 클라이언트 대응은 즉시 차단보다 효율 축소 쪽으로 안내됐다",
-        term: "다중 클라이언트",
-        origin: "운영진 입장 요약",
-        angle: "정책 방향을 차단으로 볼지 완화 조치로 볼지 갈리는 주장입니다."
-      },
-      {
-        claim: "세이크리드 가드 외형 제공은 완료가 아니라 일정 항목으로 남아 있다",
-        term: "세이크리드 가드",
-        origin: "익명 유저 주장",
-        angle: "완료 여부와 예정 일정을 구분해야 합니다."
-      }
-    ];
+    const factClaims = [];
 
     const archiveItems = [
       { id: "181", grade: "1급 사실", verdict: "보류", tone: "partial", title: "브리 레흐 시간 제한 삭제 요구는 완료가 아니라 보류로 남아 있다", record: "공식 알림판의 해당 행은 시간 제한 삭제를 보류 상태로 기록합니다." },
@@ -2631,6 +2588,14 @@
     function rowSource(row) {
       return normalize(row.sourceTab || row._tab || "마비노기 커넥트 약속 이행 현황");
     }
+    function rowNumber(row) {
+      const no = normalize(row.no);
+      return no && no !== "-" ? no : "";
+    }
+    function rowLabel(row) {
+      const no = rowNumber(row);
+      return no ? `#${no}` : "번호 없음";
+    }
     function classifyStatus(row) {
       const status = normalize(row.status);
       const content = normalize(row.content);
@@ -2668,14 +2633,25 @@
     function isRequest(row) {
       return requestTabs.includes(rowSource(row));
     }
+    function hasOfficialAnswer(row) {
+      return normalize(row.status) === "답변" || /\n?답변\s*[:\t]?\s*/.test(String(row.content ?? ""));
+    }
+    function needsReviewRow(row) {
+      if (isRequest(row)) return false;
+      const status = normalize(row.status);
+      const content = normalize(row.content);
+      const kind = classifyStatus(row);
+      return kind === "open" || kind === "held" || /추적중|확인 필요|검토|논의|보류|재언급/.test(`${status} ${content}`);
+    }
     function isUnscheduledRoadmap(row) {
       const status = normalize(row.status);
       return !isRequest(row) && (!status || status === "-" || status === "미정");
     }
     function issueTypeForRow(row) {
       if (isRequest(row)) {
-        return rowSource(row) === "추가 건의&문의 답변" ? "answer" : "proposal";
+        return hasOfficialAnswer(row) ? "answer" : "proposal";
       }
+      if (needsReviewRow(row)) return "claim";
       return "promise";
     }
     function pollMode(row) {
@@ -2684,15 +2660,22 @@
         return { category: "답변 만족도", question: "이 답변이 만족스럽나요?", answerLabel: "운영진 답변", labels: satisfactionLabels, action: "평가" };
       }
       if (type === "proposal") {
-        return { category: "패치 제안", question: "이 제안에 공감하나요?", answerLabel: "운영진 답변", labels: proposalLabels, action: "응답" };
+        return { category: "패치 제안", question: "이 제안을 보고서 후보로 올릴까요?", answerLabel: "제안 내용", labels: proposalLabels, action: "응답" };
       }
-      if (isUnscheduledRoadmap(row)) {
-        return { category: "확인 우선순위", question: "이 약속을 우선 확인 대상으로 둘까요?", answerLabel: "공식 기록", labels: trackingLabels, action: "우선순위 표시" };
+      if (type === "claim" || isUnscheduledRoadmap(row)) {
+        return { category: "확인 필요", question: "이 기록을 우선 확인할까요?", answerLabel: "수집 기록", labels: claimLabels, action: "우선순위 표시" };
       }
-      return { category: "진행 만족도", question: "이 일정과 진행상태가 만족스럽나요?", answerLabel: "로드맵 상태", labels: satisfactionLabels, action: "평가" };
+      return { category: "운영 약속", question: "이 기록을 계속 추적할까요?", answerLabel: "수집 기록", labels: trackingLabels, action: "추적" };
+    }
+    function hashText(value) {
+      let hash = 0;
+      for (let index = 0; index < value.length; index += 1) {
+        hash = (hash * 31 + value.charCodeAt(index)) >>> 0;
+      }
+      return hash;
     }
     function voteKeyForRow(row) {
-      return `vote-${rowSource(row)}-${normalize(row.no) || normalize(row.content).slice(0, 24)}`;
+      return `vote-${rowSource(row)}-${rowNumber(row) || hashText(normalize(row.content || row.schedule))}`;
     }
     function pollCandidates() {
       const rows = [...connectRows(), ...requestRows()].filter((row) => normalize(row.no) && normalize(row.content || row.schedule));
@@ -2716,15 +2699,7 @@
       });
     }
     function allIssueCandidates() {
-      const claimItems = claimCandidates().map((item) => ({
-        ...item,
-        type: "claim",
-        mode: { category: "미확인 주장", question: "검증이 필요한 주장인가요?", answerLabel: "근거 후보", labels: claimLabels, action: "표시" },
-        titleFull: item.claim,
-        answerFull: item.row ? item.row.content : item.angle,
-        source: item.origin
-      }));
-      return [...pollCandidates(), ...claimItems];
+      return pollCandidates();
     }
     function issueCandidates(filter = state.issueFilter) {
       const items = allIssueCandidates();
@@ -2754,10 +2729,18 @@
     }
     function claimCandidates() {
       const seen = new Set();
-      return factClaims.map((item) => {
-        const row = findEvidenceByTerm(item.term);
-        const key = `claim-${normalize(item.claim).toLowerCase()}`;
-        return { ...item, key, row };
+      const rows = connectRows().filter((row) => normalize(row.no) && normalize(row.content) && needsReviewRow(row));
+      return rows.map((row) => {
+        const qa = splitOfficialAnswer(row);
+        const key = `claim-${rowSource(row)}-${rowNumber(row) || hashText(normalize(row.content || row.schedule))}`;
+        return {
+          claim: qa.question,
+          term: qa.question,
+          origin: `${rowSource(row)} ${rowLabel(row)}`,
+          angle: normalize(row.status) || statusDefs[classifyStatus(row)].label,
+          key,
+          row
+        };
       }).filter((item) => {
         if (seen.has(item.key)) return false;
         seen.add(item.key);
@@ -2818,7 +2801,7 @@
           <div class="poll-meta">
             <span class="tag cyan">${escapeHtml(mode.category)}</span>
             <span class="tag ${def.color}">${escapeHtml(def.label)}</span>
-            ${row ? `<span>#${escapeHtml(row.no)}</span><span>${escapeHtml(normalize(row.status) || "-")}</span>` : `<span>AI 수집 후보</span>`}
+            ${row ? `<span>${escapeHtml(rowLabel(row))}</span><span>${escapeHtml(normalize(row.status) || "-")}</span>` : `<span>사용자 제안</span>`}
           </div>
           <h3 class="poll-question">${escapeHtml(mode.question)}</h3>
           <div class="subject-box">
@@ -2889,13 +2872,13 @@
       return `
         <article class="item-card ${primary ? "primary" : ""}">
           <div class="card-meta">
-            <span class="tag amber">미확인 주장</span>
-            <span class="tag ${def.color}">${row ? "근거 후보" : "수집 대기"}</span>
+            <span class="tag amber">확인 필요</span>
+            <span class="tag ${def.color}">${row ? "수집 기록" : "수집 대기"}</span>
           </div>
           <h3>${escapeHtml(item.claim)}</h3>
           <p>${escapeHtml(item.angle)}</p>
           <div class="evidence-box">
-            <strong>근거 후보</strong>
+            <strong>수집 근거</strong>
             <p>${row ? escapeHtml(truncate(row.content, primary ? 230 : 150)) : "아직 연결된 공식 행이 없습니다."}</p>
           </div>
           <div class="card-foot">
@@ -2904,7 +2887,7 @@
           </div>
           <div class="inline-actions">
             <button class="choice-button" type="button" data-claim-confirm="${escapeHtml(item.key)}" aria-pressed="${confirmed}">
-              ${confirmed ? "요청됨" : "팩트체크 요청"}
+              ${confirmed ? "요청됨" : "우선 확인"}
             </button>
           </div>
         </article>
@@ -2948,7 +2931,7 @@
               <span class="tag ${def.color}">${escapeHtml(def.label)}</span>
             </span>
             <span class="issue-row-status">
-              <span>${row ? `#${escapeHtml(row.no)}` : "AI 수집 후보"}</span>
+              <span>${row ? escapeHtml(rowLabel(row)) : "사용자 제안"}</span>
               <span>${escapeHtml(row ? rowSource(row) : item.source)}</span>
             </span>
           </span>
@@ -3018,7 +3001,7 @@
         return `${summary}<div class="detail-stack"><section class="detail-card"><h3>${escapeHtml(item.mode.answerLabel)}</h3><p>${escapeHtml(item.answerFull || "답변 데이터가 없습니다.")}</p></section></div>`;
       }
       if (tab === "evidence") {
-        return `${summary}<div class="detail-stack"><section class="detail-card"><h3>근거 후보</h3><p>${escapeHtml(row ? row.content : item.answerFull)}</p></section><section class="detail-card"><h3>출처</h3><p>${escapeHtml(source)}${row ? ` · #${escapeHtml(row.no)} · ${escapeHtml(row.broadcast_date || "-")}` : ""}</p></section></div>`;
+        return `${summary}<div class="detail-stack"><section class="detail-card"><h3>수집 근거</h3><p>${escapeHtml(row ? row.content : item.answerFull)}</p></section><section class="detail-card"><h3>출처</h3><p>${escapeHtml(source)}${row ? ` · #${escapeHtml(row.no)} · ${escapeHtml(row.broadcast_date || "-")}` : ""}</p></section></div>`;
       }
       if (tab === "verdict") {
         return summary + (archive
@@ -3312,7 +3295,7 @@
       $("fact-count").textContent = state.factExpanded ? `${fmt.format(items.length)}건 펼침` : `1건씩 보기 · ${fmt.format(remaining.length || items.length)}건`;
       $("fact-toggle").textContent = state.factExpanded ? "접기" : "더보기";
       $("fact-grid").classList.toggle("single", !state.factExpanded);
-      $("fact-grid").innerHTML = state.factExpanded ? items.map((claim) => claimCard(claim)).join("") : item ? claimCard(item, true) : `<div class="ticket">확인할 주장이 없습니다.</div>`;
+      $("fact-grid").innerHTML = state.factExpanded ? items.map((claim) => claimCard(claim)).join("") : item ? claimCard(item, true) : `<div class="ticket">확인할 기록이 없습니다.</div>`;
       $("claim-ticket-list").innerHTML = items.slice(0, 6).map((claim) => `
         <article class="ticket"><strong>${escapeHtml(claim.claim)}</strong><span>${escapeHtml(claim.origin)} · ${claim.row ? `#${escapeHtml(claim.row.no)}` : "근거 대기"}</span></article>
       `).join("");
