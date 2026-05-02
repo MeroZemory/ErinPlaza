@@ -466,6 +466,32 @@
       font-size: 0.78rem;
       font-weight: 750;
     }
+    .queue-state {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      border-bottom: 1px solid rgba(220, 230, 240, 0.12);
+      background: rgba(220, 230, 240, 0.11);
+    }
+    .queue-chip {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(12, 23, 38, 0.44);
+      padding: 10px 14px;
+      color: rgba(242, 247, 251, 0.70);
+      font-size: 0.76rem;
+      font-weight: 820;
+    }
+    .queue-chip strong {
+      color: white;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-align: right;
+    }
     .live-body { padding: 18px; }
     .hero-vote { min-height: 412px; }
     .hero-metrics {
@@ -1126,6 +1152,81 @@
       color: var(--ink-2);
       line-height: 1.65;
       white-space: pre-wrap;
+    }
+    .reaction-card {
+      display: grid;
+      gap: 12px;
+    }
+    .reaction-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .reaction-head h3 { margin: 0; }
+    .reaction-selected {
+      flex: 0 0 auto;
+      border: 1px solid rgba(20, 120, 95, 0.30);
+      border-radius: 999px;
+      background: var(--green-2);
+      color: #0d4f40;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      font-weight: 950;
+    }
+    .result-panel {
+      display: grid;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      padding: 14px;
+    }
+    .result-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+    .result-head h3 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 950;
+    }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .result-cell {
+      min-height: 86px;
+      display: grid;
+      align-content: center;
+      gap: 5px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      padding: 11px;
+    }
+    .result-cell span {
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 900;
+    }
+    .result-cell strong {
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.25;
+      font-weight: 950;
+    }
+    .result-cell em {
+      color: var(--ink-3);
+      font-size: 0.74rem;
+      font-style: normal;
+      line-height: 1.35;
+      font-weight: 760;
     }
     .choice-button,
     .inline-button {
@@ -1923,6 +2024,7 @@
       .pane-head { align-items: flex-start; }
       .detail-panel { width: 100%; }
       .detail-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .result-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 540px) {
@@ -1932,6 +2034,19 @@
       h1 { font-size: clamp(3.2rem, 18vw, 4.4rem); }
       .hero-statement { margin-top: 12px; font-size: 1.28rem; }
       .lede { margin-top: 12px; font-size: 0.95rem; line-height: 1.54; }
+      .queue-chip {
+        min-height: 38px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 2px;
+        padding: 8px 9px;
+        font-size: 0.66rem;
+      }
+      .queue-chip strong {
+        font-size: 0.74rem;
+        text-align: left;
+      }
       .hero-actions .button,
       .flow-actions .button,
       .auth-actions .button,
@@ -1980,6 +2095,8 @@
       }
       .issue-row-action { display: none; }
       .detail-summary { grid-template-columns: 1fr; }
+      .result-grid { grid-template-columns: 1fr; }
+      .reaction-head { align-items: flex-start; }
       .detail-body,
       .detail-head { padding: 16px; }
       .breakdown-item { grid-template-columns: 1fr; }
@@ -2048,6 +2165,7 @@
               <span class="tag green">LIVE</span>
             </div>
             <div class="issue-filter" id="issue-filters" aria-label="안건 유형"></div>
+            <div class="queue-state" id="queue-state" aria-label="응답 상태"></div>
             <div class="live-body">
               <div class="hero-vote" id="hero-vote"></div>
             </div>
@@ -2842,6 +2960,39 @@
         </button>
       `;
     }
+    function queueChips(item, candidates, pool) {
+      const chips = state.authUser
+        ? [
+            ["모드", "미응답"],
+            ["남은 카드", item ? fmt.format(pool.length) : "0"],
+            ["저장", `${fmt.format(Object.keys(state.votes).length)}건`]
+          ]
+        : [
+            ["모드", "읽기"],
+            ["노출", item ? "랜덤" : "없음"],
+            ["저장", "로그인 후"]
+          ];
+      return chips.map(([label, value]) => `
+        <span class="queue-chip"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></span>
+      `).join("");
+    }
+    function reactionResultShell(item, selected) {
+      const choice = selected && selected !== "미응답" ? selected : "미응답";
+      return `
+        <section class="result-panel" aria-label="공개 결과">
+          <div class="result-head">
+            <h3>공개 결과</h3>
+            <span class="tag amber">수집 전</span>
+          </div>
+          <div class="result-grid">
+            <div class="result-cell"><span>내 선택</span><strong>${escapeHtml(choice)}</strong><em>${choice === "미응답" ? "아직 저장되지 않음" : "로그인 세션에 저장됨"}</em></div>
+            <div class="result-cell"><span>전체</span><strong>대기</strong><em>인증 유저 가중 집계</em></div>
+            <div class="result-cell"><span>미인증만</span><strong>대기</strong><em>검증 영향 없는 신호</em></div>
+            <div class="result-cell"><span>차이값</span><strong>대기</strong><em>가중치 영향 표시</em></div>
+          </div>
+        </section>
+      `;
+    }
     function archiveForIssue(item) {
       if (!item.row) return null;
       return archiveItems
@@ -2878,7 +3029,7 @@
         return `${summary}<div class="detail-stack"><section class="detail-card"><h3>현재 상태</h3><p>${escapeHtml(status)}</p></section><section class="detail-card"><h3>이행 메모</h3><p>${escapeHtml(row ? row.schedule || row.content : "주장 후보는 근거 연결 후 이행 상태를 계산합니다.")}</p></section></div>`;
       }
       if (tab === "reaction") {
-        return `${summary}<div class="detail-stack"><section class="detail-card"><h3>${escapeHtml(item.mode.question)}</h3><div class="choice-row">${choiceButtons(item.key, item.mode.labels, item.mode.action)}</div></section></div>`;
+        return `${summary}<div class="detail-stack"><section class="detail-card reaction-card"><div class="reaction-head"><h3>${escapeHtml(item.mode.question)}</h3><span class="reaction-selected">${escapeHtml(selected)}</span></div><div class="choice-row">${choiceButtons(item.key, item.mode.labels, item.mode.action)}</div></section>${reactionResultShell(item, selected)}</div>`;
       }
       return `${summary}<div class="detail-stack"><section class="detail-card"><h3>안건</h3><p>${escapeHtml(item.titleFull)}</p></section><section class="detail-card"><h3>출처</h3><p>${escapeHtml(source)}${row ? ` · #${escapeHtml(row.no)} · 상태 ${escapeHtml(status)}` : ""}</p></section></div>`;
     }
@@ -3103,6 +3254,7 @@
       $("hero-vote-count").textContent = state.authUser
         ? item ? `미응답 ${fmt.format(pool.length)}건` : "모든 안건 응답 완료"
         : item ? `공개 안건 ${fmt.format(candidates.length)}건` : "표시할 공개 안건 없음";
+      $("queue-state").innerHTML = queueChips(item, candidates, pool);
       $("hero-vote").innerHTML = item ? pollCard(item, true) : `<div class="poll-card"><h3 class="poll-question">응답할 카드가 없습니다</h3><p>${state.authUser ? "모든 후보에 응답했습니다." : "이 유형의 공개 안건이 없습니다."}</p></div>`;
     }
     function renderVotePane() {
