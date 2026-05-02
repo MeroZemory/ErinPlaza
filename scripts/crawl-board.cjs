@@ -9,7 +9,7 @@
  *   3. 간담회 현장 요청 리스트
  *   4. 추가 건의&문의 답변
  *
- * 실행: node scripts/crawl-board.js
+ * 실행: node scripts/crawl-board.cjs
  * 출력: docs/data/community-board.json
  */
 
