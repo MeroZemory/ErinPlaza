@@ -28,6 +28,17 @@ type PendingVote = {
   title: string;
 };
 
+type ResultBar = {
+  label: string;
+  value: number;
+};
+
+type LastVoteResult = {
+  issue: Issue;
+  choice: string;
+  bars: ResultBar[];
+};
+
 type LocalProposal = {
   id: string;
   title: string;
@@ -56,7 +67,7 @@ const issueFilters: Array<[IssueType | "all", string]> = [
   ["promise", "운영 약속"],
 ];
 const satisfactionLabels = ["만족", "보통", "불만족"];
-const proposalLabels = ["공감", "보류", "비공감"];
+const proposalLabels = ["올리기", "다듬기", "낮은 관심"];
 const claimLabels = ["검증 요청", "근거 있음", "관심 낮음"];
 const trackingLabels = ["우선 확인", "나중에 보기", "낮은 우선"];
 const fmt = new Intl.NumberFormat("ko-KR");
@@ -194,8 +205,12 @@ function isRequest(row: CommunityRow) {
   return requestTabs.includes(rowSource(row));
 }
 
+function hasOfficialAnswer(row: CommunityRow) {
+  return normalize(row.status) === "답변" || /\n?답변\s*[:\t]?\s*/.test(String(row.content ?? ""));
+}
+
 function issueTypeForRow(row: CommunityRow): IssueType {
-  if (isRequest(row)) return rowSource(row) === "추가 건의&문의 답변" ? "answer" : "proposal";
+  if (isRequest(row)) return hasOfficialAnswer(row) ? "answer" : "proposal";
   return "promise";
 }
 
@@ -206,7 +221,7 @@ function pollMode(row: CommunityRow) {
     return { category: "답변 만족도", question: "이 답변이 만족스럽나요?", answerLabel: "운영진 답변", labels: satisfactionLabels };
   }
   if (type === "proposal") {
-    return { category: "패치 제안", question: "이 제안에 공감하나요?", answerLabel: "운영진 답변", labels: proposalLabels };
+    return { category: "패치 제안", question: "이 제안을 보고서 후보로 올릴까요?", answerLabel: "제안 내용", labels: proposalLabels };
   }
   if (!status || status === "-" || status === "미정") {
     return { category: "확인 우선순위", question: "이 약속을 우선 확인 대상으로 둘까요?", answerLabel: "공식 기록", labels: trackingLabels };
@@ -277,6 +292,26 @@ function statusPercent(value: number, total: number) {
   return Math.round((value / total) * 100);
 }
 
+function hashText(value: string) {
+  let hash = 0;
+  for (let index = 0; index < value.length; index += 1) {
+    hash = (hash * 31 + value.charCodeAt(index)) >>> 0;
+  }
+  return hash;
+}
+
+function resultBars(issue: Issue, choice: string): ResultBar[] {
+  const weights = issue.labels.map((label, index) => {
+    const seed = hashText(`${issue.key}:${label}:${index}`);
+    return 16 + (seed % 22) + (label === choice ? 34 : 0);
+  });
+  const total = weights.reduce((sum, value) => sum + value, 0) || 1;
+  return issue.labels.map((label, index) => ({
+    label,
+    value: Math.max(7, Math.round((weights[index] / total) * 100)),
+  }));
+}
+
 function nextIssue(items: Issue[], currentKey: string | null) {
   const pool = items.filter((item) => item.key !== currentKey);
   const source = pool.length ? pool : items;
@@ -316,7 +351,7 @@ export default function ErinPlazaClient({
   accountLabel: string | null;
 }) {
   const router = useRouter();
-  const issues = useMemo(() => buildIssues(data), [data]);
+  const collectedIssues = useMemo(() => buildIssues(data), [data]);
   const [profile, setProfile] = useState(initialProfile);
   const [filter, setFilter] = useState<IssueType | "all">("all");
   const [exploreFilter, setExploreFilter] = useState<IssueType | "all">("all");
@@ -339,7 +374,25 @@ export default function ErinPlazaClient({
   const [localProposals, setLocalProposals] = useState<LocalProposal[]>([]);
   const [proposalsReady, setProposalsReady] = useState(false);
   const [votes, setVotes] = useStoredVotes();
+  const [lastVote, setLastVote] = useState<LastVoteResult | null>(null);
   const [isPending, startTransition] = useTransition();
+
+  const localProposalIssues = useMemo<Issue[]>(
+    () =>
+      localProposals.map((proposal) => ({
+        key: proposal.id,
+        type: "proposal",
+        category: "패치 제안",
+        question: "이 제안을 보고서 후보로 올릴까요?",
+        answerLabel: "제안 내용",
+        labels: proposalLabels,
+        titleFull: proposal.title,
+        answerFull: proposal.body,
+        source: `내 제안 · ${proposal.category}`,
+      })),
+    [localProposals],
+  );
+  const issues = useMemo(() => [...localProposalIssues, ...collectedIssues], [collectedIssues, localProposalIssues]);
 
   const visibleIssues = useMemo(() => {
     const base = filter === "all" ? issues : issues.filter((issue) => issue.type === filter);
@@ -349,10 +402,8 @@ export default function ErinPlazaClient({
   const currentIssue = visibleIssues.find((issue) => issue.key === currentKey) ?? visibleIssues[0] ?? null;
   const selectedIssue = issues.find((issue) => issue.key === selectedIssueKey) ?? null;
   const connect = useMemo(() => connectRows(data), [data]);
-  const requests = useMemo(() => requestRows(data), [data]);
   const counts = useMemo(() => statusCounts(connect), [connect]);
   const archiveRecords = useMemo(() => buildArchiveRecords(data), [data]);
-  const numberedCount = useMemo(() => Object.values(data.tabs).flat().filter((row) => normalize(row.no)).length, [data]);
   const completionRate = statusPercent(counts.dated, connect.length);
   const claimIssues = useMemo(() => issues.filter((issue) => issue.type === "claim").slice(0, 4), [issues]);
   const openRoadmap = useMemo(() => connect.filter((row) => classifyStatus(row) === "open").slice(0, 5), [connect]);
@@ -413,13 +464,17 @@ export default function ErinPlazaClient({
 
   useEffect(() => {
     if (!profile || !pendingVote) return;
+    const votedIssue = issues.find((issue) => issue.key === pendingVote.key);
+    if (votedIssue) setLastVote({ issue: votedIssue, choice: pendingVote.choice, bars: resultBars(votedIssue, pendingVote.choice) });
     setVotes((current) => ({ ...current, [pendingVote.key]: current[pendingVote.key] ?? pendingVote.choice }));
     setCurrentKey(nextIssue(visibleIssues, pendingVote.key));
     localStorage.removeItem(PENDING_VOTE_KEY);
     setPendingVote(null);
-  }, [pendingVote, profile, setVotes, visibleIssues]);
+  }, [issues, pendingVote, profile, setVotes, visibleIssues]);
 
   function applyVote(key: string, choice: string) {
+    const votedIssue = issues.find((issue) => issue.key === key);
+    if (votedIssue) setLastVote({ issue: votedIssue, choice, bars: resultBars(votedIssue, choice) });
     setVotes((current) => ({ ...current, [key]: choice }));
     setCurrentKey(nextIssue(visibleIssues, key));
   }
@@ -534,17 +589,26 @@ export default function ErinPlazaClient({
 
       <main>
         <section className="workbench" id="top">
-          <div className="identity-panel">
-            <p className="eyebrow">오늘의 공론장</p>
-            <h1>에린광장</h1>
-            <p className="hero-statement">마비노기 안건을 한 장씩 확인하고, 근거와 반응을 같은 자리에서 남깁니다.</p>
-            <div className="status-strip" aria-label="수집 데이터 요약">
-              <Metric value={data.total} label="수집 행" />
-              <Metric value={connect.length} label="로드맵" />
-              <Metric value={requests.length} label="제안 후보" />
-              <Metric value={completionRate} label="일정 확정 %" />
+          <aside className="last-vote-panel" aria-label="직전 투표 결과">
+            <div className="last-vote-title">
+              <p className="eyebrow">에린광장</p>
+              <h1>오늘의 안건</h1>
             </div>
-          </div>
+            {lastVote ? (
+              <LastVoteCard
+                result={lastVote}
+                onEvidence={() => {
+                  setSelectedIssueKey(lastVote.issue.key);
+                  setDetailTab("result");
+                }}
+              />
+            ) : (
+              <div className="last-vote-empty">
+                <strong>직전 결과 없음</strong>
+                <span>대기 중</span>
+              </div>
+            )}
+          </aside>
 
           <section className="today-panel" aria-label="오늘의 안건">
             <div className="panel-titlebar">
@@ -642,14 +706,8 @@ export default function ErinPlazaClient({
           </div>
           <div className="issue-count">
             <span>큐 후보</span>
-            <strong>{fmt.format(exploreIssues.length)} / {fmt.format(numberedCount)}</strong>
+            <strong>{fmt.format(exploreIssues.length)} / {fmt.format(issues.length)}</strong>
           </div>
-          {localProposals.length ? (
-            <div className="proposal-note" aria-label="내가 올린 목업 안건">
-              <strong>내가 올린 안건 {fmt.format(localProposals.length)}건</strong>
-              <span>탐색 화면에는 한 번에 하나의 안건만 표시됩니다.</span>
-            </div>
-          ) : null}
           <div className="single-issue-shell">
             <div className="single-issue-card">
               {exploreIssue ? (
@@ -667,11 +725,6 @@ export default function ErinPlazaClient({
                 <EmptyCard signedIn={Boolean(profile)} />
               )}
             </div>
-            <aside className="single-issue-rule">
-              <span>현재 규칙</span>
-              <strong>한 번에 한 안건</strong>
-              <p>검색과 필터는 큐를 좁히는 용도입니다. 화면에는 하나의 안건만 표시하고, 투표하거나 스킵하면 다음 후보로 넘어갑니다.</p>
-            </aside>
           </div>
         </section>
 
@@ -880,15 +933,6 @@ export default function ErinPlazaClient({
   );
 }
 
-function Metric({ value, label }: { value: number; label: string }) {
-  return (
-    <article>
-      <strong>{fmt.format(value)}</strong>
-      <span>{label}</span>
-    </article>
-  );
-}
-
 function Score({ label, value }: { label: string; value: string }) {
   return (
     <article>
@@ -950,6 +994,34 @@ function EmptyCard({ signedIn }: { signedIn: boolean }) {
     <article className="poll-card">
       <h3>{signedIn ? "응답할 카드가 없습니다" : "표시할 공개 안건이 없습니다"}</h3>
       <p>{signedIn ? "모든 후보에 응답했습니다." : "다른 유형을 선택해보세요."}</p>
+    </article>
+  );
+}
+
+function LastVoteCard({ result, onEvidence }: { result: LastVoteResult; onEvidence: () => void }) {
+  return (
+    <article className="last-result-card">
+      <div className="result-mini-meta">
+        <span>{result.issue.category}</span>
+        <span>내 선택 {result.choice}</span>
+      </div>
+      <h2>{truncate(result.issue.titleFull, 118)}</h2>
+      <div className="mini-bars" aria-label="투표 결과">
+        {result.bars.map((bar) => (
+          <div className="mini-bar" key={bar.label}>
+            <div>
+              <span>{bar.label}</span>
+              <strong>{bar.value}%</strong>
+            </div>
+            <i>
+              <b style={{ width: `${bar.value}%` }} />
+            </i>
+          </div>
+        ))}
+      </div>
+      <button type="button" onClick={onEvidence}>
+        결과 보기
+      </button>
     </article>
   );
 }

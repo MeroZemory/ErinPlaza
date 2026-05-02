@@ -130,7 +130,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .workbench {
   min-height: calc(100svh - 66px);
   display: grid;
-  grid-template-columns: minmax(260px, .72fr) minmax(500px, 1.18fr) minmax(280px, .58fr);
+  grid-template-columns: minmax(300px, .52fr) minmax(500px, 1.18fr) minmax(280px, .58fr);
   gap: 16px;
   align-items: stretch;
   padding: 24px max(18px, calc((100vw - 1480px) / 2 + 24px)) 28px;
@@ -138,17 +138,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     linear-gradient(90deg, rgba(16, 27, 36, .035) 1px, transparent 1px) 0 0 / 72px 72px,
     linear-gradient(180deg, #edf2ef, #f7f8f5 42%, #eef2ef);
 }
-.identity-panel {
+.last-vote-panel {
   display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
   align-content: space-between;
-  gap: 24px;
+  gap: 16px;
   border: 1px solid #1e3241;
   border-radius: var(--radius);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, 0)),
     var(--nav);
   color: #f5f8f6;
-  padding: 24px;
+  padding: 20px;
+  min-width: 0;
 }
 .eyebrow, .section-kicker {
   margin: 0;
@@ -157,43 +159,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   font-size: .76rem;
   font-weight: 950;
 }
-h1 {
+.last-vote-panel h1 {
   margin: 10px 0 0;
   color: white;
-  font-size: 5.2rem;
-  line-height: .92;
+  font-size: clamp(2.7rem, 3.2vw, 3.25rem);
+  line-height: 1;
+  word-break: keep-all;
 }
-.hero-statement {
-  max-width: 540px;
-  margin: 18px 0 0;
-  color: rgba(245, 248, 246, .78);
-  font-size: 1.28rem;
-  line-height: 1.55;
-  font-weight: 850;
-}
-.status-strip {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid rgba(214, 223, 218, .14);
-  border-radius: var(--radius);
-  background: rgba(214, 223, 218, .12);
-}
-.status-strip article {
-  min-height: 78px;
-  display: grid;
-  align-content: center;
-  gap: 3px;
-  background: rgba(255, 255, 255, .055);
-  padding: 13px;
-}
-.status-strip strong {
-  color: white;
-  font-family: var(--mono);
-  font-size: 1.7rem;
-}
-.status-strip span { color: rgba(245, 248, 246, .58); font-size: .78rem; font-weight: 850; }
 
 .today-panel, .rail-block, .toolbar, .issue-count, .archive-card, .claim-board, .roadmap-score, .roadmap-open, .index-chart, .score-grid article {
   border: 1px solid var(--line);
@@ -334,6 +306,94 @@ h1 {
 .choice-row, .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .choice-row button[aria-pressed="true"] { background: var(--green); color: white; }
 
+.last-vote-empty, .last-result-card {
+  min-height: 0;
+  border: 1px solid rgba(214, 223, 218, .15);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .07);
+}
+.last-vote-empty {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: 18px;
+}
+.last-vote-empty strong {
+  color: white;
+  font-size: 1.35rem;
+}
+.last-vote-empty span { color: rgba(245, 248, 246, .56); font-weight: 850; }
+.last-result-card {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 15px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .18);
+}
+.result-mini-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.result-mini-meta span {
+  min-height: 25px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .1);
+  color: rgba(245, 248, 246, .76);
+  padding: 0 8px;
+  font-size: .72rem;
+  font-weight: 950;
+}
+.last-result-card h2 {
+  margin: 0;
+  color: white;
+  font-size: 1.22rem;
+  line-height: 1.38;
+}
+.mini-bars {
+  display: grid;
+  gap: 10px;
+  padding-top: 2px;
+}
+.mini-bar {
+  display: grid;
+  gap: 6px;
+}
+.mini-bar div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: rgba(245, 248, 246, .72);
+  font-size: .82rem;
+  font-weight: 900;
+}
+.mini-bar strong {
+  color: white;
+  font-family: var(--mono);
+}
+.mini-bar i {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .11);
+}
+.mini-bar b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #61d3ad;
+}
+.last-result-card button {
+  min-height: 40px;
+  border: 1px solid rgba(214, 223, 218, .2);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .09);
+  color: white;
+  font-weight: 950;
+}
+
 .insight-rail { display: grid; gap: 16px; align-content: start; min-width: 0; }
 .rail-block { padding: 16px; }
 .rail-head { margin-bottom: 12px; }
@@ -409,27 +469,8 @@ h1 {
   padding: 13px 16px;
   font-weight: 950;
 }
-.proposal-note {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-  border: 1px solid rgba(22, 116, 95, .24);
-  border-radius: var(--radius);
-  background: var(--green-2);
-  padding: 12px 14px;
-  color: #0d4f40;
-  font-weight: 900;
-}
-.proposal-note span {
-  color: rgba(13, 79, 64, .72);
-  font-size: .86rem;
-}
 .single-issue-shell {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(270px, .32fr);
-  gap: 12px;
-  align-items: stretch;
+  display: block;
 }
 .single-issue-card {
   min-width: 0;
@@ -442,30 +483,6 @@ h1 {
   min-height: 560px;
   align-content: start;
   padding: 18px;
-}
-.single-issue-rule {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: white;
-  padding: 16px;
-}
-.single-issue-rule span {
-  color: var(--green);
-  font-family: var(--mono);
-  font-size: .72rem;
-  font-weight: 950;
-}
-.single-issue-rule strong {
-  font-size: 1.4rem;
-  line-height: 1.2;
-}
-.single-issue-rule p {
-  margin: 0;
-  color: var(--ink-2);
-  line-height: 1.6;
 }
 .archive-layout, .roadmap-layout, .trust-layout {
   display: grid;
@@ -669,10 +686,9 @@ h1 {
   .brand small { display: none; }
   .auth-button { padding: 0 8px; }
   .workbench { grid-template-columns: 1fr; padding: 12px 10px 24px; }
-  .identity-panel { min-height: auto; padding: 18px; }
-  h1 { font-size: 3.8rem; }
-  .hero-statement { font-size: 1.05rem; }
-  .status-strip, .insight-rail, .score-grid, .detail-summary, .result-grid { grid-template-columns: 1fr; }
+  .last-vote-panel { min-height: auto; padding: 18px; }
+  .last-vote-panel h1 { font-size: 3.25rem; }
+  .insight-rail, .score-grid, .detail-summary, .result-grid { grid-template-columns: 1fr; }
   .panel-titlebar, .section-head { align-items: flex-start; }
   .panel-titlebar h2, .section-head h2 { font-size: 1.55rem; }
   .issue-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -681,8 +697,6 @@ h1 {
   .poll-card h3 { font-size: 1.32rem; }
   .section { padding: 42px 10px; }
   .toolbar { grid-template-columns: 1fr; }
-  .proposal-note, .single-issue-shell { grid-template-columns: 1fr; }
-  .proposal-note { display: grid; }
   .single-issue-card .poll-card { min-height: auto; padding: 14px; }
   .detail-modal { place-items: stretch; }
   .detail-panel { width: 100%; }

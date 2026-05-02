@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
   <title>에린광장 단일 안건 루프</title>
   <style>
     :root {
@@ -521,7 +522,6 @@
       <div>
         <p class="kicker">오늘의 공론장</p>
         <h1>한 번에<br />한 안건</h1>
-        <p>화면에 뜨는 안건은 하나뿐입니다. 반응을 남기거나 넘기면 다음 안건으로 이동합니다.</p>
       </div>
       <div class="metrics" id="metrics"></div>
     </aside>
@@ -573,10 +573,6 @@
           <span><strong id="voted-count">0</strong>투표</span>
           <span><strong id="skipped-count">0</strong>스킵</span>
         </div>
-      </section>
-      <section class="side-card">
-        <h3>현재 규칙</h3>
-        <p>안건 텍스트는 한 번에 하나만 노출합니다. 목록은 만들지 않고, 필터를 바꿔도 다음 카드만 교체합니다.</p>
       </section>
     </aside>
   </main>
@@ -644,11 +640,12 @@
 
     function issueMode(row) {
       const source = sourceOf(row);
-      if (source === "추가 건의&문의 답변") {
+      const answered = normalize(row.status) === "답변" || /\n?답변\s*[:\t]?\s*/.test(String(row.content ?? ""));
+      if (answered) {
         return { type: "answer", typeLabel: "운영 답변", question: "이 답변이 충분했나요?", answerLabel: "운영진 답변", labels: ["충분", "애매함", "부족"] };
       }
       if (source.includes("개선 희망안") || source === "간담회 현장 요청 리스트") {
-        return { type: "proposal", typeLabel: "패치 제안", question: "이 안건을 보고서 후보로 올릴까요?", answerLabel: "운영진 답변", labels: ["올리기", "다듬기", "낮은 관심"] };
+        return { type: "proposal", typeLabel: "패치 제안", question: "이 제안을 보고서 후보로 올릴까요?", answerLabel: "제안 내용", labels: ["올리기", "다듬기", "낮은 관심"] };
       }
       if (statusKind(row) === "open") {
         return { type: "promise", typeLabel: "운영 약속", question: "이 약속을 우선 확인할까요?", answerLabel: "공식 기록", labels: ["우선 확인", "지켜보기", "낮은 우선"] };

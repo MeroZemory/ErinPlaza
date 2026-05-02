@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
   <title>에린광장 투표 결과 레일</title>
   <style>
     :root {
@@ -113,31 +114,20 @@
     }
 
     .page {
-      width: min(1480px, calc(100% - 28px));
+      width: min(1320px, calc(100% - 28px));
       min-height: calc(100svh - 62px);
       display: grid;
-      grid-template-columns: minmax(260px, .28fr) minmax(360px, .38fr) minmax(0, .68fr);
+      grid-template-columns: minmax(340px, .42fr) minmax(0, .74fr);
       gap: 16px;
       align-items: stretch;
       margin: 0 auto;
       padding: 18px 0 28px;
     }
 
-    .identity, .result-rail, .active-panel, .rail-empty, .result-card, .side-note {
+    .result-rail, .active-panel, .rail-empty, .result-card {
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--surface);
-    }
-
-    .identity {
-      display: grid;
-      align-content: space-between;
-      gap: 22px;
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,0)),
-        var(--nav);
-      color: white;
-      padding: 22px;
     }
     .kicker {
       margin: 0;
@@ -146,45 +136,6 @@
       font-size: .74rem;
       font-weight: 950;
     }
-    h1 {
-      margin: 10px 0 0;
-      font-size: 3.5rem;
-      line-height: .94;
-    }
-    .identity p:not(.kicker) {
-      margin: 16px 0 0;
-      color: rgba(255,255,255,.72);
-      line-height: 1.62;
-      font-weight: 820;
-    }
-    .metrics {
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: var(--radius);
-      background: rgba(255,255,255,.07);
-    }
-    .metrics article {
-      min-height: 76px;
-      display: grid;
-      align-content: center;
-      gap: 3px;
-      border-left: 1px solid rgba(255,255,255,.13);
-      padding: 12px;
-    }
-    .metrics article:nth-child(odd) { border-left: 0; }
-    .metrics strong {
-      color: white;
-      font-family: var(--mono);
-      font-size: 1.45rem;
-    }
-    .metrics span {
-      color: rgba(255,255,255,.58);
-      font-size: .75rem;
-      font-weight: 850;
-    }
-
     .result-rail {
       min-width: 0;
       display: grid;
@@ -203,26 +154,12 @@
     }
     .rail-head h2 {
       margin: 4px 0 0;
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       line-height: 1.2;
-    }
-    .session-count {
-      min-height: 36px;
-      display: inline-grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: white;
-      padding: 0 10px;
-      color: var(--ink-2);
-      font-family: var(--mono);
-      font-size: .76rem;
-      font-weight: 950;
-      white-space: nowrap;
     }
     .rail-list {
       min-height: 0;
-      overflow: auto;
+      overflow: hidden;
       display: grid;
       align-content: start;
       gap: 10px;
@@ -241,8 +178,8 @@
 
     .result-card {
       display: grid;
-      gap: 10px;
-      padding: 12px;
+      gap: 12px;
+      padding: 14px;
       box-shadow: 0 16px 40px rgba(16, 26, 34, .08);
     }
     .result-card.is-new {
@@ -274,7 +211,7 @@
     .tag.red { background: var(--red-2); color: #8d332d; }
     .result-card h3 {
       margin: 0;
-      font-size: 1rem;
+      font-size: 1.12rem;
       line-height: 1.38;
     }
     .mini-subject {
@@ -462,7 +399,7 @@
       border-color: transparent;
     }
     .side-note {
-      margin-top: 10px;
+      display: none;
       padding: 12px;
       color: var(--ink-2);
       font-size: .86rem;
@@ -476,16 +413,7 @@
 
     @media (max-width: 1180px) {
       .page {
-        grid-template-columns: minmax(240px, .36fr) minmax(0, 1fr);
-      }
-      .result-rail {
-        grid-column: 1;
-        grid-row: 2;
-        min-height: 420px;
-      }
-      .active-panel {
-        grid-column: 2;
-        grid-row: 1 / span 2;
+        grid-template-columns: minmax(280px, .42fr) minmax(0, 1fr);
       }
     }
 
@@ -499,18 +427,16 @@
         justify-self: start;
       }
       .page {
-        width: min(100% - 20px, 1480px);
+        width: min(100% - 20px, 1320px);
         grid-template-columns: 1fr;
         padding-top: 10px;
       }
-      .identity, .result-rail, .active-panel {
+      .result-rail, .active-panel {
         grid-column: auto;
         grid-row: auto;
       }
       .active-panel { order: 0; }
       .result-rail { order: 1; max-height: none; }
-      .identity { order: 2; padding: 18px; }
-      h1 { font-size: 2.7rem; }
       .active-head { display: grid; }
       .active-head h2, .question { font-size: 1.55rem; }
       .type-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px; }
@@ -523,32 +449,22 @@
 <body>
   <header class="topbar">
     <div class="brand"><i>에</i><span>에린광장<small>투표 결과 레일</small></span></div>
-    <div class="mode-pill">VOTE · MOVE LEFT · NEXT ISSUE</div>
+    <div class="mode-pill">직전 결과 · 현재 안건</div>
     <button class="login" type="button">Google 로그인</button>
   </header>
 
   <main class="page">
-    <aside class="identity">
-      <div>
-        <p class="kicker">오늘의 공론장</p>
-        <h1>투표하면<br />왼쪽에<br />남습니다</h1>
-        <p>오른쪽은 항상 지금 투표 가능한 안건입니다. 투표한 카드는 왼쪽 결과 레일로 이동하고, 다음 안건이 바로 들어옵니다.</p>
-      </div>
-      <div class="metrics" id="metrics"></div>
-    </aside>
-
-    <section class="result-rail" aria-label="최근 투표 결과">
+    <section class="result-rail" aria-label="직전 투표 결과">
       <div class="rail-head">
         <div>
-          <p class="kicker">최근 결과</p>
-          <h2>내가 방금 만든 여론 스냅샷</h2>
+          <p class="kicker">직전 결과</p>
+          <h2>방금 투표한 안건</h2>
         </div>
-        <div class="session-count" id="session-count">0표</div>
       </div>
       <div class="rail-list" id="rail-list">
         <div class="rail-empty">
-          <strong>아직 투표한 안건이 없습니다.</strong>
-          오른쪽 카드에서 반응을 누르면 이곳에 작은 결과 카드가 쌓입니다.
+          <strong>직전 결과 없음</strong>
+          대기 중
         </div>
       </div>
     </section>
@@ -583,10 +499,6 @@
             <summary id="issue-answer-summary">-</summary>
             <p id="issue-answer-full">-</p>
           </details>
-          <div class="side-note">
-            <strong>흐름 검증 포인트</strong>
-            투표하면 이 카드가 왼쪽 결과 레일로 축소 이동한 것처럼 기록되고, 오른쪽에는 새 안건만 남습니다.
-          </div>
         </article>
       </div>
       <div class="actions" id="actions"></div>
@@ -603,7 +515,7 @@
       filter: "all",
       seen: new Set(),
       current: null,
-      results: [],
+      lastResult: null,
       skipped: 0,
     };
 
@@ -641,11 +553,12 @@
 
     function issueMode(row) {
       const source = sourceOf(row);
-      if (source === "추가 건의&문의 답변") {
+      const answered = normalize(row.status) === "답변" || /\n?답변\s*[:\t]?\s*/.test(String(row.content ?? ""));
+      if (answered) {
         return { type: "answer", typeLabel: "운영 답변", question: "이 답변이 충분했나요?", answerLabel: "운영진 답변", labels: ["충분", "애매함", "부족"] };
       }
       if (source.includes("개선 희망안") || source === "간담회 현장 요청 리스트") {
-        return { type: "proposal", typeLabel: "패치 제안", question: "이 안건을 보고서 후보로 올릴까요?", answerLabel: "운영진 답변", labels: ["올리기", "다듬기", "낮은 관심"] };
+        return { type: "proposal", typeLabel: "패치 제안", question: "이 제안을 보고서 후보로 올릴까요?", answerLabel: "제안 내용", labels: ["올리기", "다듬기", "낮은 관심"] };
       }
       if (statusKind(row) === "open") {
         return { type: "promise", typeLabel: "운영 약속", question: "이 약속을 우선 확인할까요?", answerLabel: "공식 기록", labels: ["우선 확인", "지켜보기", "낮은 우선"] };
@@ -711,7 +624,6 @@
 
     function renderActive() {
       const issue = state.current;
-      $("#session-count").textContent = `${fmt.format(state.results.length)}표`;
       $("#queue-count").textContent = `${Math.min(state.seen.size, state.filtered.length)} / ${state.filtered.length}`;
       if (!issue) {
         $("#panel-title").textContent = "표시할 안건이 없습니다";
@@ -741,13 +653,13 @@
 
     function renderRail() {
       const rail = $("#rail-list");
-      $("#session-count").textContent = `${fmt.format(state.results.length)}표`;
-      if (!state.results.length) {
-        rail.innerHTML = `<div class="rail-empty"><strong>아직 투표한 안건이 없습니다.</strong>오른쪽 카드에서 반응을 누르면 이곳에 작은 결과 카드가 쌓입니다.</div>`;
+      if (!state.lastResult) {
+        rail.innerHTML = `<div class="rail-empty"><strong>직전 결과 없음</strong>대기 중</div>`;
         return;
       }
-      rail.innerHTML = state.results.slice(0, 6).map((result, index) => `
-        <article class="result-card ${index === 0 ? "is-new" : ""}">
+      const result = state.lastResult;
+      rail.innerHTML = `
+        <article class="result-card is-new">
           <div class="result-meta">
             <span class="tag blue">${result.issue.typeLabel}</span>
             <span class="tag">내 선택: ${result.choice}</span>
@@ -764,17 +676,17 @@
             `).join("")}
           </div>
         </article>
-      `).join("");
+      `;
     }
 
     function vote(choice) {
       const issue = state.current;
       if (!issue) return;
-      state.results.unshift({
+      state.lastResult = {
         issue,
         choice,
         bars: deterministicBars(issue, choice),
-      });
+      };
       renderRail();
       pickNext();
     }
@@ -790,15 +702,6 @@
         ...(tabs["마비노기 커넥트 약속 이행 현황"] || []).map((row) => issueFromRow(row, "마비노기 커넥트 약속 이행 현황")),
       ].filter((issue) => normalize(issue.subject));
       state.issues = rows;
-      const connect = tabs["마비노기 커넥트 약속 이행 현황"] || [];
-      const dated = connect.filter((row) => statusKind(row) === "dated").length;
-      const rate = connect.length ? Math.round((dated / connect.length) * 100) : 0;
-      $("#metrics").innerHTML = [
-        ["수집 행", data.total],
-        ["안건 후보", rows.length],
-        ["로드맵", connect.length],
-        ["일정 확정 %", rate],
-      ].map(([label, value]) => `<article><strong>${fmt.format(value)}</strong><span>${label}</span></article>`).join("");
       renderRail();
       pickNext();
     }
