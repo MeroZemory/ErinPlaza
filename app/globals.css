@@ -112,6 +112,7 @@ button { cursor: pointer; }
   color: rgba(242,247,251,.68);
   font-weight: 900;
 }
+.profile-pill form { display: inline-flex; margin: 0; }
 .hero {
   min-height: calc(100svh - 68px);
   display: grid;
@@ -481,8 +482,10 @@ h1 {
 }
 .auth-head p { margin: 5px 0 0; color: var(--ink-2); }
 .auth-body { display: grid; gap: 12px; padding: 18px; }
+.auth-body form { margin: 0; }
 .google-button {
   min-height: 48px;
+  width: 100%;
   display: inline-flex;
   justify-content: center;
   align-items: center;

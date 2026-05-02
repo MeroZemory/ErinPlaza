@@ -1,11 +1,8 @@
 "use server";
 
 import { z } from "zod";
-import {
-  beginGoogleDemoSession,
-  clearSession,
-  completeGoogleDemoProfile,
-} from "../lib/auth-store";
+import { signIn, signOut } from "../auth";
+import { completeGoogleProfile } from "../lib/auth-store";
 
 const ProfileSchema = z.object({
   nickname: z.string().trim().min(2, "닉네임은 2자 이상이어야 합니다.").max(18, "닉네임은 18자 이하로 입력하세요."),
@@ -13,8 +10,8 @@ const ProfileSchema = z.object({
   rulesAccepted: z.literal(true),
 });
 
-export async function signInWithGoogleDemo() {
-  return beginGoogleDemoSession();
+export async function signInWithGoogle() {
+  await signIn("google", { redirectTo: "/" });
 }
 
 export async function completeProfile(input: unknown) {
@@ -26,10 +23,10 @@ export async function completeProfile(input: unknown) {
     };
   }
 
-  const profile = await completeGoogleDemoProfile(parsed.data);
+  const profile = await completeGoogleProfile(parsed.data);
   return { ok: true as const, profile };
 }
 
-export async function signOut() {
-  await clearSession();
+export async function signOutUser() {
+  await signOut({ redirectTo: "/" });
 }

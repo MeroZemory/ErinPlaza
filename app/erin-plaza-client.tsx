@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { completeProfile, signInWithGoogleDemo, signOut } from "./actions";
+import { completeProfile, signInWithGoogle, signOutUser } from "./actions";
 import type { PublicProfile } from "../lib/auth-store";
 import type { CommunityData, CommunityRow } from "../lib/community-data";
 
@@ -41,6 +41,7 @@ const proposalLabels = ["공감", "보류", "비공감"];
 const claimLabels = ["검증 요청", "근거 있음", "관심 낮음"];
 const trackingLabels = ["우선 확인", "나중에 보기", "낮은 우선"];
 const fmt = new Intl.NumberFormat("ko-KR");
+const PENDING_VOTE_KEY = "erinplaza.pendingVote";
 
 const statusDefs = {
   dated: { label: "일정 확정", color: "green" },
@@ -238,9 +239,13 @@ function useStoredVotes() {
 export default function ErinPlazaClient({
   data,
   initialProfile,
+  needsProfile,
+  accountLabel,
 }: {
   data: CommunityData;
   initialProfile: PublicProfile | null;
+  needsProfile: boolean;
+  accountLabel: string | null;
 }) {
   const router = useRouter();
   const issues = useMemo(() => buildIssues(data), [data]);
@@ -283,6 +288,31 @@ export default function ErinPlazaClient({
     if (!currentKey && visibleIssues.length) setCurrentKey(nextIssue(visibleIssues, null));
   }, [currentKey, visibleIssues]);
 
+  useEffect(() => {
+    setProfile(initialProfile);
+  }, [initialProfile]);
+
+  useEffect(() => {
+    if (needsProfile && !profile) setAuthStep("profile");
+  }, [needsProfile, profile]);
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(PENDING_VOTE_KEY);
+      if (stored) setPendingVote(JSON.parse(stored) as PendingVote);
+    } catch {
+      localStorage.removeItem(PENDING_VOTE_KEY);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!profile || !pendingVote) return;
+    setVotes((current) => ({ ...current, [pendingVote.key]: current[pendingVote.key] ?? pendingVote.choice }));
+    setCurrentKey(nextIssue(visibleIssues, pendingVote.key));
+    localStorage.removeItem(PENDING_VOTE_KEY);
+    setPendingVote(null);
+  }, [pendingVote, profile, setVotes, visibleIssues]);
+
   function applyVote(key: string, choice: string) {
     setVotes((current) => ({ ...current, [key]: choice }));
     setCurrentKey(nextIssue(visibleIssues, key));
@@ -290,29 +320,13 @@ export default function ErinPlazaClient({
 
   function requestVote(issue: Issue, choice: string) {
     if (!profile) {
-      setPendingVote({ key: issue.key, choice, title: issue.titleFull });
+      const nextPending = { key: issue.key, choice, title: issue.titleFull };
+      setPendingVote(nextPending);
+      localStorage.setItem(PENDING_VOTE_KEY, JSON.stringify(nextPending));
       setAuthStep("start");
       return;
     }
     applyVote(issue.key, choice);
-  }
-
-  function handleGoogleStart() {
-    setAuthMessage("");
-    startTransition(async () => {
-      const result = await signInWithGoogleDemo();
-      if (result.status === "signed_in") {
-        setProfile(result.profile);
-        setAuthStep("closed");
-        if (pendingVote) {
-          applyVote(pendingVote.key, pendingVote.choice);
-          setPendingVote(null);
-        }
-        router.refresh();
-        return;
-      }
-      setAuthStep("profile");
-    });
   }
 
   function handleProfileComplete() {
@@ -329,14 +343,6 @@ export default function ErinPlazaClient({
         applyVote(pendingVote.key, pendingVote.choice);
         setPendingVote(null);
       }
-      router.refresh();
-    });
-  }
-
-  function handleLogout() {
-    startTransition(async () => {
-      await signOut();
-      setProfile(null);
       router.refresh();
     });
   }
@@ -362,9 +368,9 @@ export default function ErinPlazaClient({
             <div className="profile-pill">
               <span className="avatar">{profile.nickname.slice(0, 1)}</span>
               <span>{profile.nickname}</span>
-              <button type="button" onClick={handleLogout} disabled={isPending}>
-                로그아웃
-              </button>
+              <form action={signOutUser}>
+                <button type="submit">로그아웃</button>
+              </form>
             </div>
           ) : (
             <button className="auth-button" type="button" onClick={() => setAuthStep("start")}>
@@ -575,20 +581,22 @@ export default function ErinPlazaClient({
             </div>
             {authStep === "start" ? (
               <div className="auth-body">
-                <button className="google-button" type="button" onClick={handleGoogleStart} disabled={isPending}>
-                  <span>G</span> Google로 계속
-                </button>
+                <form action={signInWithGoogle}>
+                  <button className="google-button" type="submit">
+                    <span>G</span> Google로 계속
+                  </button>
+                </form>
                 <ul>
-                  <li>가입된 Google 데모 계정이면 닉네임을 다시 묻지 않습니다.</li>
-                  <li>세션은 httpOnly 쿠키로 저장하고, 프로필은 서버 저장소에 보관합니다.</li>
-                  <li>실제 Google OAuth 키가 연결되면 같은 흐름을 공급자 계정 ID로 대체합니다.</li>
+                  <li>가입된 Google 계정이면 닉네임을 다시 묻지 않습니다.</li>
+                  <li>로그인 후에는 내가 아직 답하지 않은 안건부터 이어집니다.</li>
+                  <li>방금 누른 반응은 로그인 완료 후 자동으로 저장됩니다.</li>
                 </ul>
               </div>
             ) : (
               <div className="auth-body form">
                 <div className="linked-account">
                   <strong>Google 계정 확인됨</strong>
-                  <span>Google 계정 연결됨</span>
+                  <span>{accountLabel ?? "Google 계정 연결됨"}</span>
                 </div>
                 <label>
                   <span>광장 닉네임</span>
